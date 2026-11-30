@@ -5,6 +5,8 @@ import { X, ArrowRight } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 import { buildWhatsAppUrl } from '@/lib/whatsapp'
 
+export { WhatsAppIcon }
+
 export const WhatsAppFloatingCTA: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false)
 
@@ -12,27 +14,27 @@ export const WhatsAppFloatingCTA: React.FC = () => {
     <div className="fixed bottom-20 lg:bottom-6 right-3 sm:right-6 z-40">
       {/* Floating Action Modal */}
       {isOpen && (
-        <div className="mb-2 sm:mb-3 w-[calc(100vw-1.5rem)] sm:w-80 max-w-sm bg-white rounded-lg shadow-2xl border border-[#E7EEEE] p-4 animate-in fade-in slide-in-from-bottom-2 duration-200">
-          <div className="flex justify-between items-start pb-3 border-b border-[#E7EEEE]">
+        <div className="mb-2 sm:mb-3 w-[calc(100vw-1.5rem)] sm:w-80 max-w-sm bg-white rounded-sm shadow-2xl border border-[#D9D0C3] p-4 animate-in fade-in slide-in-from-bottom-2 duration-200">
+          <div className="flex justify-between items-start pb-3 border-b border-[#D9D0C3]">
             <div>
-              <p className="text-sm font-bold text-[#153C46]">Dr. Matt Stefanelli Concierge</p>
-              <p className="text-xs text-emerald-600 flex items-center gap-1 font-medium">
-                <span className="w-2 h-2 rounded-full bg-[#25D366] inline-block animate-ping"></span>
+              <p className="text-sm font-serif font-medium text-[#222522]">Dr. Matt Stefanelli Concierge</p>
+              <p className="text-xs text-[#A58C6A] flex items-center gap-1 font-medium">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A58C6A] inline-block animate-ping"></span>
                 Dubai Clinic Available
               </p>
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="text-[#71818A] hover:text-[#153C46] p-1 -mr-1"
+              className="text-[#77766F] hover:text-[#222522] p-1 -mr-1"
               aria-label="Close"
             >
               <X size={18} />
             </button>
           </div>
 
-          <p className="text-xs text-[#71818A] my-3 leading-relaxed">
-            Connect directly with our medical concierge team to enquire about consultations,
-            surgical procedures, or travel arrangements in Dubai.
+          <p className="text-xs text-[#77766F] my-3 leading-relaxed">
+            Connect directly with our private concierge desk for clinical consultations,
+            surgical procedures, and VIP appointments in Dubai.
           </p>
 
           <a

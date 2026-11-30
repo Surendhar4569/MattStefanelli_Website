@@ -16,6 +16,7 @@ import {
   Search,
   Share2,
   ShieldCheck,
+  Check,
 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
@@ -57,27 +58,27 @@ export default function PublicationsPage() {
   }
 
   return (
-    <div className="w-full flex flex-col bg-white">
-      {/* Editorial Page Hero — Mist Grey Background with Local Research Photo */}
-      <section className="bg-[#F2F6F6] text-[#263B42] py-16 md:py-20 border-b border-[#E7EEEE]">
+    <div className="w-full flex flex-col bg-[#F4F0E8]">
+      {/* Editorial Page Hero — Warm Ivory Canvas with Local Research Photo */}
+      <section className="bg-[#F4F0E8] text-[#222522] py-16 md:py-20 border-b border-[#D9D0C3]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
-            <div className="lg:col-span-7 space-y-4">
-              <div className="flex items-center gap-2 text-xs text-[#71818A] font-medium">
-                <Link href="/" className="hover:text-[#347F7C] transition-colors">Home</Link>
-                <ChevronRight size={12} />
-                <span className="text-[#153C46] font-semibold">Research &amp; Publications</span>
+            <div className="lg:col-span-7 space-y-5">
+              <div className="flex items-center gap-2 text-xs text-[#77766F] font-medium font-sans">
+                <Link href="/" className="hover:text-[#A58C6A] transition-colors">Home</Link>
+                <ChevronRight size={12} className="text-[#A58C6A]" />
+                <span className="text-[#222522] font-semibold">Research &amp; Publications</span>
               </div>
 
               <div className="space-y-3">
-                <Badge variant="primary">Peer-Reviewed Scientific Bibliography</Badge>
-                <h1 className="text-4xl sm:text-5xl font-serif font-bold text-[#153C46] tracking-tight">
+                <Badge variant="accent">Peer-Reviewed Scientific Bibliography</Badge>
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-normal text-[#222522] tracking-tight leading-[1.08]">
                   Research &amp; Publications
                 </h1>
-                <p className="text-sm sm:text-base text-[#263B42] max-w-2xl leading-relaxed">
+                <p className="text-sm sm:text-base text-[#222522] max-w-2xl leading-relaxed font-light">
                   All 14 peer-reviewed scientific publications authored and co-authored by Dr. Matt
-                  Stefanelli (indexed on PubMed as <em>Matthieu Beustes-Stefanelli</em>). Encompassing
+                  Stefanelli (indexed on PubMed as <em className="text-[#222522] font-medium">Matthieu Beustes-Stefanelli</em>). Encompassing
                   landmark studies in dynamic definition liposculpture, reconstructive flaps (MNT &amp; PHAT),
                   and the definitive 2026 GRAFT Score safety system.
                 </p>
@@ -88,12 +89,12 @@ export default function PublicationsPage() {
                   href="https://pubmed.ncbi.nlm.nih.gov/?term=Beustes-Stefanelli+M"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#153C46] hover:bg-[#347F7C] text-white px-5 py-2.5 rounded text-xs font-semibold tracking-wider uppercase transition-colors shadow-subtle"
+                  className="inline-flex items-center gap-2 bg-[#222522] hover:bg-[#A58C6A] text-[#F4F0E8] px-5 py-3 rounded-sm text-xs font-semibold tracking-wider uppercase transition-colors shadow-subtle font-sans"
                 >
                   <ExternalLink size={13} />
                   <span>Verify All Papers on PubMed</span>
                 </a>
-                <span className="text-xs text-[#71818A] font-mono">
+                <span className="text-xs text-[#77766F] font-mono">
                   NCBI Query: term=Beustes-Stefanelli+M
                 </span>
               </div>
@@ -101,24 +102,24 @@ export default function PublicationsPage() {
 
             {/* Scientific Research Image Card */}
             <div className="lg:col-span-5 relative">
-              <div className="relative aspect-[4/3] rounded-lg overflow-hidden border border-[#E7EEEE] shadow-corporate group">
+              <div className="relative aspect-[4/3] rounded-sm overflow-hidden border border-[#D9D0C3] shadow-subtle group">
                 <Image
                   src={SITE_IMAGES.research.src}
                   alt={SITE_IMAGES.research.alt}
                   fill
                   priority
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, 450px"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#153C46]/85 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#222522]/85 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#DCEBE9] bg-[#153C46]/80 px-2 py-0.5 rounded">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#F4F0E8] bg-[#222522]/90 px-2.5 py-1 rounded-sm border border-[#D9D0C3]/30">
                     PubMed Indexed
                   </span>
-                  <p className="text-sm font-serif font-bold mt-1 text-white">
+                  <p className="text-base font-serif font-normal mt-1.5 text-white">
                     14 Peer-Reviewed Publications
                   </p>
-                  <p className="text-[11px] text-[#E7EEEE]">
+                  <p className="text-[11px] text-[#D9D0C3] font-light">
                     International Plastic &amp; Reconstructive Surgery Journals
                   </p>
                 </div>
@@ -129,8 +130,8 @@ export default function PublicationsPage() {
         </div>
       </section>
 
-      {/* Filter and Search Bar — Pure White Background */}
-      <section className="py-5 bg-white border-b border-[#E7EEEE] sticky top-[68px] z-20 shadow-subtle">
+      {/* Filter and Search Bar — Sticky Header */}
+      <section className="py-4 bg-white border-b border-[#D9D0C3] sticky top-[68px] z-20 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
           {/* Categories */}
           <div className="flex flex-wrap items-center gap-2">
@@ -138,10 +139,10 @@ export default function PublicationsPage() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 rounded text-[11px] font-semibold tracking-wider uppercase transition-colors ${
+                className={`px-3 py-1.5 rounded-sm text-[11px] font-mono font-medium tracking-wider uppercase transition-colors ${
                   selectedCategory === cat
-                    ? 'bg-[#153C46] text-white'
-                    : 'bg-[#F2F6F6] text-[#263B42] hover:bg-[#DCEBE9] hover:text-[#153C46] border border-[#E7EEEE]'
+                    ? 'bg-[#222522] text-[#F4F0E8]'
+                    : 'bg-[#FAF8F5] text-[#222522] hover:bg-[#F4F0E8] hover:text-[#A58C6A] border border-[#D9D0C3]'
                 }`}
               >
                 {cat === 'ALL' ? 'All Publications (14)' : cat}
@@ -151,43 +152,43 @@ export default function PublicationsPage() {
 
           {/* Search Input */}
           <div className="relative max-w-xs w-full">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#71818A]" size={15} />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#77766F]" size={14} />
             <input
               type="text"
               placeholder="Search paper, author, PMID..."
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 bg-white border border-[#E7EEEE] rounded text-xs text-[#263B42] placeholder-[#71818A] focus:outline-none focus:border-[#347F7C] shadow-subtle"
+              className="w-full pl-9 pr-3 py-2 bg-[#FAF8F5] border border-[#D9D0C3] rounded-sm text-xs text-[#222522] placeholder-[#77766F] focus:outline-none focus:border-[#A58C6A] focus:bg-white transition-colors"
             />
           </div>
         </div>
       </section>
 
-      {/* Publications List — Mist Grey Background */}
-      <section className="py-16 bg-[#F2F6F6]">
+      {/* Publications List — Warm Ivory Background */}
+      <section className="py-16 bg-[#F4F0E8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="flex items-center justify-between text-xs text-[#71818A]">
+          <div className="flex items-center justify-between text-xs text-[#77766F] font-mono">
             <p>
-              Showing <strong>{filteredPublications.length}</strong> of 14 scientific papers
+              Showing <strong className="text-[#222522]">{filteredPublications.length}</strong> of 14 scientific papers
             </p>
             <p className="hidden sm:block">PMID links direct to official NCBI / NLM servers</p>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-5">
             {filteredPublications.map((pub) => (
               <div
                 key={pub.id}
-                className="bg-white border border-[#E7EEEE] p-6 rounded-lg shadow-subtle hover:border-[#347F7C]/50 transition-all space-y-4"
+                className="bg-white border border-[#D9D0C3] p-7 sm:p-8 rounded-sm shadow-subtle hover:border-[#A58C6A] transition-all space-y-4"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E7EEEE] pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D9D0C3]/60 pb-3.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-mono font-bold text-[#153C46] bg-[#DCEBE9] px-2.5 py-0.5 rounded">
+                    <span className="text-xs font-mono font-bold text-[#A58C6A] bg-[#FAF8F5] px-2.5 py-1 rounded-sm border border-[#D9D0C3]">
                       PMID: {pub.pmid}
                     </span>
-                    <span className="text-xs font-mono text-[#71818A] bg-[#F2F6F6] px-2.5 py-0.5 rounded border border-[#E7EEEE]">
+                    <span className="text-xs font-mono text-[#77766F] bg-[#FAF8F5] px-2.5 py-1 rounded-sm border border-[#D9D0C3]">
                       {pub.year}
                     </span>
-                    <span className="text-xs text-[#347F7C] font-medium hidden md:inline">
+                    <span className="text-xs text-[#77766F] font-medium hidden md:inline font-mono">
                       {pub.category}
                     </span>
                   </div>
@@ -195,10 +196,10 @@ export default function PublicationsPage() {
                   <div className="flex items-center gap-2 text-xs">
                     <button
                       onClick={() => copyCitation(pub)}
-                      className="inline-flex items-center gap-1.5 text-[#71818A] hover:text-[#347F7C] px-3 py-1 rounded border border-[#E7EEEE] hover:border-[#347F7C] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-[#77766F] hover:text-[#222522] px-3 py-1.5 rounded-sm border border-[#D9D0C3] hover:border-[#A58C6A] transition-colors bg-white font-mono"
                       title="Copy APA Citation"
                     >
-                      <Copy size={13} />
+                      {copiedId === pub.id ? <Check size={13} className="text-[#A58C6A]" /> : <Copy size={13} />}
                       <span>{copiedId === pub.id ? 'Copied!' : 'Copy Citation'}</span>
                     </button>
 
@@ -206,7 +207,7 @@ export default function PublicationsPage() {
                       href={pub.pubmedUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[#153C46] hover:text-[#347F7C] font-semibold px-3 py-1 rounded bg-[#DCEBE9] transition-colors"
+                      className="inline-flex items-center gap-1 text-[#222522] hover:text-[#A58C6A] font-semibold px-3 py-1.5 rounded-sm bg-[#FAF8F5] border border-[#D9D0C3] hover:border-[#A58C6A] transition-colors font-mono"
                     >
                       <span>PubMed</span>
                       <ExternalLink size={12} />
@@ -214,24 +215,24 @@ export default function PublicationsPage() {
                   </div>
                 </div>
 
-                <div className="space-y-1.5">
-                  <h2 className="text-base sm:text-lg font-serif font-bold text-[#153C46] leading-snug">
+                <div className="space-y-2">
+                  <h2 className="text-xl sm:text-2xl font-serif font-normal text-[#222522] leading-snug">
                     {pub.title}
                   </h2>
-                  <p className="text-xs sm:text-sm text-[#263B42]">
-                    <strong>Authors:</strong> {pub.authors}
+                  <p className="text-xs sm:text-sm text-[#222522] font-light">
+                    <strong className="font-semibold text-[#222522]">Authors:</strong> {pub.authors}
                   </p>
-                  <p className="text-xs text-[#71818A] font-mono">
+                  <p className="text-xs text-[#77766F] font-mono">
                     <em>{pub.journal}</em>
                     {pub.volume ? ` • ${pub.volume}` : ''}
                   </p>
                 </div>
 
-                <div className="bg-[#F2F6F6] p-4 rounded text-xs text-[#263B42] space-y-1 border border-[#E7EEEE]">
-                  <p className="font-semibold text-[#153C46] uppercase tracking-wider text-[11px]">
+                <div className="bg-[#FAF8F5] p-5 rounded-sm text-xs text-[#222522] space-y-1.5 border border-[#D9D0C3]">
+                  <p className="font-semibold text-[#A58C6A] uppercase tracking-wider text-[11px] font-mono">
                     Clinical &amp; Anatomical Significance:
                   </p>
-                  <p className="text-[#71818A] leading-relaxed">{pub.doctorAffiliationNote}</p>
+                  <p className="text-[#77766F] leading-relaxed font-light">{pub.doctorAffiliationNote}</p>
                 </div>
               </div>
             ))}

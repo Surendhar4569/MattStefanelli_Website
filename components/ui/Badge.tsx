@@ -17,33 +17,32 @@ export const Badge: React.FC<BadgeProps> = ({
   pulse = false,
 }) => {
   const base =
-    'inline-flex items-center gap-1.5 px-3 py-1 rounded text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase transition-colors select-none max-w-full text-left'
+    'inline-flex items-center gap-1.5 px-3 py-1 rounded-sm text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase transition-colors select-none max-w-full text-left'
 
   const variants = {
-    primary: 'bg-primary text-white border border-primary',
-    accent: 'bg-surface-ice text-accent border border-accent/25',
-    neutral: 'bg-surface-alt text-ink border border-line',
-    outline: 'bg-white text-ink-muted border border-line',
-    success: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
-    pulse: 'bg-surface-ice text-accent border border-accent/25',
-    // Fallbacks
-    petrol: 'bg-primary text-white border border-primary',
-    teal: 'bg-surface-ice text-accent border border-accent/25',
-    aqua: 'bg-surface-ice text-primary border border-accent/25',
-    mist: 'bg-surface-alt text-ink border border-line',
-    corporate: 'bg-surface-ice text-primary border border-accent/20',
-    gold: 'bg-surface-ice text-primary border border-accent/25',
-    navy: 'bg-primary text-white border border-primary',
-    ivory: 'bg-surface-alt text-ink border border-line',
-    'accent-teal': 'bg-accent text-white border border-accent',
+    primary: 'bg-[#222522] text-[#F4F0E8] border border-[#222522]',
+    accent: 'bg-[#F4F0E8] text-[#A58C6A] border border-[#D9D0C3]',
+    neutral: 'bg-white text-[#77766F] border border-[#D9D0C3]',
+    outline: 'bg-transparent text-[#77766F] border border-[#D9D0C3]',
+    success: 'bg-[#FAF7F2] text-[#222522] border border-[#D9D0C3]',
+    pulse: 'bg-[#F4F0E8] text-[#A58C6A] border border-[#D9D0C3]',
+    petrol: 'bg-[#222522] text-[#F4F0E8] border border-[#222522]',
+    teal: 'bg-[#F4F0E8] text-[#A58C6A] border border-[#D9D0C3]',
+    aqua: 'bg-[#F4F0E8] text-[#222522] border border-[#D9D0C3]',
+    mist: 'bg-white text-[#222522] border border-[#D9D0C3]',
+    corporate: 'bg-[#F4F0E8] text-[#222522] border border-[#D9D0C3]',
+    gold: 'bg-[#F4F0E8] text-[#A58C6A] border border-[#A58C6A]/30',
+    navy: 'bg-[#222522] text-[#F4F0E8] border border-[#222522]',
+    ivory: 'bg-[#F4F0E8] text-[#222522] border border-[#D9D0C3]',
+    'accent-teal': 'bg-[#A58C6A] text-white border border-[#A58C6A]',
   }
 
   return (
     <span className={clsx(base, variants[variant] || variants.accent, className)}>
       {pulse && (
         <span className="relative flex h-2 w-2 mr-0.5">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#A58C6A] opacity-75"></span>
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-[#A58C6A]"></span>
         </span>
       )}
       {icon && <span className="inline-flex shrink-0">{icon}</span>}

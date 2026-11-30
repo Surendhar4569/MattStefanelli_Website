@@ -72,6 +72,13 @@ export const SITE_IMAGES = {
     width: 1600,
     height: 1067,
   },
+  iclassAnatomy: {
+    src: '/images/education/iclass-anatomy-symposium.webp',
+    alt: 'iClass Anatomy Global Symposium & Masterclasses',
+    caption: 'Empowering surgeons worldwide with anatomical dissection masterclasses',
+    width: 1600,
+    height: 1067,
+  },
   clinicExterior: {
     src: '/images/clinic/fmc-dubai-exterior.webp',
     alt: 'FMC Medical Center Dubai Exterior',

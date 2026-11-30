@@ -270,18 +270,18 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
 
   return (
     <>
-      {/* Top Bar: Mist Grey background with Slate/Charcoal text */}
-      <div className="bg-[#F2F6F6] text-[#263B42] text-xs border-b border-[#E7EEEE] hidden md:block select-none">
+      {/* Top Bar: Warm Ivory background with Deep Charcoal / Warm Grey text */}
+      <div className="bg-[#F4F0E8] text-[#222522] text-xs border-b border-[#D9D0C3] hidden md:block select-none">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex justify-between items-center">
           
           {/* Left: Licensing & Clinical Credentials */}
           <div className="flex items-center space-x-4">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#DCEBE9] text-[#153C46] text-[11px] font-medium border border-[#E7EEEE]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#347F7C] animate-pulse"></span>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-[#EAE4DC] text-[#222522] text-[11px] font-medium border border-[#D9D0C3]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#A58C6A] animate-pulse"></span>
               <span>FMC Medical Center, Dubai &bull; Clinical Consultations</span>
             </span>
 
-            <span className="text-[#71818A] text-[11px] hidden xl:inline">
+            <span className="text-[#77766F] text-[11px] hidden xl:inline">
               CFCPRE (France) &bull; FEBOPRAS (Europe) &bull; CDOM 75 &bull; DHA Licensed
             </span>
           </div>
@@ -290,9 +290,9 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
           <div className="flex items-center space-x-5 text-[11px]">
             <a
               href="tel:+971522100080"
-              className="flex items-center gap-1.5 text-[#263B42] hover:text-[#347F7C] transition-colors font-mono font-medium"
+              className="flex items-center gap-1.5 text-[#222522] hover:text-[#A58C6A] transition-colors font-mono font-medium"
             >
-              <Phone size={12} className="text-[#347F7C]" />
+              <Phone size={12} className="text-[#A58C6A]" />
               <span>+971 52 210 0080</span>
             </a>
 
@@ -300,15 +300,15 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
               href={buildWhatsAppUrl({ language: lang })}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-[#347F7C] hover:text-[#153C46] font-medium transition-colors"
+              className="flex items-center gap-1.5 text-[#A58C6A] hover:text-[#222522] font-medium transition-colors"
             >
-              <WhatsAppIcon size={14} color="#25D366" />
+              <WhatsAppIcon size={14} color="#A58C6A" />
               <span>WhatsApp Concierge</span>
             </a>
 
             <button
               onClick={toggleLanguage}
-              className="flex items-center gap-1.5 text-[#71818A] hover:text-[#153C46] transition-colors uppercase font-mono font-bold pl-3 border-l border-[#E7EEEE]"
+              className="flex items-center gap-1.5 text-[#77766F] hover:text-[#222522] transition-colors uppercase font-mono font-bold pl-3 border-l border-[#D9D0C3]"
               title="Switch language"
             >
               <Globe size={12} />
@@ -318,32 +318,32 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
         </div>
       </div>
 
-      {/* Main Navigation Bar: Pure White background with Deep Petrol text */}
+      {/* Main Navigation Bar: Pure White background with Deep Charcoal text */}
       <header
-        className={`sticky top-0 z-50 bg-white transition-all duration-200 border-b border-[#E7EEEE] ${
-          isScrolled ? 'shadow-subtle py-2 sm:py-3' : 'py-2.5 sm:py-4'
+        className={`sticky top-0 z-50 bg-white transition-all duration-300 border-b border-[#D9D0C3] ${
+          isScrolled ? 'shadow-subtle py-2 sm:py-3 bg-white/95 backdrop-blur-md' : 'py-3 sm:py-4.5 bg-white'
         }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
             
             {/* Logo/Brand Area */}
-            <Link href="/" className="flex items-center gap-2 sm:gap-3 group py-0.5 max-w-[200px] sm:max-w-none shrink min-w-0">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded bg-[#153C46] text-white flex items-center justify-center shrink-0 group-hover:bg-[#347F7C] transition-colors shadow-subtle">
-                <span className="font-serif font-bold text-xs sm:text-base">MS</span>
+            <Link href="/" className="flex items-center gap-2.5 sm:gap-3.5 group py-0.5 max-w-[220px] sm:max-w-none shrink min-w-0">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-sm bg-[#222522] text-[#F4F0E8] flex items-center justify-center shrink-0 group-hover:bg-[#A58C6A] transition-colors shadow-subtle border border-[#222522]">
+                <span className="font-serif font-semibold text-xs sm:text-base tracking-widest">MS</span>
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="text-sm sm:text-lg xl:text-2xl font-serif font-bold text-[#153C46] tracking-tight group-hover:text-[#347F7C] transition-colors leading-tight truncate">
+                <span className="text-base sm:text-xl xl:text-2xl font-serif font-medium text-[#222522] tracking-normal group-hover:text-[#A58C6A] transition-colors leading-tight truncate">
                   Dr. Matt Stefanelli
                 </span>
-                <span className="text-[10px] sm:text-[11px] tracking-wider uppercase font-semibold text-[#71818A] hidden sm:block truncate">
-                  MD, MBA, FEBOPRAS &bull; Plastic Surgeon &amp; Anatomist
+                <span className="text-[9px] sm:text-[10px] tracking-[0.2em] uppercase font-medium text-[#77766F] hidden sm:block truncate">
+                  Plastic Surgeon &bull; Anatomist &bull; Dubai
                 </span>
               </div>
             </Link>
 
-            {/* Desktop Navigation Links: Clean spacing, no-wrap, responsive gaps */}
-            <nav className="hidden lg:flex items-center space-x-3.5 xl:space-x-5 2xl:space-x-7 text-xs xl:text-sm font-semibold text-[#153C46] whitespace-nowrap">
+            {/* Desktop Navigation Links */}
+            <nav className="hidden lg:flex items-center space-x-3.5 xl:space-x-5 2xl:space-x-7 text-xs xl:text-[13px] font-medium text-[#222522] tracking-wider uppercase whitespace-nowrap">
               {navLinks.map((item) => {
                 const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href))
 
@@ -357,34 +357,34 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
                     >
                       <Link
                         href={item.href}
-                        className={`flex items-center gap-1 py-2 transition-colors hover:text-[#347F7C] ${
-                          isActive ? 'text-[#347F7C] font-bold' : 'text-[#153C46]'
+                        className={`flex items-center gap-1 py-2 transition-colors hover:text-[#A58C6A] ${
+                          isActive ? 'text-[#A58C6A] font-semibold' : 'text-[#222522]'
                         }`}
                       >
                         <span>{item.label}</span>
                         <ChevronDown
                           size={13}
                           className={`transition-transform duration-200 ${
-                            treatmentsDropdown ? 'rotate-180 text-[#347F7C]' : 'text-[#71818A]'
+                            treatmentsDropdown ? 'rotate-180 text-[#A58C6A]' : 'text-[#77766F]'
                           }`}
                         />
                       </Link>
 
                       {/* Bespoke Corporate Mega-Directory: Split Master-Detail */}
                       {treatmentsDropdown && (
-                        <div className="absolute top-full -left-52 lg:-left-64 xl:-left-80 w-[960px] xl:w-[1040px] max-w-[96vw] bg-white border border-[#E7EEEE] rounded-lg shadow-corporate mt-1 z-50 overflow-hidden flex flex-col animate-in fade-in slide-in-from-top-1 duration-150">
+                        <div className="absolute top-full -left-52 lg:-left-64 xl:-left-80 w-[960px] xl:w-[1040px] max-w-[96vw] bg-white border border-[#D9D0C3] rounded-sm shadow-card mt-1 z-50 overflow-hidden flex flex-col animate-in fade-in slide-in-from-top-1 duration-150">
                           
                           {/* Split Container: Left Master (Disciplines) + Right Detail (Procedures Grid) */}
-                          <div className="flex divide-x divide-[#E7EEEE] min-h-[460px]">
+                          <div className="flex divide-x divide-[#D9D0C3] min-h-[460px]">
                             
                             {/* Left Master Sidebar: 8 Clinical Specialties */}
-                            <div className="w-[300px] xl:w-[320px] bg-[#F2F6F6] p-3 flex flex-col justify-between shrink-0">
+                            <div className="w-[300px] xl:w-[320px] bg-[#F4F0E8] p-3.5 flex flex-col justify-between shrink-0">
                               <div className="space-y-1">
-                                <div className="px-3 py-2 flex items-center justify-between border-b border-[#E7EEEE] mb-2">
-                                  <span className="text-[10px] font-mono font-bold tracking-wider text-[#71818A] uppercase">
+                                <div className="px-3 py-2 flex items-center justify-between border-b border-[#D9D0C3] mb-2">
+                                  <span className="text-[10px] font-mono font-bold tracking-widest text-[#77766F] uppercase">
                                     Clinical Disciplines
                                   </span>
-                                  <span className="text-[10px] font-semibold text-[#347F7C] bg-[#DCEBE9] px-2 py-0.5 rounded-full border border-[#DCEBE9]">
+                                  <span className="text-[10px] font-semibold text-[#A58C6A] bg-[#EAE4DC] px-2 py-0.5 rounded-full border border-[#D9D0C3]">
                                     8 Specialties
                                   </span>
                                 </div>
@@ -399,18 +399,18 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
                                       href={discipline.categoryHref}
                                       onMouseEnter={() => setActiveDisciplineIndex(idx)}
                                       onClick={() => setTreatmentsDropdown(false)}
-                                      className={`w-full px-3 py-2 rounded-md transition-all flex items-center justify-between text-left group ${
+                                      className={`w-full px-3 py-2 rounded-sm transition-all flex items-center justify-between text-left group ${
                                         isSelected
-                                          ? 'bg-white text-[#153C46] font-bold shadow-sm border border-[#E7EEEE] ring-1 ring-[#347F7C]/20'
-                                          : 'text-[#263B42] hover:bg-white/70 hover:text-[#153C46] font-medium border border-transparent'
+                                          ? 'bg-white text-[#222522] font-semibold shadow-subtle border border-[#D9D0C3] ring-1 ring-[#A58C6A]/30'
+                                          : 'text-[#222522] hover:bg-white/70 hover:text-[#A58C6A] font-medium border border-transparent'
                                       }`}
                                     >
                                       <div className="flex items-center gap-2.5 truncate">
                                         <div
-                                          className={`w-7 h-7 rounded flex items-center justify-center shrink-0 transition-colors ${
+                                          className={`w-7 h-7 rounded-sm flex items-center justify-center shrink-0 transition-colors ${
                                             isSelected
-                                              ? 'bg-[#153C46] text-white'
-                                              : 'bg-[#DCEBE9] text-[#347F7C] group-hover:bg-[#153C46] group-hover:text-white'
+                                              ? 'bg-[#222522] text-[#F4F0E8]'
+                                              : 'bg-[#EAE4DC] text-[#A58C6A] group-hover:bg-[#222522] group-hover:text-[#F4F0E8]'
                                           }`}
                                         >
                                           <IconComponent size={14} />
@@ -422,8 +422,8 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
                                         <span
                                           className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
                                             isSelected
-                                              ? 'bg-[#DCEBE9] text-[#347F7C] font-bold'
-                                              : 'bg-[#E7EEEE] text-[#71818A]'
+                                              ? 'bg-[#EAE4DC] text-[#A58C6A] font-bold'
+                                              : 'bg-[#D9D0C3]/60 text-[#77766F]'
                                           }`}
                                         >
                                           {discipline.count}
@@ -432,8 +432,8 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
                                           size={12}
                                           className={`transition-transform ${
                                             isSelected
-                                              ? 'text-[#347F7C] translate-x-0.5'
-                                              : 'text-[#94A3B8] opacity-50 group-hover:opacity-100'
+                                              ? 'text-[#A58C6A] translate-x-0.5'
+                                              : 'text-[#77766F] opacity-50 group-hover:opacity-100'
                                           }`}
                                         />
                                       </div>
@@ -443,11 +443,11 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
                               </div>
 
                               {/* Sidebar Footer Link */}
-                              <div className="pt-3 border-t border-[#E7EEEE] px-2">
+                              <div className="pt-3 border-t border-[#D9D0C3] px-2">
                                 <Link
                                   href="/treatments"
                                   onClick={() => setTreatmentsDropdown(false)}
-                                  className="text-[11px] font-semibold text-[#347F7C] hover:text-[#153C46] flex items-center justify-between py-1 transition-colors group"
+                                  className="text-[11px] font-semibold text-[#A58C6A] hover:text-[#222522] flex items-center justify-between py-1 transition-colors group"
                                 >
                                   <span>View Complete Directory</span>
                                   <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
@@ -459,17 +459,17 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
                             <div className="flex-1 p-5 xl:p-6 bg-white flex flex-col justify-between">
                               <div>
                                 {/* Active Discipline Header */}
-                                <div className="flex items-start justify-between border-b border-[#E7EEEE] pb-3 mb-4">
+                                <div className="flex items-start justify-between border-b border-[#D9D0C3] pb-3 mb-4">
                                   <div>
                                     <div className="flex items-center gap-2">
-                                      <h3 className="text-base font-serif font-bold text-[#153C46]">
+                                      <h3 className="text-lg font-serif font-medium text-[#222522]">
                                         {activeDiscipline.name}
                                       </h3>
-                                      <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-[#DCEBE9] text-[#347F7C] border border-[#DCEBE9]">
+                                      <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-sm bg-[#F4F0E8] text-[#A58C6A] border border-[#D9D0C3]">
                                         {activeDiscipline.badge}
                                       </span>
                                     </div>
-                                    <p className="text-xs text-[#71818A] mt-0.5">
+                                    <p className="text-xs text-[#77766F] mt-0.5">
                                       {activeDiscipline.tagline}
                                     </p>
                                   </div>
@@ -477,35 +477,35 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
                                   <Link
                                     href={activeDiscipline.categoryHref}
                                     onClick={() => setTreatmentsDropdown(false)}
-                                    className="text-xs font-semibold text-[#347F7C] hover:text-[#153C46] flex items-center gap-1 uppercase tracking-wider shrink-0 ml-4 hover:underline"
+                                    className="text-xs font-semibold text-[#A58C6A] hover:text-[#222522] flex items-center gap-1 uppercase tracking-wider shrink-0 ml-4 hover:underline"
                                   >
                                     <span>Explore Department</span>
                                     <ArrowRight size={12} />
                                   </Link>
                                 </div>
 
-                                {/* Procedures Grid: 2 Clean Columns (Cards, Zero Bullets) */}
+                                {/* Procedures Grid */}
                                 <div className="grid grid-cols-2 gap-2">
                                   {activeDiscipline.procedures.map((proc, pIdx) => (
                                     <Link
                                       key={pIdx}
                                       href={proc.href}
                                       onClick={() => setTreatmentsDropdown(false)}
-                                      className="group/proc p-2.5 rounded border border-[#E7EEEE] hover:border-[#347F7C]/40 hover:bg-[#F2F7F7] transition-all flex items-center justify-between text-left"
+                                      className="group/proc p-2.5 rounded-sm border border-[#D9D0C3] hover:border-[#A58C6A] hover:bg-[#FAF7F2] transition-all flex items-center justify-between text-left"
                                     >
                                       <div className="min-w-0 pr-2">
-                                        <p className="text-xs font-medium text-[#263B42] group-hover/proc:text-[#153C46] group-hover/proc:font-semibold truncate">
+                                        <p className="text-xs font-medium text-[#222522] group-hover/proc:text-[#A58C6A] truncate">
                                           {proc.name}
                                         </p>
                                         {proc.badge && (
-                                          <span className="text-[9px] font-mono font-medium text-[#347F7C] bg-[#DCEBE9] px-1.5 py-0.2 rounded mt-0.5 inline-block">
+                                          <span className="text-[9px] font-mono font-medium text-[#A58C6A] bg-[#F4F0E8] px-1.5 py-0.2 rounded-sm mt-0.5 inline-block border border-[#D9D0C3]">
                                             {proc.badge}
                                           </span>
                                         )}
                                       </div>
                                       <ArrowRight
                                         size={12}
-                                        className="text-[#94A3B8] group-hover/proc:text-[#347F7C] group-hover/proc:translate-x-0.5 transition-all shrink-0"
+                                        className="text-[#77766F] group-hover/proc:text-[#A58C6A] group-hover/proc:translate-x-0.5 transition-all shrink-0"
                                       />
                                     </Link>
                                   ))}
@@ -513,13 +513,13 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
                               </div>
 
                               {/* Clinical Expertise Highlight Banner */}
-                              <div className="mt-4 p-3.5 rounded bg-[#F2F6F6] border border-[#E7EEEE] flex items-center justify-between gap-4">
+                              <div className="mt-4 p-3.5 rounded-sm bg-[#F4F0E8] border border-[#D9D0C3] flex items-center justify-between gap-4">
                                 <div className="space-y-0.5">
-                                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#153C46]">
-                                    <Sparkles size={13} className="text-[#347F7C]" />
+                                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#222522]">
+                                    <Sparkles size={13} className="text-[#A58C6A]" />
                                     <span>{activeDiscipline.highlight.title}</span>
                                   </div>
-                                  <p className="text-[11px] text-[#71818A] leading-snug line-clamp-1">
+                                  <p className="text-[11px] text-[#77766F] leading-snug line-clamp-1">
                                     {activeDiscipline.highlight.desc}
                                   </p>
                                 </div>
@@ -527,7 +527,7 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
                                 <Link
                                   href="/book-consultation"
                                   onClick={() => setTreatmentsDropdown(false)}
-                                  className="text-[11px] font-semibold text-[#347F7C] hover:text-[#153C46] shrink-0 inline-flex items-center gap-1 hover:underline"
+                                  className="text-[11px] font-semibold text-[#A58C6A] hover:text-[#222522] shrink-0 inline-flex items-center gap-1 hover:underline"
                                 >
                                   <span>Consultation Triage</span>
                                   <ArrowRight size={11} />
@@ -538,18 +538,18 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
                           </div>
 
                           {/* Mega-menu Bottom Full-width Bar */}
-                          <div className="px-5 py-2.5 bg-[#DCEBE9] border-t border-[#E7EEEE] flex items-center justify-between text-[11px] text-[#71818A]">
+                          <div className="px-5 py-2.5 bg-[#FAF7F2] border-t border-[#D9D0C3] flex items-center justify-between text-[11px] text-[#77766F]">
                             <span className="flex items-center gap-1.5">
-                              <ShieldCheck size={14} className="text-[#347F7C]" />
+                              <ShieldCheck size={14} className="text-[#A58C6A]" />
                               <span>French Board Certified &bull; European Board (FEBOPRAS) &bull; FMC Medical Center, Dubai</span>
                             </span>
                             <div className="flex items-center space-x-4">
                               <Link
                                 href="/treatments"
                                 onClick={() => setTreatmentsDropdown(false)}
-                                className="text-[#347F7C] font-semibold hover:underline flex items-center gap-1 uppercase tracking-wider"
+                                className="text-[#A58C6A] font-semibold hover:underline flex items-center gap-1 uppercase tracking-wider"
                               >
-                                <span>Complete 48-Procedure Catalogue</span>
+                                <span>Complete Procedure Catalogue</span>
                                 <ArrowRight size={11} />
                               </Link>
                             </div>
@@ -565,13 +565,13 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`py-2 transition-colors relative hover:text-[#347F7C] ${
-                      isActive ? 'text-[#347F7C] font-bold' : 'text-[#153C46]'
+                    className={`py-2 transition-colors relative hover:text-[#A58C6A] ${
+                      isActive ? 'text-[#A58C6A] font-semibold' : 'text-[#222522]'
                     }`}
                   >
                     <span>{item.label}</span>
                     {isActive && (
-                      <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#347F7C] rounded-full" />
+                      <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#A58C6A] rounded-full" />
                     )}
                   </Link>
                 )
@@ -579,11 +579,11 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
             </nav>
 
             {/* Right Action: Mobile Quick Book + Desktop Button + Hamburger Menu */}
-            <div className="flex items-center space-x-1.5 sm:space-x-3 shrink-0">
-              {/* Mobile Quick Book Button (Always accessible without opening menu) */}
+            <div className="flex items-center space-x-2 sm:space-x-3 shrink-0">
+              {/* Mobile Quick Book Button */}
               <Link
                 href="/book-consultation"
-                className="sm:hidden px-2 py-1 rounded bg-[#153C46] hover:bg-[#347F7C] text-white text-[10px] font-semibold tracking-wide inline-flex items-center gap-1 transition-colors shrink-0 shadow-subtle min-h-[30px]"
+                className="sm:hidden px-2.5 py-1 rounded-sm bg-[#222522] hover:bg-[#A58C6A] text-[#F4F0E8] text-[10px] font-medium tracking-wider uppercase inline-flex items-center gap-1 transition-colors shrink-0 shadow-subtle min-h-[30px]"
               >
                 <span>Book</span>
                 <ArrowRight size={10} />
@@ -601,7 +601,7 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
 
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-1.5 sm:p-2 rounded text-[#153C46] hover:text-[#347F7C] border border-[#E7EEEE] focus:outline-none shrink-0 min-h-[34px] min-w-[34px] flex items-center justify-center bg-white"
+                className="lg:hidden p-1.5 sm:p-2 rounded-sm text-[#222522] hover:text-[#A58C6A] border border-[#D9D0C3] focus:outline-none shrink-0 min-h-[34px] min-w-[34px] flex items-center justify-center bg-white"
                 aria-label="Toggle Menu"
               >
                 {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -612,14 +612,14 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
 
         {/* Mobile Slide-down Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-white border-b border-[#E7EEEE] px-4 pt-4 pb-8 space-y-4 max-h-[82vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#E7EEEE] pb-3">
-              <span className="text-[11px] text-[#71818A] font-semibold uppercase tracking-wider">
+          <div className="lg:hidden bg-[#F4F0E8] border-b border-[#D9D0C3] px-4 pt-4 pb-8 space-y-4 max-h-[82vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#D9D0C3] pb-3">
+              <span className="text-[11px] text-[#77766F] font-semibold uppercase tracking-wider">
                 Clinical Navigation
               </span>
               <button
                 onClick={toggleLanguage}
-                className="text-xs text-[#153C46] border border-[#E7EEEE] px-2.5 py-1 rounded font-mono font-medium"
+                className="text-xs text-[#222522] border border-[#D9D0C3] px-2.5 py-1 rounded-sm font-mono font-medium bg-white"
               >
                 Switch to {lang === 'en' ? 'Français' : 'English'}
               </button>
@@ -634,21 +634,21 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
                         <Link
                           href={item.href}
                           onClick={() => setMobileMenuOpen(false)}
-                          className={`text-sm font-semibold tracking-wider uppercase transition-colors ${
-                            pathname.startsWith(item.href) ? 'text-[#347F7C] font-bold' : 'text-[#153C46]'
+                          className={`text-sm font-medium tracking-wider uppercase transition-colors ${
+                            pathname.startsWith(item.href) ? 'text-[#A58C6A] font-semibold' : 'text-[#222522]'
                           }`}
                         >
                           {item.label}
                         </Link>
                         <button
                           onClick={() => setMobileTreatmentsOpen(!mobileTreatmentsOpen)}
-                          className="p-1 rounded text-[#71818A] hover:text-[#153C46]"
+                          className="p-1 rounded-sm text-[#77766F] hover:text-[#222522]"
                           aria-label="Toggle treatments list"
                         >
                           <ChevronDown
                             size={16}
                             className={`transition-transform duration-200 ${
-                              mobileTreatmentsOpen ? 'rotate-180 text-[#347F7C]' : ''
+                              mobileTreatmentsOpen ? 'rotate-180 text-[#A58C6A]' : ''
                             }`}
                           />
                         </button>
@@ -656,13 +656,13 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
 
                       {/* On Mobile: Interactive Accordion of Disciplines */}
                       {mobileTreatmentsOpen && (
-                        <div className="pl-2 py-2 space-y-2 border-l-2 border-[#347F7C]/30 my-1 animate-in fade-in duration-150">
+                        <div className="pl-2 py-2 space-y-2 border-l-2 border-[#A58C6A]/40 my-1 animate-in fade-in duration-150">
                           <Link
                             href="/treatments"
                             onClick={() => setMobileMenuOpen(false)}
-                            className="text-xs font-bold text-[#347F7C] block py-1 bg-[#DCEBE9] px-2.5 rounded border border-[#DCEBE9]"
+                            className="text-xs font-semibold text-[#A58C6A] block py-1.5 bg-white px-2.5 rounded-sm border border-[#D9D0C3]"
                           >
-                            Browse All 48 Procedures &rarr;
+                            Browse All Procedures &rarr;
                           </Link>
                           
                           <div className="grid grid-cols-1 gap-1.5 pt-1">
@@ -673,15 +673,15 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
                                   key={group.id}
                                   href={group.categoryHref}
                                   onClick={() => setMobileMenuOpen(false)}
-                                  className="text-xs text-[#263B42] hover:text-[#153C46] flex items-center justify-between p-2.5 rounded bg-[#F2F6F6] hover:bg-[#DCEBE9] border border-[#E7EEEE] min-h-[44px] transition-colors"
+                                  className="text-xs text-[#222522] hover:text-[#A58C6A] flex items-center justify-between p-2.5 rounded-sm bg-white border border-[#D9D0C3] min-h-[44px] transition-colors"
                                 >
                                   <span className="flex items-center gap-2.5 font-medium">
-                                    <span className="w-6 h-6 rounded bg-white flex items-center justify-center text-[#347F7C] shrink-0 border border-[#E7EEEE]">
+                                    <span className="w-6 h-6 rounded-sm bg-[#F4F0E8] flex items-center justify-center text-[#A58C6A] shrink-0 border border-[#D9D0C3]">
                                       <GroupIcon size={13} />
                                     </span>
                                     <span>{group.name}</span>
                                   </span>
-                                  <span className="text-[10px] font-mono font-semibold text-[#347F7C] bg-white px-2 py-0.5 rounded border border-[#E7EEEE]">
+                                  <span className="text-[10px] font-mono font-semibold text-[#A58C6A] bg-[#F4F0E8] px-2 py-0.5 rounded-sm border border-[#D9D0C3]">
                                     {group.count}
                                   </span>
                                 </Link>
@@ -695,8 +695,8 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
                     <Link
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`text-sm font-semibold tracking-wider uppercase py-1.5 transition-colors block ${
-                        pathname === item.href ? 'text-[#347F7C] font-bold' : 'text-[#153C46] hover:text-[#347F7C]'
+                      className={`text-sm font-medium tracking-wider uppercase py-1.5 transition-colors block ${
+                        pathname === item.href ? 'text-[#A58C6A] font-semibold' : 'text-[#222522] hover:text-[#A58C6A]'
                       }`}
                     >
                       {item.label}
@@ -706,7 +706,7 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
               ))}
             </nav>
 
-            <div className="pt-4 border-t border-[#E7EEEE] space-y-2.5">
+            <div className="pt-4 border-t border-[#D9D0C3] space-y-2.5">
               <Button
                 href="/book-consultation"
                 variant="primary"
@@ -724,15 +724,15 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
                 className="w-full justify-center min-h-[44px]"
                 external
               >
-                <WhatsAppIcon size={16} color="#25D366" />
+                <WhatsAppIcon size={16} color="#A58C6A" />
                 <span>WhatsApp Concierge (+971 52 210 0080)</span>
               </Button>
 
               <a
                 href="tel:+971522100080"
-                className="w-full inline-flex items-center justify-center gap-2 p-2.5 rounded border border-[#E7EEEE] text-xs font-semibold text-[#153C46] hover:bg-[#F2F6F6] transition-colors min-h-[44px]"
+                className="w-full inline-flex items-center justify-center gap-2 p-2.5 rounded-sm border border-[#D9D0C3] text-xs font-semibold text-[#222522] hover:bg-white transition-colors min-h-[44px]"
               >
-                <Phone size={13} className="text-[#347F7C]" />
+                <Phone size={13} className="text-[#A58C6A]" />
                 <span>Direct Line: +971 52 210 0080</span>
               </a>
             </div>

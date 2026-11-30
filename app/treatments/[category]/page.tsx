@@ -73,72 +73,74 @@ export default function CategoryPage({ params }: CategoryPageProps) {
   )
 
   return (
-    <div className="w-full flex flex-col bg-white">
-      {/* 1. HERO BANNER: Corporate Editorial Banner with Local Photography */}
-      <section className="bg-[#F2F6F6] text-[#263B42] py-16 md:py-20 border-b border-[#E7EEEE]">
+    <div className="w-full flex flex-col bg-[#F4F0E8] text-[#222522]">
+      {/* 1. HERO BANNER: Warm Ivory Editorial Banner with Local Photography */}
+      <section className="bg-[#F4F0E8] text-[#222522] py-16 md:py-24 border-b border-[#D9D0C3]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             <div className="lg:col-span-7 space-y-5">
               {/* Breadcrumb */}
-              <div className="flex items-center gap-2 text-xs text-[#71818A]">
-                <Link href="/" className="hover:text-[#347F7C] transition-colors">Home</Link>
+              <div className="flex items-center gap-2 text-xs text-[#77766F]">
+                <Link href="/" className="hover:text-[#A58C6A] transition-colors">Home</Link>
                 <ChevronRight size={12} />
-                <Link href="/treatments" className="hover:text-[#347F7C] transition-colors">Treatments</Link>
+                <Link href="/treatments" className="hover:text-[#A58C6A] transition-colors">Treatments</Link>
                 <ChevronRight size={12} />
-                <span className="text-[#153C46] font-semibold">{category.name}</span>
+                <span className="text-[#222522] font-semibold">{category.name}</span>
               </div>
 
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <Badge variant="primary">Anatomical Specialization</Badge>
-                  <Badge variant="accent">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] font-semibold px-2.5 py-1 rounded-sm bg-[#222522] text-[#F4F0E8]">
+                    Anatomical Specialization
+                  </span>
+                  <span className="text-[10px] font-mono uppercase tracking-[0.16em] font-semibold px-2.5 py-1 rounded-sm bg-white text-[#A58C6A] border border-[#D9D0C3]">
                     {category.procedures.length} Clinical Procedures
-                  </Badge>
-                  <span className="text-xs text-[#71818A] font-mono hidden sm:inline">
+                  </span>
+                  <span className="text-xs text-[#77766F] font-mono hidden sm:inline">
                     FMC Medical Center &bull; Dubai, UAE
                   </span>
                 </div>
 
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-[#153C46] tracking-tight">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-normal text-[#222522] tracking-tight">
                   {category.name}
                 </h1>
 
                 {category.tagline && (
-                  <p className="text-base sm:text-lg text-[#347F7C] font-serif italic">
+                  <p className="text-base sm:text-lg text-[#A58C6A] font-serif italic font-light">
                     &ldquo;{category.tagline}&rdquo;
                   </p>
                 )}
 
-                <p className="text-sm sm:text-base text-[#263B42] leading-relaxed max-w-2xl font-normal">
+                <p className="text-sm sm:text-base text-[#77766F] leading-relaxed max-w-2xl font-light">
                   {category.description}
                 </p>
               </div>
 
               {/* Quick clinical overview stats */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                <div className="bg-white border border-[#E7EEEE] p-3.5 rounded shadow-subtle">
-                  <p className="text-[10px] text-[#71818A] uppercase tracking-wider font-semibold">Procedures</p>
-                  <p className="text-lg font-serif font-bold text-[#153C46]">{category.procedures.length} Available</p>
+                <div className="bg-white border border-[#D9D0C3] p-3.5 rounded-sm shadow-subtle">
+                  <p className="text-[10px] text-[#77766F] uppercase tracking-wider font-semibold">Procedures</p>
+                  <p className="text-lg font-serif font-medium text-[#222522]">{category.procedures.length} Available</p>
                 </div>
-                <div className="bg-white border border-[#E7EEEE] p-3.5 rounded shadow-subtle">
-                  <p className="text-[10px] text-[#71818A] uppercase tracking-wider font-semibold">Philosophy</p>
-                  <p className="text-sm font-serif font-bold text-[#153C46]">French Touch</p>
+                <div className="bg-white border border-[#D9D0C3] p-3.5 rounded-sm shadow-subtle">
+                  <p className="text-[10px] text-[#77766F] uppercase tracking-wider font-semibold">Philosophy</p>
+                  <p className="text-sm font-serif font-medium text-[#222522]">French Touch</p>
                 </div>
-                <div className="bg-white border border-[#E7EEEE] p-3.5 rounded shadow-subtle">
-                  <p className="text-[10px] text-[#71818A] uppercase tracking-wider font-semibold">Safety Protocol</p>
-                  <p className="text-sm font-serif font-bold text-[#153C46]">Ultrasound</p>
+                <div className="bg-white border border-[#D9D0C3] p-3.5 rounded-sm shadow-subtle">
+                  <p className="text-[10px] text-[#77766F] uppercase tracking-wider font-semibold">Safety Protocol</p>
+                  <p className="text-sm font-serif font-medium text-[#222522]">Ultrasound</p>
                 </div>
-                <div className="bg-white border border-[#E7EEEE] p-3.5 rounded shadow-subtle">
-                  <p className="text-[10px] text-[#71818A] uppercase tracking-wider font-semibold">Accreditation</p>
-                  <p className="text-sm font-serif font-bold text-[#153C46]">FEBOPRAS</p>
+                <div className="bg-white border border-[#D9D0C3] p-3.5 rounded-sm shadow-subtle">
+                  <p className="text-[10px] text-[#77766F] uppercase tracking-wider font-semibold">Accreditation</p>
+                  <p className="text-sm font-serif font-medium text-[#222522]">FEBOPRAS</p>
                 </div>
               </div>
             </div>
 
             {/* Department Hero Photography */}
             <div className="lg:col-span-5 relative">
-              <div className="relative aspect-[4/3] rounded-lg overflow-hidden border border-[#E7EEEE] shadow-corporate group">
+              <div className="relative aspect-[4/3] rounded-sm overflow-hidden border border-[#D9D0C3] shadow-card group">
                 <Image
                   src={categoryImage.src}
                   alt={categoryImage.alt}
@@ -147,12 +149,12 @@ export default function CategoryPage({ params }: CategoryPageProps) {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, 450px"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#153C46]/85 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#222522]/85 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#DCEBE9] bg-[#153C46]/80 px-2 py-0.5 rounded">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#A58C6A] bg-[#222522]/90 px-2 py-0.5 rounded-sm border border-[#333733]">
                     Clinical Discipline
                   </span>
-                  <p className="text-sm font-serif font-bold mt-1 text-white">
+                  <p className="text-sm font-serif font-medium mt-1 text-[#F4F0E8]">
                     {category.name} &bull; Dr. Matt Stefanelli
                   </p>
                 </div>
@@ -163,44 +165,44 @@ export default function CategoryPage({ params }: CategoryPageProps) {
         </div>
       </section>
 
-      {/* 2. PROCEDURES LIST — ALTERNATING EDITORIAL LAYOUT */}
-      <section className="py-16 md:py-24 bg-white">
+      {/* 2. PROCEDURES LIST — EDITORIAL SECTION */}
+      <section className="py-16 md:py-24 bg-white border-b border-[#D9D0C3]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           
-          <div className="border-b border-[#E7EEEE] pb-6 space-y-2">
-            <span className="text-xs font-mono font-bold text-[#347F7C] uppercase tracking-widest">
+          <div className="border-b border-[#D9D0C3] pb-6 space-y-2">
+            <span className="text-xs font-mono font-semibold text-[#A58C6A] uppercase tracking-[0.2em]">
               Detailed Clinical Examination
             </span>
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#153C46]">
+            <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#222522]">
               Procedures within {category.name}
             </h2>
-            <p className="text-xs sm:text-sm text-[#71818A] max-w-2xl">
+            <p className="text-xs sm:text-sm text-[#77766F] max-w-2xl font-light">
               Every procedure is customized to the patient&apos;s unique anatomical architecture. Review each clinical technique, its indications, candidate suitability, and recovery expectations.
             </p>
           </div>
 
           {/* Procedure Rows */}
-          <div className="space-y-12">
+          <div className="space-y-10">
             {category.procedures.map((proc, index) => {
               return (
                 <div
                   key={proc.id}
                   id={proc.slug}
-                  className="bg-[#F2F6F6] border border-[#E7EEEE] rounded-lg p-6 sm:p-8 space-y-6 shadow-subtle hover:border-[#347F7C]/40 transition-all"
+                  className="bg-[#F4F0E8] border border-[#D9D0C3] rounded-sm p-6 sm:p-8 space-y-6 shadow-subtle hover:border-[#A58C6A] transition-all"
                 >
                   {/* Top Bar */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7EEEE] pb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D9D0C3] pb-4">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-[10px] font-mono tracking-widest text-[#153C46] uppercase px-2.5 py-0.5 bg-[#DCEBE9] rounded font-bold">
+                        <span className="text-[10px] font-mono tracking-widest text-[#222522] uppercase px-2.5 py-0.5 bg-white border border-[#D9D0C3] rounded-sm font-semibold">
                           Procedure {index + 1} of {category.procedures.length}
                         </span>
-                        <h3 className="font-serif font-bold text-[#153C46] text-xl sm:text-2xl">
+                        <h3 className="font-serif font-medium text-[#222522] text-xl sm:text-2xl">
                           {proc.title}
                         </h3>
                       </div>
                       {proc.titleFr && (
-                        <p className="text-xs text-[#71818A] font-serif italic">
+                        <p className="text-xs text-[#77766F] font-serif italic">
                           French Nomenclature: {proc.titleFr}
                         </p>
                       )}
@@ -226,49 +228,49 @@ export default function CategoryPage({ params }: CategoryPageProps) {
                   </div>
 
                   {/* Overview */}
-                  <p className="text-sm text-[#263B42] leading-relaxed">
+                  <p className="text-sm text-[#222522] leading-relaxed font-light">
                     {proc.overview}
                   </p>
 
                   {/* Clinical 4-Grid Breakdown */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs text-[#263B42]">
-                    <div className="bg-white p-4 rounded border border-[#E7EEEE] shadow-subtle space-y-1.5">
-                      <p className="font-bold text-[#153C46] uppercase tracking-wider text-[10px] flex items-center gap-1.5 font-mono">
-                        <Stethoscope size={13} className="text-[#347F7C]" />
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs text-[#222522]">
+                    <div className="bg-white p-4 rounded-sm border border-[#D9D0C3] shadow-subtle space-y-1.5">
+                      <p className="font-semibold text-[#222522] uppercase tracking-wider text-[10px] flex items-center gap-1.5 font-mono">
+                        <Stethoscope size={13} className="text-[#A58C6A]" />
                         Addresses
                       </p>
-                      <p className="text-[#71818A] leading-relaxed line-clamp-4">{proc.addresses}</p>
+                      <p className="text-[#77766F] leading-relaxed line-clamp-4">{proc.addresses}</p>
                     </div>
 
-                    <div className="bg-white p-4 rounded border border-[#E7EEEE] shadow-subtle space-y-1.5">
-                      <p className="font-bold text-[#153C46] uppercase tracking-wider text-[10px] flex items-center gap-1.5 font-mono">
-                        <Sparkles size={13} className="text-[#347F7C]" />
+                    <div className="bg-white p-4 rounded-sm border border-[#D9D0C3] shadow-subtle space-y-1.5">
+                      <p className="font-semibold text-[#222522] uppercase tracking-wider text-[10px] flex items-center gap-1.5 font-mono">
+                        <Sparkles size={13} className="text-[#A58C6A]" />
                         Suitability
                       </p>
-                      <p className="text-[#71818A] leading-relaxed line-clamp-4">{proc.candidate}</p>
+                      <p className="text-[#77766F] leading-relaxed line-clamp-4">{proc.candidate}</p>
                     </div>
 
-                    <div className="bg-white p-4 rounded border border-[#E7EEEE] shadow-subtle space-y-1.5">
-                      <p className="font-bold text-[#153C46] uppercase tracking-wider text-[10px] flex items-center gap-1.5 font-mono">
-                        <Clock size={13} className="text-[#347F7C]" />
+                    <div className="bg-white p-4 rounded-sm border border-[#D9D0C3] shadow-subtle space-y-1.5">
+                      <p className="font-semibold text-[#222522] uppercase tracking-wider text-[10px] flex items-center gap-1.5 font-mono">
+                        <Clock size={13} className="text-[#A58C6A]" />
                         Recovery
                       </p>
-                      <p className="text-[#71818A] leading-relaxed line-clamp-4">{proc.recovery}</p>
+                      <p className="text-[#77766F] leading-relaxed line-clamp-4">{proc.recovery}</p>
                     </div>
 
-                    <div className="bg-white p-4 rounded border border-[#E7EEEE] shadow-subtle space-y-1.5">
-                      <p className="font-bold text-[#153C46] uppercase tracking-wider text-[10px] flex items-center gap-1.5 font-mono">
-                        <ShieldCheck size={13} className="text-[#347F7C]" />
+                    <div className="bg-white p-4 rounded-sm border border-[#D9D0C3] shadow-subtle space-y-1.5">
+                      <p className="font-semibold text-[#222522] uppercase tracking-wider text-[10px] flex items-center gap-1.5 font-mono">
+                        <ShieldCheck size={13} className="text-[#A58C6A]" />
                         Safety &amp; Risks
                       </p>
-                      <p className="text-[#71818A] leading-relaxed line-clamp-4">{proc.risks}</p>
+                      <p className="text-[#77766F] leading-relaxed line-clamp-4">{proc.risks}</p>
                     </div>
                   </div>
 
                   {/* Bottom Strip */}
-                  <div className="pt-2 flex flex-wrap items-center justify-between text-xs text-[#71818A] border-t border-[#E7EEEE]">
+                  <div className="pt-2 flex flex-wrap items-center justify-between text-xs text-[#77766F] border-t border-[#D9D0C3]">
                     <span className="flex items-center gap-1.5">
-                      <ShieldCheck size={13} className="text-[#347F7C]" />
+                      <ShieldCheck size={13} className="text-[#A58C6A]" />
                       <span>FMC Medical Center &bull; Dubai Health Authority Licensed</span>
                     </span>
 
@@ -276,9 +278,9 @@ export default function CategoryPage({ params }: CategoryPageProps) {
                       href={buildWhatsAppUrl({ procedureName: proc.title })}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#347F7C] font-semibold hover:underline inline-flex items-center gap-1"
+                      className="text-[#A58C6A] font-semibold hover:underline inline-flex items-center gap-1"
                     >
-                      <WhatsAppIcon size={14} color="#25D366" />
+                      <WhatsAppIcon size={14} color="#A58C6A" />
                       <span>Ask Confidential Question via WhatsApp</span>
                     </Link>
                   </div>
@@ -292,29 +294,31 @@ export default function CategoryPage({ params }: CategoryPageProps) {
 
       {/* 3. CATEGORY FAQS */}
       {allFaqs.length > 0 && (
-        <section className="py-16 md:py-20 bg-[#F2F6F6] border-t border-[#E7EEEE]">
+        <section className="py-16 md:py-24 bg-[#F4F0E8] border-b border-[#D9D0C3]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div className="text-center max-w-2xl mx-auto space-y-2">
-              <Badge variant="accent">Patient Education</Badge>
-              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#153C46]">
+              <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#A58C6A] font-semibold">
+                Patient Education
+              </span>
+              <h2 className="text-3xl font-serif font-normal text-[#222522]">
                 Frequently Asked Questions &bull; {category.name}
               </h2>
-              <div className="w-16 h-0.5 bg-[#347F7C] mx-auto" />
+              <div className="w-16 h-0.5 bg-[#A58C6A] mx-auto" />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
               {allFaqs.slice(0, 6).map((faq, fIdx) => (
                 <div
                   key={fIdx}
-                  className="bg-white p-5 rounded-lg border border-[#E7EEEE] space-y-2 shadow-subtle"
+                  className="bg-white p-5 rounded-sm border border-[#D9D0C3] space-y-2 shadow-subtle hover:border-[#A58C6A] transition-colors"
                 >
-                  <div className="flex items-center justify-between text-[11px] text-[#347F7C] font-mono">
+                  <div className="flex items-center justify-between text-[11px] text-[#A58C6A] font-mono">
                     <span className="font-semibold">{faq.procedureTitle}</span>
                   </div>
-                  <h4 className="font-serif font-bold text-sm text-[#153C46]">
+                  <h4 className="font-serif font-medium text-base text-[#222522]">
                     {faq.q}
                   </h4>
-                  <p className="text-xs text-[#71818A] leading-relaxed">
+                  <p className="text-xs text-[#77766F] leading-relaxed font-light">
                     {faq.a}
                   </p>
                 </div>
@@ -325,15 +329,15 @@ export default function CategoryPage({ params }: CategoryPageProps) {
       )}
 
       {/* 4. LATERAL NAVIGATION: Other Clinical Categories */}
-      <section className="py-12 bg-white border-t border-[#E7EEEE]">
+      <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="flex items-center justify-between border-b border-[#E7EEEE] pb-3">
-            <h3 className="text-sm font-serif font-bold text-[#153C46] uppercase tracking-wider">
+          <div className="flex items-center justify-between border-b border-[#D9D0C3] pb-3">
+            <h3 className="text-sm font-serif font-medium text-[#222522] uppercase tracking-wider">
               Other Surgical Departments
             </h3>
             <Link
               href="/treatments"
-              className="text-xs text-[#347F7C] hover:underline font-semibold"
+              className="text-xs text-[#A58C6A] hover:underline font-semibold"
             >
               View All 10 Departments &rarr;
             </Link>
@@ -344,18 +348,18 @@ export default function CategoryPage({ params }: CategoryPageProps) {
               <Link
                 key={relCat.id}
                 href={`/treatments/${relCat.slug}`}
-                className="bg-[#F2F6F6] p-5 rounded-lg border border-[#E7EEEE] hover:border-[#347F7C]/50 transition-all space-y-2 group shadow-subtle"
+                className="bg-[#F4F0E8] p-5 rounded-sm border border-[#D9D0C3] hover:border-[#A58C6A] transition-all space-y-2 group shadow-subtle"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono text-[#347F7C] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#DCEBE9]">
+                  <span className="text-[10px] font-mono text-[#A58C6A] font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm bg-white border border-[#D9D0C3]">
                     {relCat.procedures.length} Procedures
                   </span>
-                  <ArrowRight size={12} className="text-[#153C46] opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <ArrowRight size={12} className="text-[#222522] opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
-                <h4 className="font-serif font-bold text-[#153C46] text-sm group-hover:text-[#347F7C] transition-colors">
+                <h4 className="font-serif font-medium text-[#222522] text-base group-hover:text-[#A58C6A] transition-colors">
                   {relCat.name}
                 </h4>
-                <p className="text-[11px] text-[#71818A] line-clamp-2">
+                <p className="text-[11px] text-[#77766F] line-clamp-2 font-light">
                   {relCat.description}
                 </p>
               </Link>

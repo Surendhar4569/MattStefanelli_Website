@@ -1,27 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --primary: #153C46;
-    --accent: #347F7C;
-    --bg-white: #FFFFFF;
-    --bg-alt: #F2F6F6;
-    --text-main: #263B42;
-    --text-muted: #71818A;
-    --border: #E7EEEE;
+    --primary: #222522;      /* Deep Charcoal */
+    --accent: #A58C6A;       /* Muted Bronze */
+    --bg-ivory: #F4F0E8;     /* Warm Ivory */
+    --bg-white: #FFFFFF;     /* White */
+    --bg-stone: #D9D0C3;     /* Soft Stone */
+    --text-charcoal: #222522;/* Deep Charcoal */
+    --text-muted: #77766F;   /* Warm Grey */
+    --border: #D9D0C3;       /* Soft Stone */
   }
 
   body {
-    @apply bg-white text-ink font-sans antialiased selection:bg-surface-ice selection:text-primary;
+    @apply bg-[#F4F0E8] text-[#222522] font-sans antialiased selection:bg-[#D9D0C3] selection:text-[#222522];
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif text-primary tracking-tight;
+    @apply font-serif text-[#222522] tracking-tight;
+    font-feature-settings: "liga" 1, "dlig" 1;
+  }
+
+  p {
+    @apply font-sans leading-relaxed;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -36,58 +44,73 @@
   }
 }
 
-/* Crisp Clean Scrollbar */
+/* Luxury Editorial Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #F2F6F6;
+  background: #F4F0E8;
 }
 ::-webkit-scrollbar-thumb {
-  background: #B0C0C6;
-  border-radius: 3px;
+  background: #D9D0C3;
+  border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #347F7C;
+  background: #A58C6A;
 }
 
-/* Subtle Architectural Accent Line */
+/* Refined Editorial Dividers */
 .accent-line-left {
-  height: 2px;
-  background: linear-gradient(90deg, #347F7C 0%, rgba(52, 127, 124, 0.2) 80%, transparent 100%);
+  height: 1px;
+  background: linear-gradient(90deg, #A58C6A 0%, rgba(165, 140, 106, 0.2) 80%, transparent 100%);
 }
 
 .accent-line-center {
-  height: 2px;
-  background: linear-gradient(90deg, transparent 0%, #347F7C 50%, transparent 100%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #A58C6A 50%, transparent 100%);
 }
 
-/* Legacy fallbacks */
+.bronze-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #A58C6A 50%, transparent 100%);
+}
+
+.stone-divider {
+  height: 1px;
+  background: #D9D0C3;
+}
+
+/* Fallback Dividers */
 .gold-divider {
-  height: 2px;
-  background: linear-gradient(90deg, transparent 0%, #347F7C 50%, transparent 100%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #A58C6A 50%, transparent 100%);
 }
 .gold-divider-left {
-  height: 2px;
-  background: linear-gradient(90deg, #347F7C 0%, rgba(52, 127, 124, 0.2) 80%, transparent 100%);
+  height: 1px;
+  background: linear-gradient(90deg, #A58C6A 0%, rgba(165, 140, 106, 0.2) 80%, transparent 100%);
 }
 .teal-divider-left {
-  height: 2px;
-  background: linear-gradient(90deg, #347F7C 0%, rgba(52, 127, 124, 0.2) 80%, transparent 100%);
+  height: 1px;
+  background: linear-gradient(90deg, #A58C6A 0%, rgba(165, 140, 106, 0.2) 80%, transparent 100%);
 }
 .teal-divider-center {
-  height: 2px;
-  background: linear-gradient(90deg, transparent 0%, #347F7C 50%, transparent 100%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #A58C6A 50%, transparent 100%);
 }
 .gold-shimmer-text {
-  color: #153C46;
+  color: #A58C6A;
 }
 
-/* Clean Professional Card */
+/* Aesop-Inspired Architectural Clean Card */
 .clean-card {
-  @apply bg-white border border-line rounded shadow-card transition-all duration-200;
+  @apply bg-white border border-[#D9D0C3] rounded-sm transition-all duration-300;
 }
 .clean-card:hover {
-  @apply border-accent/40 shadow-elevated;
+  @apply border-[#A58C6A] shadow-card;
+}
+
+/* Luxury Editorial Border Line */
+.editorial-border {
+  border-color: #D9D0C3;
 }

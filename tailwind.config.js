@@ -8,109 +8,134 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Approved Corporate Medical Palette (Reference: drapesos.com corporate standard)
+        // Sophisticated European Luxury Medical Palette
+        // References: Aesop, DrapesOS, Awwwards Editorial
         primary: {
-          DEFAULT: '#153C46', // Deep Petrol
-          dark: '#0E282F',
-          light: '#1E525E',
+          DEFAULT: '#222522', // Deep Charcoal
+          dark: '#141614',
+          light: '#333733',
         },
         accent: {
-          DEFAULT: '#347F7C', // Muted Teal
-          hover: '#296563',
-          light: '#439E9B',
+          DEFAULT: '#A58C6A', // Muted Bronze
+          hover: '#8E7757',
+          light: '#B8A282',
+          dark: '#7A6445',
         },
         surface: {
+          ivory: '#F4F0E8',   // Warm Ivory
           white: '#FFFFFF',   // Pure White
-          alt: '#F2F6F6',     // Mist Grey
-          subtle: '#EBF2F1',  // Subtle Mist Tint
-          ice: '#DCEBE9',     // Pale Aqua Soft Accent
+          stone: '#D9D0C3',   // Soft Stone
+          alt: '#F4F0E8',     // Warm Ivory alternate
+          subtle: '#FAF7F2',  // Ultra-light Ivory
+          charcoal: '#222522',// Deep Charcoal
         },
         ink: {
-          DEFAULT: '#263B42', // Charcoal Main Text
-          heading: '#153C46', // Deep Petrol Heading
-          muted: '#71818A',   // Slate Grey Secondary Text
-          light: '#94A4AD',
+          DEFAULT: '#222522', // Deep Charcoal Main Text
+          heading: '#222522', // Deep Charcoal Headings
+          muted: '#77766F',   // Warm Grey Secondary Text
+          stone: '#D9D0C3',   // Soft Stone Light Text
+          bronze: '#A58C6A',  // Muted Bronze Text Accent
         },
         line: {
-          DEFAULT: '#E7EEEE', // Border Grey
-          subtle: '#EFF4F4',
-          strong: '#D0DCDC',
+          DEFAULT: '#D9D0C3', // Soft Stone Hairline
+          subtle: '#EAE4DC',  // Faint Stone Border
+          strong: '#A58C6A',  // Bronze Accent Border
+          dark: '#333733',    // Dark Section Border
         },
 
-        // Backward compatibility mappings for existing tokens
-        petrol: {
-          DEFAULT: '#153C46',
-          dark: '#0E282F',
-          light: '#1E525E',
-        },
-        teal: {
-          DEFAULT: '#347F7C',
-          dark: '#296563',
-          light: '#439E9B',
-        },
-        mist: {
-          DEFAULT: '#F2F6F6',
-          light: '#FFFFFF',
-          dark: '#EBF2F1',
+        // Direct Named Tokens for Clean Styling
+        ivory: {
+          DEFAULT: '#F4F0E8',
+          50: '#FAF8F5',
+          100: '#F4F0E8',
+          200: '#EAE4DC',
+          300: '#D9D0C3',
         },
         charcoal: {
-          DEFAULT: '#263B42',
-          dark: '#153C46',
-          muted: '#71818A',
+          DEFAULT: '#222522',
+          dark: '#141614',
+          light: '#333733',
+          muted: '#77766F',
+        },
+        bronze: {
+          DEFAULT: '#A58C6A',
+          hover: '#8E7757',
+          light: '#B8A282',
+          pale: '#F1ECE4',
+        },
+        stone: {
+          DEFAULT: '#D9D0C3',
+          light: '#EAE4DC',
+          dark: '#BDB3A4',
+        },
+        warmgrey: {
+          DEFAULT: '#77766F',
+          light: '#9E9D96',
+          dark: '#585751',
+        },
+
+        // Backward compatibility mappings
+        petrol: {
+          DEFAULT: '#222522',
+          dark: '#141614',
+          light: '#333733',
+        },
+        teal: {
+          DEFAULT: '#A58C6A',
+          dark: '#8E7757',
+          light: '#B8A282',
+        },
+        mist: {
+          DEFAULT: '#F4F0E8',
+          light: '#FFFFFF',
+          dark: '#EAE4DC',
         },
         slate: {
-          DEFAULT: '#71818A',
-          muted: '#71818A',
-          light: '#94A4AD',
+          DEFAULT: '#77766F',
+          muted: '#77766F',
+          light: '#9E9D96',
         },
         aqua: {
-          DEFAULT: '#DCEBE9',
-          light: '#EFF6F5',
-          dark: '#BBD8D4',
+          DEFAULT: '#D9D0C3',
+          light: '#F4F0E8',
+          dark: '#A58C6A',
         },
         border: {
-          DEFAULT: '#E7EEEE',
-          subtle: '#EFF4F4',
-          strong: '#D0DCDC',
+          DEFAULT: '#D9D0C3',
+          subtle: '#EAE4DC',
+          strong: '#A58C6A',
         },
         navy: {
-          950: '#0E282F',
-          900: '#153C46',
-          DEFAULT: '#153C46',
-          800: '#1E525E',
-          700: '#276877',
-          600: '#347F7C',
-        },
-        ivory: {
-          DEFAULT: '#FFFFFF',
-          50: '#F2F6F6',
-          100: '#EBF2F1',
-          200: '#E7EEEE',
-          300: '#D0DCDC',
+          950: '#141614',
+          900: '#222522',
+          DEFAULT: '#222522',
+          800: '#333733',
+          700: '#4D524D',
+          600: '#77766F',
         },
         gold: {
-          DEFAULT: '#347F7C',
-          light: '#DCEBE9',
-          dark: '#153C46',
+          DEFAULT: '#A58C6A',
+          light: '#D9D0C3',
+          dark: '#8E7757',
         },
       },
       fontFamily: {
-        serif: ['Playfair Display', 'Cormorant Garamond', 'Georgia', 'serif'],
-        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['"Cormorant Garamond"', 'Playfair Display', 'Georgia', 'serif'],
+        sans: ['Manrope', 'Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
       boxShadow: {
-        'subtle': '0 1px 3px 0 rgba(26, 46, 59, 0.04), 0 1px 2px 0 rgba(26, 46, 59, 0.02)',
-        'card': '0 2px 8px 0 rgba(26, 46, 59, 0.04), 0 1px 2px 0 rgba(26, 46, 59, 0.02)',
-        'elevated': '0 8px 24px -4px rgba(26, 46, 59, 0.08)',
-        'modal': '0 20px 40px -8px rgba(26, 46, 59, 0.16)',
+        'subtle': '0 1px 3px 0 rgba(34, 37, 34, 0.04), 0 1px 2px 0 rgba(34, 37, 34, 0.02)',
+        'card': '0 2px 8px 0 rgba(34, 37, 34, 0.04), 0 1px 2px 0 rgba(34, 37, 34, 0.02)',
+        'elevated': '0 8px 24px -4px rgba(34, 37, 34, 0.08)',
+        'modal': '0 20px 40px -8px rgba(34, 37, 34, 0.16)',
       },
       borderRadius: {
-        'xs': '2px',
-        'sm': '4px',
-        DEFAULT: '6px',
-        'md': '8px',
-        'lg': '10px',
+        'xs': '1px',
+        'sm': '2px',
+        DEFAULT: '4px',
+        'md': '6px',
+        'lg': '8px',
       }
     },
   },
