@@ -4,9 +4,8 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import {
-  ChevronDown,
   ChevronRight,
-  ChevronUp,
+  Clock,
   HelpCircle,
   Search,
   ShieldAlert,
@@ -26,7 +25,6 @@ import treatmentsData from '@/data/treatments.json'
 export default function TreatmentsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState<string>('')
-  const [expandedProcedure, setExpandedProcedure] = useState<string | null>(null)
 
   // Filter categories and procedures based on search query and category tab
   const filteredCategories = treatmentsData
@@ -48,10 +46,6 @@ export default function TreatmentsPage() {
       }
     })
     .filter((cat) => cat.shouldShow)
-
-  const toggleProcedure = (procId: string) => {
-    setExpandedProcedure(expandedProcedure === procId ? null : procId)
-  }
 
   return (
     <div className="w-full flex flex-col bg-[#F4F0E8] text-[#222522]">
@@ -188,156 +182,73 @@ export default function TreatmentsPage() {
                     </div>
                   </div>
 
-                  {/* Procedure Accordions */}
-                  <div className="space-y-3">
-                    {category.procedures.map((proc) => {
-                      const isExpanded = expandedProcedure === proc.id
+                  {/* Clean Direct Procedure Cards */}
+                  <div className="grid grid-cols-1 gap-4">
+                    {category.procedures.map((proc, pIdx) => {
+                      const procedureHref = `/treatments/${category.slug}/${proc.slug}`
 
                       return (
                         <div
                           key={proc.id}
-                          className={`bg-white border transition-all duration-200 rounded-sm ${
-                            isExpanded
-                              ? 'border-[#A58C6A] shadow-card'
-                              : 'border-[#D9D0C3] hover:border-[#A58C6A]/70'
-                          }`}
+                          className="bg-white border border-[#D9D0C3] rounded-sm p-6 sm:p-7 shadow-subtle hover:border-[#A58C6A] transition-all flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 group"
                         >
-                          {/* Procedure Summary Bar */}
-                          <div
-                            onClick={() => toggleProcedure(proc.id)}
-                            className="p-5 sm:p-6 cursor-pointer flex items-center justify-between gap-4 select-none"
-                          >
+                          <div className="space-y-3 flex-1 min-w-0">
                             <div className="space-y-1">
                               <div className="flex items-center gap-2 flex-wrap">
-                                <h3 className="font-serif font-medium text-base sm:text-lg text-[#222522]">
-                                  {proc.title}
-                                </h3>
-                                <span className="text-xs text-[#A58C6A] italic hidden sm:inline font-serif">
-                                  ({proc.titleFr})
+                                <span className="text-[10px] font-mono text-[#A58C6A] font-semibold uppercase tracking-wider">
+                                  Procedure 0{pIdx + 1}
                                 </span>
+                                {proc.titleFr && (
+                                  <>
+                                    <span className="text-xs text-[#D9D0C3]">&bull;</span>
+                                    <span className="text-xs text-[#77766F] font-serif italic">
+                                      {proc.titleFr}
+                                    </span>
+                                  </>
+                                )}
                               </div>
-                              <p className="text-xs sm:text-sm text-[#77766F] line-clamp-2 font-light">
-                                {proc.overview}
-                              </p>
+                              <h3 className="font-serif font-medium text-xl sm:text-2xl text-[#222522] group-hover:text-[#A58C6A] transition-colors leading-snug">
+                                <Link href={procedureHref} className="hover:underline">
+                                  {proc.title}
+                                </Link>
+                              </h3>
                             </div>
-                            <div className="flex items-center gap-3 shrink-0">
-                              <Link
-                                href={`/treatments/${category.slug}/${proc.slug}`}
-                                onClick={(e) => e.stopPropagation()}
-                                className="text-xs font-semibold text-[#A58C6A] hover:underline hidden md:inline-flex items-center gap-1"
-                              >
-                                <span>Guide &amp; FAQs</span>
-                                <ArrowRight size={12} />
-                              </Link>
-                              <div className="text-[#222522]">
-                                {isExpanded ? <ChevronUp size={18} className="text-[#A58C6A]" /> : <ChevronDown size={18} />}
+
+                            <p className="text-xs sm:text-sm text-[#77766F] leading-relaxed font-light line-clamp-2 max-w-3xl">
+                              {proc.overview}
+                            </p>
+
+                            {/* Key Clinical Specifications */}
+                            <div className="flex flex-wrap items-center gap-4 text-xs text-[#222522] pt-1">
+                              <div className="flex items-center gap-1.5 text-[11px]">
+                                <Stethoscope size={13} className="text-[#A58C6A]" />
+                                <span className="font-medium">Addresses:</span>
+                                <span className="text-[#77766F] truncate max-w-xs">{proc.addresses}</span>
+                              </div>
+                              <div className="flex items-center gap-1.5 text-[11px]">
+                                <Clock size={13} className="text-[#A58C6A]" />
+                                <span className="font-medium">Recovery:</span>
+                                <span className="text-[#77766F] truncate max-w-xs">{proc.recovery}</span>
                               </div>
                             </div>
                           </div>
 
-                          {/* Detailed Procedure Drawer */}
-                          {isExpanded && (
-                            <div className="px-5 pb-6 sm:px-6 sm:pb-8 pt-2 border-t border-[#D9D0C3] bg-[#FAF8F5] space-y-6 animate-in fade-in duration-200">
-                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 text-xs sm:text-sm text-[#222522]">
-                                <div className="space-y-2 bg-white p-4 rounded-sm border border-[#D9D0C3] shadow-subtle">
-                                  <p className="font-semibold text-[#222522] uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-                                    <Stethoscope size={13} className="text-[#A58C6A]" />
-                                    What This Procedure Addresses
-                                  </p>
-                                  <p className="text-[#77766F] leading-relaxed">
-                                    {proc.addresses}
-                                  </p>
-                                </div>
-
-                                <div className="space-y-2 bg-white p-4 rounded-sm border border-[#D9D0C3] shadow-subtle">
-                                  <p className="font-semibold text-[#222522] uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-                                    <Sparkles size={13} className="text-[#A58C6A]" />
-                                    Candidate Suitability
-                                  </p>
-                                  <p className="text-[#77766F] leading-relaxed">{proc.candidate}</p>
-                                </div>
-
-                                <div className="space-y-2 bg-white p-4 rounded-sm border border-[#D9D0C3] shadow-subtle">
-                                  <p className="font-semibold text-[#222522] uppercase tracking-wider text-[11px]">
-                                    Consultation &amp; Surgical Process
-                                  </p>
-                                  <p className="text-[#77766F] leading-relaxed">
-                                    {proc.consultationProcess}
-                                  </p>
-                                </div>
-
-                                <div className="space-y-2 bg-white p-4 rounded-sm border border-[#D9D0C3] shadow-subtle">
-                                  <p className="font-semibold text-[#222522] uppercase tracking-wider text-[11px]">
-                                    Recovery &amp; Downtime
-                                  </p>
-                                  <p className="text-[#77766F] leading-relaxed">{proc.recovery}</p>
-                                </div>
-                              </div>
-
-                              {/* Surgical Risks & Safety Notice */}
-                              <div className="bg-white border border-[#D9D0C3] p-4 rounded-sm text-xs text-[#222522] space-y-1">
-                                <p className="font-semibold flex items-center gap-1.5 text-[#222522] uppercase tracking-wider text-[11px]">
-                                  <ShieldAlert size={13} className="text-[#A58C6A]" />
-                                  Potential Surgical Risks &amp; Complications (Clinical Disclosure)
-                                </p>
-                                <p className="leading-relaxed text-[#77766F]">{proc.risks}</p>
-                              </div>
-
-                              {/* Procedure FAQs */}
-                              {proc.faq && proc.faq.length > 0 && (
-                                <div className="space-y-2.5 pt-1">
-                                  <p className="font-serif font-medium text-[#222522] text-sm uppercase tracking-wider">
-                                    Frequently Asked Questions
-                                  </p>
-                                  <div className="space-y-2">
-                                    {proc.faq.map((item, fIdx) => (
-                                      <div
-                                        key={fIdx}
-                                        className="p-3.5 bg-white border border-[#D9D0C3] rounded-sm text-xs space-y-1 shadow-subtle"
-                                      >
-                                        <p className="font-medium text-[#222522]">{item.q}</p>
-                                        <p className="text-[#77766F] leading-relaxed font-light">{item.a}</p>
-                                      </div>
-                                    ))}
-                                  </div>
-                                </div>
-                              )}
-
-                              {/* Actions & Links */}
-                              <div className="pt-3 flex flex-wrap items-center justify-between gap-4 border-t border-[#D9D0C3]">
-                                <div className="flex flex-wrap items-center gap-3">
-                                  <Button
-                                    href={`/treatments/${category.slug}/${proc.slug}`}
-                                    variant="primary"
-                                    size="sm"
-                                  >
-                                    <span>Dedicated Guide &amp; Details</span>
-                                    <ArrowRight size={13} />
-                                  </Button>
-                                  <Button
-                                    href={`/book-consultation?treatment=${encodeURIComponent(proc.title)}`}
-                                    variant="secondary"
-                                    size="sm"
-                                  >
-                                    Book Consultation
-                                  </Button>
-                                  <Button
-                                    href={buildWhatsAppUrl({ procedureName: proc.title })}
-                                    variant="outline"
-                                    size="sm"
-                                    external
-                                  >
-                                    <WhatsAppIcon size={14} color="#A58C6A" />
-                                    <span>WhatsApp</span>
-                                  </Button>
-                                </div>
-
-                                <p className="text-[11px] text-[#77766F] italic">
-                                  * Individual results depend on patient anatomical suitability.
-                                </p>
-                              </div>
-                            </div>
-                          )}
+                          {/* Direct Actions */}
+                          <div className="flex flex-row lg:flex-col items-center lg:items-stretch gap-2.5 shrink-0 w-full lg:w-auto pt-3 lg:pt-0 border-t lg:border-t-0 border-[#D9D0C3]">
+                            <Link
+                              href={procedureHref}
+                              className="flex-1 lg:flex-none py-2.5 px-4 rounded-sm bg-[#222522] hover:bg-[#A58C6A] text-[#F4F0E8] text-xs font-semibold text-center uppercase tracking-wider font-mono transition-colors shadow-subtle flex items-center justify-center gap-1.5 whitespace-nowrap"
+                            >
+                              <span>Procedure Guide &amp; FAQs</span>
+                              <ArrowRight size={13} />
+                            </Link>
+                            <Link
+                              href={`/book-consultation?treatment=${encodeURIComponent(proc.title)}`}
+                              className="py-2.5 px-4 rounded-sm bg-white hover:bg-[#FAF8F5] text-[#222522] border border-[#D9D0C3] hover:border-[#A58C6A] text-xs font-semibold text-center uppercase tracking-wider font-mono transition-colors whitespace-nowrap"
+                            >
+                              <span>Book Consultation</span>
+                            </Link>
+                          </div>
                         </div>
                       )
                     })}

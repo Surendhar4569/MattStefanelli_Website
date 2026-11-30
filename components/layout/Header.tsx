@@ -37,7 +37,6 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [mobileTreatmentsOpen, setMobileTreatmentsOpen] = useState(false)
   const [treatmentsDropdown, setTreatmentsDropdown] = useState(false)
-  const [activeDisciplineIndex, setActiveDisciplineIndex] = useState(0)
   const [lang, setLang] = useState<'en' | 'fr'>(currentLocale)
   const pathname = usePathname()
 
@@ -255,8 +254,6 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
     },
   ]
 
-  const activeDiscipline = clinicalDisciplines[activeDisciplineIndex] || clinicalDisciplines[0]
-
   // Concise, elegant nav labels that prevent wrapping or button overlap at 1024px-1440px
   const navLinks = [
     { href: '/', label: lang === 'fr' ? 'Accueil' : 'Home' },
@@ -370,187 +367,274 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
                         />
                       </Link>
 
-                      {/* Bespoke Corporate Mega-Directory: Split Master-Detail */}
+                      {/* Bespoke Editorial Multi-Column Mega-Menu */}
                       {treatmentsDropdown && (
-                        <div className="absolute top-full -left-52 lg:-left-64 xl:-left-80 w-[960px] xl:w-[1040px] max-w-[96vw] bg-white border border-[#D9D0C3] rounded-sm shadow-card mt-1 z-50 overflow-hidden flex flex-col animate-in fade-in slide-in-from-top-1 duration-150">
+                        <div className="absolute top-full -left-52 lg:-left-64 xl:-left-80 w-[1160px] xl:w-[1240px] max-w-[96vw] bg-white border border-[#D9D0C3] rounded-sm shadow-card mt-1 z-50 overflow-hidden flex flex-col animate-in fade-in slide-in-from-top-1 duration-150">
                           
-                          {/* Split Container: Left Master (Disciplines) + Right Detail (Procedures Grid) */}
-                          <div className="flex divide-x divide-[#D9D0C3] min-h-[460px]">
+                          {/* 5-Column Editorial Procedure Directory */}
+                          <div className="p-6 xl:p-8 grid grid-cols-5 gap-6 xl:gap-8">
                             
-                            {/* Left Master Sidebar: 8 Clinical Specialties */}
-                            <div className="w-[300px] xl:w-[320px] bg-[#F4F0E8] p-3.5 flex flex-col justify-between shrink-0">
-                              <div className="space-y-1">
-                                <div className="px-3 py-2 flex items-center justify-between border-b border-[#D9D0C3] mb-2">
-                                  <span className="text-[10px] font-mono font-bold tracking-widest text-[#77766F] uppercase">
-                                    Clinical Disciplines
+                            {/* Column 1: Face & Neck */}
+                            <div className="space-y-3 pr-4 border-r border-[#D9D0C3]/60">
+                              <Link
+                                href="/treatments/face-surgery"
+                                onClick={() => setTreatmentsDropdown(false)}
+                                className="group/col pb-2.5 border-b border-[#D9D0C3] flex items-center justify-between"
+                              >
+                                <div className="space-y-0.5">
+                                  <span className="text-[10px] font-mono tracking-wider uppercase text-[#A58C6A] block font-semibold">
+                                    Specialty 01
                                   </span>
-                                  <span className="text-[10px] font-semibold text-[#A58C6A] bg-[#EAE4DC] px-2 py-0.5 rounded-full border border-[#D9D0C3]">
-                                    8 Specialties
-                                  </span>
+                                  <h4 className="font-serif font-medium text-base text-[#222522] group-hover/col:text-[#A58C6A] transition-colors flex items-center gap-1">
+                                    <span>Face &amp; Neck</span>
+                                    <ArrowRight size={11} className="opacity-0 group-hover/col:opacity-100 transform group-hover/col:translate-x-0.5 transition-all text-[#A58C6A]" />
+                                  </h4>
                                 </div>
-
-                                {clinicalDisciplines.map((discipline, idx) => {
-                                  const IconComponent = discipline.icon
-                                  const isSelected = activeDisciplineIndex === idx
-
-                                  return (
+                              </Link>
+                              <ul className="space-y-1.5 pt-1">
+                                {[
+                                  { name: 'Deep Plane & SMAS Facelift', href: '/treatments/face-surgery/facelift-dubai' },
+                                  { name: 'Neck Lift & Platysmaplasty', href: '/treatments/face-surgery/neck-lift-dubai' },
+                                  { name: 'Blepharoplasty (Eyelids)', href: '/treatments/face-surgery/blepharoplasty-dubai' },
+                                  { name: 'Ear Surgery (Otoplasty)', href: '/treatments/face-surgery/otoplasty-dubai' },
+                                  { name: 'Chin Augmentation / Implants', href: '/treatments/face-surgery/chin-implants-dubai' },
+                                  { name: 'Cheek Implants & Contouring', href: '/treatments/face-surgery/cheek-implants-dubai' },
+                                  { name: 'Jawline Definition via Fat', href: '/treatments/face-surgery/jawline-fat-transfer-dubai' },
+                                ].map((proc, pIdx) => (
+                                  <li key={pIdx}>
                                     <Link
-                                      key={discipline.id}
-                                      href={discipline.categoryHref}
-                                      onMouseEnter={() => setActiveDisciplineIndex(idx)}
+                                      href={proc.href}
                                       onClick={() => setTreatmentsDropdown(false)}
-                                      className={`w-full px-3 py-2 rounded-sm transition-all flex items-center justify-between text-left group ${
-                                        isSelected
-                                          ? 'bg-white text-[#222522] font-semibold shadow-subtle border border-[#D9D0C3] ring-1 ring-[#A58C6A]/30'
-                                          : 'text-[#222522] hover:bg-white/70 hover:text-[#A58C6A] font-medium border border-transparent'
-                                      }`}
+                                      className="text-xs text-[#222522] hover:text-[#A58C6A] py-1 transition-colors leading-snug group/link block font-light"
                                     >
-                                      <div className="flex items-center gap-2.5 truncate">
-                                        <div
-                                          className={`w-7 h-7 rounded-sm flex items-center justify-center shrink-0 transition-colors ${
-                                            isSelected
-                                              ? 'bg-[#222522] text-[#F4F0E8]'
-                                              : 'bg-[#EAE4DC] text-[#A58C6A] group-hover:bg-[#222522] group-hover:text-[#F4F0E8]'
-                                          }`}
-                                        >
-                                          <IconComponent size={14} />
-                                        </div>
-                                        <span className="text-xs truncate tracking-tight">{discipline.name}</span>
-                                      </div>
-
-                                      <div className="flex items-center gap-1.5 shrink-0 ml-2">
-                                        <span
-                                          className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
-                                            isSelected
-                                              ? 'bg-[#EAE4DC] text-[#A58C6A] font-bold'
-                                              : 'bg-[#D9D0C3]/60 text-[#77766F]'
-                                          }`}
-                                        >
-                                          {discipline.count}
-                                        </span>
-                                        <ChevronRight
-                                          size={12}
-                                          className={`transition-transform ${
-                                            isSelected
-                                              ? 'text-[#A58C6A] translate-x-0.5'
-                                              : 'text-[#77766F] opacity-50 group-hover:opacity-100'
-                                          }`}
-                                        />
-                                      </div>
+                                      <span className="group-hover/link:underline">{proc.name}</span>
                                     </Link>
-                                  )
-                                })}
+                                  </li>
+                                ))}
+                              </ul>
+                              <div className="pt-2">
+                                <Link
+                                  href="/treatments/face-surgery"
+                                  onClick={() => setTreatmentsDropdown(false)}
+                                  className="text-[11px] font-mono font-medium text-[#A58C6A] hover:text-[#222522] flex items-center gap-1 transition-colors"
+                                >
+                                  <span>All 7 Face Procedures &rarr;</span>
+                                </Link>
                               </div>
+                            </div>
 
-                              {/* Sidebar Footer Link */}
-                              <div className="pt-3 border-t border-[#D9D0C3] px-2">
+                            {/* Column 2: Body Contouring */}
+                            <div className="space-y-3 pr-4 border-r border-[#D9D0C3]/60">
+                              <Link
+                                href="/treatments/body-contouring"
+                                onClick={() => setTreatmentsDropdown(false)}
+                                className="group/col pb-2.5 border-b border-[#D9D0C3] flex items-center justify-between"
+                              >
+                                <div className="space-y-0.5">
+                                  <span className="text-[10px] font-mono tracking-wider uppercase text-[#A58C6A] block font-semibold">
+                                    Specialty 02
+                                  </span>
+                                  <h4 className="font-serif font-medium text-base text-[#222522] group-hover/col:text-[#A58C6A] transition-colors flex items-center gap-1">
+                                    <span>Body &amp; Lipo HD</span>
+                                    <ArrowRight size={11} className="opacity-0 group-hover/col:opacity-100 transform group-hover/col:translate-x-0.5 transition-all text-[#A58C6A]" />
+                                  </h4>
+                                </div>
+                              </Link>
+                              <ul className="space-y-1.5 pt-1">
+                                {[
+                                  { name: 'High-Definition (HD) Lipo', href: '/treatments/body-contouring/high-definition-liposculpture-dubai' },
+                                  { name: 'VASER Ultrasound Lipo', href: '/treatments/body-contouring/liposuction-dubai' },
+                                  { name: 'Tummy Tuck (Abdominoplasty)', href: '/treatments/body-contouring/tummy-tuck-abdominoplasty-dubai' },
+                                  { name: 'Mommy Makeover Protocol', href: '/treatments/body-contouring/mommy-makeover-dubai' },
+                                  { name: 'Arm Lift (Brachioplasty)', href: '/treatments/body-contouring/arm-lift-brachioplasty-dubai' },
+                                  { name: 'Thigh Lift (Cruroplasty)', href: '/treatments/body-contouring/thigh-lift-cruroplasty-dubai' },
+                                  { name: 'Circumferential Body Lift', href: '/treatments/body-contouring/body-lift-dubai' },
+                                ].map((proc, pIdx) => (
+                                  <li key={pIdx}>
+                                    <Link
+                                      href={proc.href}
+                                      onClick={() => setTreatmentsDropdown(false)}
+                                      className="text-xs text-[#222522] hover:text-[#A58C6A] py-1 transition-colors leading-snug group/link block font-light"
+                                    >
+                                      <span className="group-hover/link:underline">{proc.name}</span>
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                              <div className="pt-2">
+                                <Link
+                                  href="/treatments/body-contouring"
+                                  onClick={() => setTreatmentsDropdown(false)}
+                                  className="text-[11px] font-mono font-medium text-[#A58C6A] hover:text-[#222522] flex items-center gap-1 transition-colors"
+                                >
+                                  <span>All 13 Body Procedures &rarr;</span>
+                                </Link>
+                              </div>
+                            </div>
+
+                            {/* Column 3: Buttock Reshaping */}
+                            <div className="space-y-3 pr-4 border-r border-[#D9D0C3]/60">
+                              <Link
+                                href="/treatments/buttock-surgery"
+                                onClick={() => setTreatmentsDropdown(false)}
+                                className="group/col pb-2.5 border-b border-[#D9D0C3] flex items-center justify-between"
+                              >
+                                <div className="space-y-0.5">
+                                  <span className="text-[10px] font-mono tracking-wider uppercase text-[#A58C6A] block font-semibold">
+                                    Specialty 03
+                                  </span>
+                                  <h4 className="font-serif font-medium text-base text-[#222522] group-hover/col:text-[#A58C6A] transition-colors flex items-center gap-1">
+                                    <span>Buttock &amp; Hips</span>
+                                    <ArrowRight size={11} className="opacity-0 group-hover/col:opacity-100 transform group-hover/col:translate-x-0.5 transition-all text-[#A58C6A]" />
+                                  </h4>
+                                </div>
+                              </Link>
+                              <ul className="space-y-1.5 pt-1">
+                                {[
+                                  { name: '#FrenchButtReshaping Protocol', href: '/treatments/buttock-surgery/french-butt-reshaping-dubai' },
+                                  { name: 'Brazilian Butt Lift (BBL)', href: '/treatments/buttock-surgery/brazilian-butt-lift-bbl-dubai' },
+                                  { name: 'Buttock Fat Transfer', href: '/treatments/buttock-surgery/buttock-fat-transfer-dubai' },
+                                  { name: 'Intramuscular Implants', href: '/treatments/buttock-surgery/intramuscular-buttock-implants-dubai' },
+                                  { name: 'Biconvex Buttock Implants', href: '/treatments/buttock-surgery/biconvex-buttock-implants-dubai' },
+                                  { name: 'Buttock Lift (Gluteoplasty)', href: '/treatments/buttock-surgery/buttock-lift-dubai' },
+                                  { name: 'Hip-Dip Correction via Fat', href: '/treatments/body-fillers-contouring/hip-dip-correction-fat-transfer-dubai' },
+                                ].map((proc, pIdx) => (
+                                  <li key={pIdx}>
+                                    <Link
+                                      href={proc.href}
+                                      onClick={() => setTreatmentsDropdown(false)}
+                                      className="text-xs text-[#222522] hover:text-[#A58C6A] py-1 transition-colors leading-snug group/link block font-light"
+                                    >
+                                      <span className="group-hover/link:underline">{proc.name}</span>
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                              <div className="pt-2">
+                                <Link
+                                  href="/treatments/buttock-surgery"
+                                  onClick={() => setTreatmentsDropdown(false)}
+                                  className="text-[11px] font-mono font-medium text-[#A58C6A] hover:text-[#222522] flex items-center gap-1 transition-colors"
+                                >
+                                  <span>All 10 Buttock Procedures &rarr;</span>
+                                </Link>
+                              </div>
+                            </div>
+
+                            {/* Column 4: Breast Surgery */}
+                            <div className="space-y-3 pr-4 border-r border-[#D9D0C3]/60">
+                              <Link
+                                href="/treatments/breast-surgery"
+                                onClick={() => setTreatmentsDropdown(false)}
+                                className="group/col pb-2.5 border-b border-[#D9D0C3] flex items-center justify-between"
+                              >
+                                <div className="space-y-0.5">
+                                  <span className="text-[10px] font-mono tracking-wider uppercase text-[#A58C6A] block font-semibold">
+                                    Specialty 04
+                                  </span>
+                                  <h4 className="font-serif font-medium text-base text-[#222522] group-hover/col:text-[#A58C6A] transition-colors flex items-center gap-1">
+                                    <span>Breast Surgery</span>
+                                    <ArrowRight size={11} className="opacity-0 group-hover/col:opacity-100 transform group-hover/col:translate-x-0.5 transition-all text-[#A58C6A]" />
+                                  </h4>
+                                </div>
+                              </Link>
+                              <ul className="space-y-1.5 pt-1">
+                                {[
+                                  { name: 'Breast Augmentation (Implants)', href: '/treatments/breast-surgery/breast-augmentation-implants-dubai' },
+                                  { name: 'Breast Lift / Mastopexy', href: '/treatments/breast-surgery/breast-lift-mastopexy-dubai' },
+                                  { name: 'Augmentation-Mastopexy', href: '/treatments/breast-surgery/augmentation-mastopexy-dubai' },
+                                  { name: 'Breast Reduction (Mammoplasty)', href: '/treatments/breast-surgery/breast-reduction-dubai' },
+                                  { name: 'Gynecomastia (Male Chest)', href: '/treatments/breast-surgery/gynecomastia-surgery-dubai' },
+                                  { name: 'Breast Implant Removal (Explant)', href: '/treatments/breast-surgery/breast-implant-removal-explant-dubai' },
+                                  { name: 'Explant with Breast Lift', href: '/treatments/breast-surgery/explant-with-breast-lift-dubai' },
+                                ].map((proc, pIdx) => (
+                                  <li key={pIdx}>
+                                    <Link
+                                      href={proc.href}
+                                      onClick={() => setTreatmentsDropdown(false)}
+                                      className="text-xs text-[#222522] hover:text-[#A58C6A] py-1 transition-colors leading-snug group/link block font-light"
+                                    >
+                                      <span className="group-hover/link:underline">{proc.name}</span>
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                              <div className="pt-2">
+                                <Link
+                                  href="/treatments/breast-surgery"
+                                  onClick={() => setTreatmentsDropdown(false)}
+                                  className="text-[11px] font-mono font-medium text-[#A58C6A] hover:text-[#222522] flex items-center gap-1 transition-colors"
+                                >
+                                  <span>All 10 Breast Procedures &rarr;</span>
+                                </Link>
+                              </div>
+                            </div>
+
+                            {/* Column 5: Non-Surgical & Intimate */}
+                            <div className="space-y-3">
+                              <Link
+                                href="/treatments/non-surgical-facial"
+                                onClick={() => setTreatmentsDropdown(false)}
+                                className="group/col pb-2.5 border-b border-[#D9D0C3] flex items-center justify-between"
+                              >
+                                <div className="space-y-0.5">
+                                  <span className="text-[10px] font-mono tracking-wider uppercase text-[#A58C6A] block font-semibold">
+                                    Specialty 05
+                                  </span>
+                                  <h4 className="font-serif font-medium text-base text-[#222522] group-hover/col:text-[#A58C6A] transition-colors flex items-center gap-1">
+                                    <span>Aesthetics &amp; Intimate</span>
+                                    <ArrowRight size={11} className="opacity-0 group-hover/col:opacity-100 transform group-hover/col:translate-x-0.5 transition-all text-[#A58C6A]" />
+                                  </h4>
+                                </div>
+                              </Link>
+                              <ul className="space-y-1.5 pt-1">
+                                {[
+                                  { name: 'Dermal Fillers (Ultrasound Guided)', href: '/treatments/non-surgical-facial/dermal-fillers-dubai' },
+                                  { name: 'Botox & Neuromodulators', href: '/treatments/non-surgical-facial/botox-dubai' },
+                                  { name: 'PDO Threads & Suspension', href: '/treatments/non-surgical-facial/pdo-threads-dubai' },
+                                  { name: 'French Lip Augmentation', href: '/treatments/non-surgical-facial/lip-augmentation-dubai' },
+                                  { name: 'Labiaplasty (ISGAPS Protocol)', href: '/treatments/female-intimate-surgery/labiaplasty-dubai' },
+                                  { name: 'Male Genital Aesthetics', href: '/treatments/male-intimate-surgery/male-genital-aesthetic-procedures-dubai' },
+                                  { name: 'MNT Flap Reconstruction', href: '/treatments/reconstructive-surgery/mnt-flap-reconstruction-dubai' },
+                                ].map((proc, pIdx) => (
+                                  <li key={pIdx}>
+                                    <Link
+                                      href={proc.href}
+                                      onClick={() => setTreatmentsDropdown(false)}
+                                      className="text-xs text-[#222522] hover:text-[#A58C6A] py-1 transition-colors leading-snug group/link block font-light"
+                                    >
+                                      <span className="group-hover/link:underline">{proc.name}</span>
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                              <div className="pt-2">
                                 <Link
                                   href="/treatments"
                                   onClick={() => setTreatmentsDropdown(false)}
-                                  className="text-[11px] font-semibold text-[#A58C6A] hover:text-[#222522] flex items-center justify-between py-1 transition-colors group"
+                                  className="text-[11px] font-mono font-medium text-[#A58C6A] hover:text-[#222522] flex items-center gap-1 transition-colors"
                                 >
-                                  <span>View Complete Directory</span>
-                                  <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
+                                  <span>View Complete Catalogue &rarr;</span>
                                 </Link>
                               </div>
                             </div>
 
-                            {/* Right Detail Panel: Procedures Showcase */}
-                            <div className="flex-1 p-5 xl:p-6 bg-white flex flex-col justify-between">
-                              <div>
-                                {/* Active Discipline Header */}
-                                <div className="flex items-start justify-between border-b border-[#D9D0C3] pb-3 mb-4">
-                                  <div>
-                                    <div className="flex items-center gap-2">
-                                      <h3 className="text-lg font-serif font-medium text-[#222522]">
-                                        {activeDiscipline.name}
-                                      </h3>
-                                      <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-sm bg-[#F4F0E8] text-[#A58C6A] border border-[#D9D0C3]">
-                                        {activeDiscipline.badge}
-                                      </span>
-                                    </div>
-                                    <p className="text-xs text-[#77766F] mt-0.5">
-                                      {activeDiscipline.tagline}
-                                    </p>
-                                  </div>
-
-                                  <Link
-                                    href={activeDiscipline.categoryHref}
-                                    onClick={() => setTreatmentsDropdown(false)}
-                                    className="text-xs font-semibold text-[#A58C6A] hover:text-[#222522] flex items-center gap-1 uppercase tracking-wider shrink-0 ml-4 hover:underline"
-                                  >
-                                    <span>Explore Department</span>
-                                    <ArrowRight size={12} />
-                                  </Link>
-                                </div>
-
-                                {/* Procedures Grid */}
-                                <div className="grid grid-cols-2 gap-2">
-                                  {activeDiscipline.procedures.map((proc, pIdx) => (
-                                    <Link
-                                      key={pIdx}
-                                      href={proc.href}
-                                      onClick={() => setTreatmentsDropdown(false)}
-                                      className="group/proc p-2.5 rounded-sm border border-[#D9D0C3] hover:border-[#A58C6A] hover:bg-[#FAF7F2] transition-all flex items-center justify-between text-left"
-                                    >
-                                      <div className="min-w-0 pr-2">
-                                        <p className="text-xs font-medium text-[#222522] group-hover/proc:text-[#A58C6A] truncate">
-                                          {proc.name}
-                                        </p>
-                                        {proc.badge && (
-                                          <span className="text-[9px] font-mono font-medium text-[#A58C6A] bg-[#F4F0E8] px-1.5 py-0.2 rounded-sm mt-0.5 inline-block border border-[#D9D0C3]">
-                                            {proc.badge}
-                                          </span>
-                                        )}
-                                      </div>
-                                      <ArrowRight
-                                        size={12}
-                                        className="text-[#77766F] group-hover/proc:text-[#A58C6A] group-hover/proc:translate-x-0.5 transition-all shrink-0"
-                                      />
-                                    </Link>
-                                  ))}
-                                </div>
-                              </div>
-
-                              {/* Clinical Expertise Highlight Banner */}
-                              <div className="mt-4 p-3.5 rounded-sm bg-[#F4F0E8] border border-[#D9D0C3] flex items-center justify-between gap-4">
-                                <div className="space-y-0.5">
-                                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#222522]">
-                                    <Sparkles size={13} className="text-[#A58C6A]" />
-                                    <span>{activeDiscipline.highlight.title}</span>
-                                  </div>
-                                  <p className="text-[11px] text-[#77766F] leading-snug line-clamp-1">
-                                    {activeDiscipline.highlight.desc}
-                                  </p>
-                                </div>
-
-                                <Link
-                                  href="/book-consultation"
-                                  onClick={() => setTreatmentsDropdown(false)}
-                                  className="text-[11px] font-semibold text-[#A58C6A] hover:text-[#222522] shrink-0 inline-flex items-center gap-1 hover:underline"
-                                >
-                                  <span>Consultation Triage</span>
-                                  <ArrowRight size={11} />
-                                </Link>
-                              </div>
-
-                            </div>
                           </div>
 
                           {/* Mega-menu Bottom Full-width Bar */}
-                          <div className="px-5 py-2.5 bg-[#FAF7F2] border-t border-[#D9D0C3] flex items-center justify-between text-[11px] text-[#77766F]">
+                          <div className="px-6 py-3 bg-[#FAF8F5] border-t border-[#D9D0C3] flex items-center justify-between text-[11px] text-[#77766F]">
                             <span className="flex items-center gap-1.5">
                               <ShieldCheck size={14} className="text-[#A58C6A]" />
-                              <span>French Board Certified &bull; European Board (FEBOPRAS) &bull; FMC Medical Center, Dubai</span>
+                              <span>Dr. Matt Stefanelli, MD, MBA, FEBOPRAS &bull; French &amp; European Board Certified &bull; FMC Medical Center, Dubai</span>
                             </span>
                             <div className="flex items-center space-x-4">
                               <Link
                                 href="/treatments"
                                 onClick={() => setTreatmentsDropdown(false)}
-                                className="text-[#A58C6A] font-semibold hover:underline flex items-center gap-1 uppercase tracking-wider"
+                                className="text-[#222522] hover:text-[#A58C6A] font-semibold flex items-center gap-1 uppercase tracking-wider font-mono transition-colors"
                               >
-                                <span>Complete Procedure Catalogue</span>
-                                <ArrowRight size={11} />
+                                <span>Complete 48-Procedure Directory</span>
+                                <ArrowRight size={12} />
                               </Link>
                             </div>
                           </div>
@@ -665,26 +749,38 @@ export const Header: React.FC<HeaderProps> = ({ currentLocale = 'en' }) => {
                             Browse All Procedures &rarr;
                           </Link>
                           
-                          <div className="grid grid-cols-1 gap-1.5 pt-1">
+                          <div className="grid grid-cols-1 gap-2.5 pt-1">
                             {clinicalDisciplines.map((group) => {
                               const GroupIcon = group.icon
                               return (
-                                <Link
-                                  key={group.id}
-                                  href={group.categoryHref}
-                                  onClick={() => setMobileMenuOpen(false)}
-                                  className="text-xs text-[#222522] hover:text-[#A58C6A] flex items-center justify-between p-2.5 rounded-sm bg-white border border-[#D9D0C3] min-h-[44px] transition-colors"
-                                >
-                                  <span className="flex items-center gap-2.5 font-medium">
-                                    <span className="w-6 h-6 rounded-sm bg-[#F4F0E8] flex items-center justify-center text-[#A58C6A] shrink-0 border border-[#D9D0C3]">
-                                      <GroupIcon size={13} />
+                                <div key={group.id} className="bg-white rounded-sm border border-[#D9D0C3] overflow-hidden">
+                                  <Link
+                                    href={group.categoryHref}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="text-xs text-[#222522] hover:text-[#A58C6A] flex items-center justify-between p-2.5 bg-[#FAF8F5] border-b border-[#D9D0C3] font-medium"
+                                  >
+                                    <span className="flex items-center gap-2">
+                                      <GroupIcon size={13} className="text-[#A58C6A]" />
+                                      <span className="font-semibold">{group.name}</span>
                                     </span>
-                                    <span>{group.name}</span>
-                                  </span>
-                                  <span className="text-[10px] font-mono font-semibold text-[#A58C6A] bg-[#F4F0E8] px-2 py-0.5 rounded-sm border border-[#D9D0C3]">
-                                    {group.count}
-                                  </span>
-                                </Link>
+                                    <span className="text-[10px] font-mono text-[#A58C6A] uppercase font-semibold">
+                                      Department ({group.count}) &rarr;
+                                    </span>
+                                  </Link>
+                                  <div className="p-2 space-y-0.5">
+                                    {group.procedures.slice(0, 3).map((proc, pIdx) => (
+                                      <Link
+                                        key={pIdx}
+                                        href={proc.href}
+                                        onClick={() => setMobileMenuOpen(false)}
+                                        className="text-xs text-[#222522] hover:text-[#A58C6A] py-1.5 px-2 rounded-sm hover:bg-[#F4F0E8] flex items-center justify-between transition-colors"
+                                      >
+                                        <span className="truncate pr-1">{proc.name}</span>
+                                        <ArrowRight size={11} className="text-[#A58C6A] shrink-0" />
+                                      </Link>
+                                    ))}
+                                  </div>
+                                </div>
                               )
                             })}
                           </div>

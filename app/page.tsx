@@ -31,6 +31,7 @@ import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 import { buildWhatsAppUrl } from '@/lib/whatsapp'
 import { SITE_IMAGES, TREATMENT_CATEGORY_IMAGES } from '@/lib/images'
 import { DoctorAvatar } from '@/components/ui/DoctorAvatar'
+import { HomeTreatmentsExplorer } from '@/components/home/HomeTreatmentsExplorer'
 import publicationsData from '@/data/publications.json'
 import treatmentsData from '@/data/treatments.json'
 
@@ -331,8 +332,8 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          SECTION 3: TREATMENT CATEGORIES — 10 ANATOMICAL DISCIPLINES
-          Warm Ivory background, architectural cards, local photography
+          SECTION 3: TREATMENT REPERTOIRE — DIRECT CLINICAL EXPLORER
+          Interactive anatomical tab navigation, direct procedure cards with 1-click access
           ========================================================================= */}
       <section className="py-20 md:py-28 bg-[#F4F0E8] border-b border-[#D9D0C3]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -340,70 +341,24 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#D9D0C3] pb-6">
             <div className="space-y-2">
               <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#A58C6A] font-semibold">
-                Clinical Repertoire
+                Clinical Repertoire &bull; Dubai
               </span>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-[#222522]">
-                Ten Disciplines of Surgical Excellence
+                Explore Procedures by Anatomical Discipline
               </h2>
-              <p className="text-xs sm:text-sm text-[#77766F] max-w-xl">
-                48 specialized surgical and non-surgical procedures organized across 10 anatomical clinical disciplines.
+              <p className="text-xs sm:text-sm text-[#77766F] max-w-2xl font-light">
+                Select any specialty below to directly explore techniques, clinical specifications, recovery roadmaps, and FAQs &mdash; with direct, one-click access to each procedure.
               </p>
             </div>
 
             <Button href="/treatments" variant="secondary" size="md">
-              <span>View Full Treatment Directory</span>
+              <span>View Full 48-Procedure Directory</span>
               <ArrowRight size={14} />
             </Button>
           </div>
 
-          {/* Grid of Treatment Category Cards with Local Photography */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {treatmentsData.map((category) => {
-              const categoryImage = TREATMENT_CATEGORY_IMAGES[category.slug] || SITE_IMAGES.homeHero
-
-              return (
-                <Link
-                  key={category.id}
-                  href={`/treatments/${category.slug}`}
-                  className="group rounded-sm border border-[#D9D0C3] bg-white overflow-hidden hover:border-[#A58C6A] transition-all flex flex-col justify-between shadow-subtle hover:shadow-card"
-                >
-                  {/* Category Image Header */}
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#F4F0E8]">
-                    <Image
-                      src={categoryImage.src}
-                      alt={categoryImage.alt}
-                      fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#222522]/80 via-[#222522]/20 to-transparent" />
-                    <span className="absolute bottom-2.5 left-2.5 text-[10px] font-mono text-[#F4F0E8] font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm bg-[#222522]/80 backdrop-blur-sm">
-                      {category.procedures.length} Procedures
-                    </span>
-                  </div>
-
-                  {/* Content Body */}
-                  <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
-                    <div className="space-y-1.5">
-                      <h3 className="font-serif font-medium text-[#222522] text-base group-hover:text-[#A58C6A] transition-colors leading-snug">
-                        {category.name}
-                      </h3>
-                      <p className="text-[11px] text-[#77766F] leading-relaxed line-clamp-2">
-                        {category.description}
-                      </p>
-                    </div>
-
-                    <div className="pt-3 border-t border-[#D9D0C3] flex items-center justify-between text-[11px] mt-2">
-                      <span className="font-semibold text-[#A58C6A] group-hover:underline">
-                        Explore
-                      </span>
-                      <ArrowRight size={12} className="text-[#A58C6A] transform group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                </Link>
-              )
-            })}
-          </div>
+          {/* Interactive Direct Procedures Showcase & Clinical Directory */}
+          <HomeTreatmentsExplorer />
 
         </div>
       </section>
