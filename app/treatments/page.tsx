@@ -1,276 +1,225 @@
-'use client'
-
-import React, { useState } from 'react'
+import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import {
-  ChevronRight,
-  Clock,
-  HelpCircle,
-  Search,
-  ShieldAlert,
-  Sparkles,
-  Stethoscope,
-  ArrowRight,
-  CheckCircle2,
-  ExternalLink,
-} from 'lucide-react'
-import { Button } from '@/components/ui/Button'
-import { Badge } from '@/components/ui/Badge'
-import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
-import { buildWhatsAppUrl } from '@/lib/whatsapp'
-import { TREATMENT_CATEGORY_IMAGES, SITE_IMAGES } from '@/lib/images'
-import treatmentsData from '@/data/treatments.json'
+import { Metadata } from 'next'
+import { ChevronRight, ArrowRight } from 'lucide-react'
+import { TREATMENT_CATEGORY_IMAGES } from '@/lib/images'
+
+export const metadata: Metadata = {
+  title: 'Treatments & Procedures | Dr. Matt Stefanelli | Dubai',
+  description:
+    'Explore the complete aesthetic, plastic and reconstructive treatment repertoire of Dr. Matt Stefanelli, French & European Board-Certified Plastic Surgeon in Dubai.',
+}
+
+const TREATMENT_CATEGORIES = [
+  {
+    slug: 'face-surgery',
+    title: 'Face',
+    titleFr: 'Chirurgie du Visage',
+    summary:
+      'Surgical facial rejuvenation and structural refinement grounded in French aesthetic harmony and deep anatomical mastery.',
+    image: TREATMENT_CATEGORY_IMAGES['face-surgery'],
+    count: 7,
+  },
+  {
+    slug: 'non-surgical-facial',
+    title: 'Non-Surgical Face',
+    titleFr: 'Médecine Esthétique du Visage',
+    summary:
+      'Ultrasound-guided injectables, advanced thread lifting, and precision biostimulation for natural facial enhancement.',
+    image: TREATMENT_CATEGORY_IMAGES['non-surgical-facial'],
+    count: 7,
+  },
+  {
+    slug: 'breast-surgery',
+    title: 'Breast',
+    titleFr: 'Chirurgie Mammaire',
+    summary:
+      'Aesthetic and reconstructive breast surgery designed for natural proportions, tissue preservation, and balance.',
+    image: TREATMENT_CATEGORY_IMAGES['breast-surgery'],
+    count: 10,
+  },
+  {
+    slug: 'buttock-surgery',
+    title: 'Buttocks',
+    titleFr: 'Remodelage des Fesses',
+    summary:
+      'Pioneering #FrenchButtReshaping and ultrasound-guided gluteal contouring with world-renowned safety protocols.',
+    image: TREATMENT_CATEGORY_IMAGES['buttock-surgery'],
+    count: 10,
+  },
+  {
+    slug: 'body-contouring',
+    title: 'Body Contouring',
+    titleFr: 'Remodelage Corporel',
+    summary:
+      'High-definition liposculpture, dynamic athletic contouring, and abdominoplasty respecting natural muscular anatomy.',
+    image: TREATMENT_CATEGORY_IMAGES['body-contouring'],
+    count: 13,
+  },
+  {
+    slug: 'body-fillers-contouring',
+    title: 'Body Fillers',
+    titleFr: 'Injections Corporelles',
+    summary:
+      'Non-surgical silhouette enhancement using targeted biostimulators and hyaluronic acid body volumizers.',
+    image: TREATMENT_CATEGORY_IMAGES['body-fillers-contouring'],
+    count: 3,
+  },
+  {
+    slug: 'female-intimate-surgery',
+    title: 'Female Intimate',
+    titleFr: 'Chirurgie Intime Féminine',
+    summary:
+      'Functional and aesthetic intimate rejuvenation performed with European surgical discretion and anatomical precision.',
+    image: TREATMENT_CATEGORY_IMAGES['female-intimate-surgery'],
+    count: 4,
+  },
+  {
+    slug: 'male-intimate-surgery',
+    title: 'Male Intimate',
+    titleFr: 'Chirurgie Intime Masculine',
+    summary:
+      'Specialized male intimate aesthetic procedures and corrective treatments conducted with strict confidentiality.',
+    image: TREATMENT_CATEGORY_IMAGES['male-intimate-surgery'],
+    count: 3,
+  },
+  {
+    slug: 'energy-based-treatments',
+    title: 'Energy-Based Treatments',
+    titleFr: 'Traitements à Base d\'Énergie',
+    summary:
+      'Advanced radiofrequency and tissue tightening technologies for non-invasive skin rejuvenation and remodeling.',
+    image: TREATMENT_CATEGORY_IMAGES['energy-based-treatments'],
+    count: 3,
+  },
+  {
+    slug: 'reconstructive-surgery',
+    title: 'Reconstructive Surgery',
+    titleFr: 'Chirurgie Reconstructrice',
+    summary:
+      'Original flap reconstruction protocols, skin cancer repair, and trauma reconstruction developed through clinical research.',
+    image: TREATMENT_CATEGORY_IMAGES['reconstructive-surgery'],
+    count: 7,
+  },
+]
 
 export default function TreatmentsPage() {
-  const [selectedCategory, setSelectedCategory] = useState<string>('all')
-  const [searchQuery, setSearchQuery] = useState<string>('')
-
-  // Filter categories and procedures based on search query and category tab
-  const filteredCategories = treatmentsData
-    .map((cat) => {
-      const matchesCategory = selectedCategory === 'all' || cat.slug === selectedCategory
-      const filteredProcedures = cat.procedures.filter((proc) => {
-        const query = searchQuery.toLowerCase()
-        return (
-          proc.title.toLowerCase().includes(query) ||
-          proc.overview.toLowerCase().includes(query) ||
-          proc.addresses.toLowerCase().includes(query)
-        )
-      })
-
-      return {
-        ...cat,
-        procedures: filteredProcedures,
-        shouldShow: matchesCategory && (searchQuery === '' || filteredProcedures.length > 0),
-      }
-    })
-    .filter((cat) => cat.shouldShow)
-
   return (
     <div className="w-full flex flex-col bg-[#F4F0E8] text-[#222522]">
-      {/* Editorial Page Hero — Warm Ivory Background */}
+      {/* 1. EDITORIAL HEADER */}
       <section className="bg-[#F4F0E8] text-[#222522] py-16 md:py-24 border-b border-[#D9D0C3]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           <div className="flex items-center gap-2 text-xs text-[#77766F]">
-            <Link href="/" className="hover:text-[#A58C6A] transition-colors">Home</Link>
+            <Link href="/" className="hover:text-[#A58C6A] transition-colors">
+              Home
+            </Link>
             <ChevronRight size={12} />
-            <span className="text-[#222522] font-semibold">Treatments Catalogue</span>
+            <span className="text-[#222522] font-semibold">Treatments</span>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-3 max-w-3xl">
             <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#A58C6A] font-semibold">
-              Clinical Specializations &bull; Dubai
+              Specialized Repertoire &bull; Dubai
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-normal text-[#222522] tracking-tight">
-              Aesthetic &amp; Reconstructive Repertoire
+              Aesthetic &amp; Surgical Treatments
             </h1>
-            <p className="text-sm sm:text-base text-[#77766F] max-w-3xl leading-relaxed font-light">
-              Explore all 10 clinical disciplines and 48 procedures performed by Dr. Matt Stefanelli
-              in Dubai. Every surgical and non-surgical technique is rooted in French aesthetics,
-              anatomical mastery, and peer-reviewed safety protocols.
+            <p className="text-sm sm:text-base text-[#77766F] leading-relaxed font-light">
+              A comprehensive showcase of aesthetic and reconstructive disciplines performed by
+              Dr. Matt Stefanelli. Every procedure is guided by European surgical excellence,
+              deep anatomical precision, and understated French aesthetic elegance.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. IMAGE-LED CATEGORIES GRID */}
+      <section className="py-16 md:py-24 bg-white border-b border-[#D9D0C3]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+            {TREATMENT_CATEGORIES.map((category) => {
+              const categoryHref = `/treatments/${category.slug}`
+
+              return (
+                <Link
+                  key={category.slug}
+                  href={categoryHref}
+                  className="group block bg-[#F4F0E8] border border-[#D9D0C3] rounded-sm overflow-hidden hover:border-[#A58C6A] transition-all shadow-subtle flex flex-col justify-between"
+                >
+                  {/* Category Image */}
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#FAF8F5]">
+                    <Image
+                      src={category.image.src}
+                      alt={category.image.alt}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, 600px"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#222522]/60 via-transparent to-transparent opacity-40 group-hover:opacity-20 transition-opacity" />
+                    <div className="absolute top-3 right-3">
+                      <span className="text-[10px] font-mono uppercase tracking-wider font-semibold px-2.5 py-1 rounded-sm bg-white/95 text-[#222522] border border-[#D9D0C3] shadow-sm backdrop-blur-sm">
+                        {category.count} Treatments
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Category Details */}
+                  <div className="p-6 sm:p-8 space-y-3 flex-1 flex flex-col justify-between">
+                    <div className="space-y-1.5">
+                      <p className="text-[10px] font-mono uppercase tracking-wider text-[#A58C6A] font-semibold">
+                        {category.titleFr}
+                      </p>
+                      <h2 className="text-2xl sm:text-3xl font-serif font-normal text-[#222522] group-hover:text-[#A58C6A] transition-colors">
+                        {category.title}
+                      </h2>
+                      <p className="text-xs sm:text-sm text-[#77766F] leading-relaxed font-light">
+                        {category.summary}
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-[#D9D0C3]/60 flex items-center justify-between">
+                      <span className="text-xs font-mono font-semibold tracking-wider uppercase text-[#222522] group-hover:text-[#A58C6A] transition-colors flex items-center gap-1.5">
+                        <span>Explore Treatments</span>
+                        <ArrowRight
+                          size={13}
+                          className="transform group-hover:translate-x-1 transition-transform"
+                        />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. OPTIONAL CONSULTATION CTA AT END OF OVERVIEW */}
+      <section className="py-16 md:py-20 bg-[#F4F0E8]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+          <div className="space-y-2">
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#A58C6A] font-semibold">
+              Private Practice &bull; Dubai
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#222522]">
+              Personalised Consultations with Dr. Matt Stefanelli
+            </h2>
+            <p className="text-xs sm:text-sm text-[#77766F] max-w-xl mx-auto leading-relaxed font-light">
+              In-person and international consultations are hosted at FMC Medical Center in Dubai.
+              Every treatment plan is customized according to individual facial and bodily anatomy.
             </p>
           </div>
 
-          {/* Search Box */}
-          <div className="pt-2 max-w-md relative">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#77766F]" size={16} />
-            <input
-              type="text"
-              placeholder="Search treatment (e.g. Facelift, BBL, Liposuction, Flap)..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#D9D0C3] rounded-sm text-base sm:text-xs min-h-[44px] text-[#222522] placeholder-[#77766F] focus:outline-none focus:border-[#A58C6A] transition-colors shadow-subtle"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Category Filter Tabs */}
-      <section className="sticky top-[56px] sm:top-[68px] z-30 bg-white/95 backdrop-blur-md border-b border-[#D9D0C3] py-3 shadow-subtle">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-auto no-scrollbar">
-          <div className="flex items-center space-x-2 min-w-max">
-            <button
-              onClick={() => setSelectedCategory('all')}
-              className={`px-4 py-1.5 rounded-sm text-[11px] font-semibold tracking-wider uppercase transition-colors ${
-                selectedCategory === 'all'
-                  ? 'bg-[#222522] text-[#F4F0E8] border border-[#222522]'
-                  : 'bg-[#F4F0E8] text-[#222522] hover:bg-white hover:text-[#A58C6A] border border-[#D9D0C3]'
-              }`}
+          <div>
+            <Link
+              href="/book-consultation"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-sm bg-[#222522] hover:bg-[#A58C6A] text-[#F4F0E8] text-xs font-semibold uppercase tracking-wider font-mono transition-colors shadow-subtle"
             >
-              All Disciplines (10)
-            </button>
-            {treatmentsData.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.slug)}
-                className={`px-3.5 py-1.5 rounded-sm text-[11px] font-semibold tracking-wider uppercase transition-colors ${
-                  selectedCategory === cat.slug
-                    ? 'bg-[#222522] text-[#F4F0E8] border border-[#222522]'
-                    : 'bg-[#F4F0E8] text-[#222522] hover:bg-white hover:text-[#A58C6A] border border-[#D9D0C3]'
-                }`}
-              >
-                {cat.name}
-              </button>
-            ))}
+              <span>Schedule a Consultation</span>
+              <ArrowRight size={14} />
+            </Link>
           </div>
-        </div>
-      </section>
-
-      {/* Main Content Area */}
-      <section className="py-16 md:py-24 bg-[#F4F0E8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          {filteredCategories.length === 0 ? (
-            <div className="text-center py-16 bg-white border border-[#D9D0C3] rounded-sm p-8 space-y-3">
-              <p className="text-lg font-serif text-[#222522]">No procedures match your search query.</p>
-              <button
-                onClick={() => {
-                  setSearchQuery('')
-                  setSelectedCategory('all')
-                }}
-                className="text-xs font-bold text-[#A58C6A] uppercase tracking-wider underline"
-              >
-                Reset Search
-              </button>
-            </div>
-          ) : (
-            filteredCategories.map((category) => {
-              const categoryImage = TREATMENT_CATEGORY_IMAGES[category.slug] || SITE_IMAGES.homeHero
-
-              return (
-                <div
-                  key={category.id}
-                  id={category.slug}
-                  className="space-y-6 pt-8 border-t border-[#D9D0C3] first:border-t-0"
-                >
-                  {/* Category Header with Thumbnail */}
-                  <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 bg-white p-6 sm:p-7 rounded-sm border border-[#D9D0C3] shadow-subtle">
-                    <div className="flex items-start gap-5">
-                      <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-sm overflow-hidden shrink-0 border border-[#D9D0C3]">
-                        <Image
-                          src={categoryImage.src}
-                          alt={categoryImage.alt}
-                          fill
-                          className="object-cover"
-                          sizes="96px"
-                        />
-                      </div>
-                      <div className="space-y-1">
-                        <span className="text-[10px] font-mono uppercase tracking-[0.2em] font-semibold text-[#A58C6A]">
-                          {category.nameFr}
-                        </span>
-                        <h2 className="text-2xl sm:text-3xl font-serif font-normal text-[#222522]">
-                          {category.name}
-                        </h2>
-                        <p className="text-xs sm:text-sm text-[#77766F] max-w-2xl font-light">
-                          {category.description}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-3 shrink-0 self-end md:self-center">
-                      <span className="text-xs text-[#77766F] font-mono font-medium">
-                        {category.procedures.length} Procedures
-                      </span>
-                      <Link
-                        href={`/treatments/${category.slug}`}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm bg-[#222522] text-[#F4F0E8] text-xs font-semibold hover:bg-[#A58C6A] hover:text-white transition-colors border border-[#222522] shadow-subtle"
-                      >
-                        <span>Department Page</span>
-                        <ArrowRight size={12} />
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Clean Direct Procedure Cards */}
-                  <div className="grid grid-cols-1 gap-4">
-                    {category.procedures.map((proc, pIdx) => {
-                      const procedureHref = `/treatments/${category.slug}/${proc.slug}`
-
-                      return (
-                        <div
-                          key={proc.id}
-                          className="bg-white border border-[#D9D0C3] rounded-sm p-6 sm:p-7 shadow-subtle hover:border-[#A58C6A] transition-all flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 group"
-                        >
-                          <div className="space-y-3 flex-1 min-w-0">
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-2 flex-wrap">
-                                <span className="text-[10px] font-mono text-[#A58C6A] font-semibold uppercase tracking-wider">
-                                  Procedure 0{pIdx + 1}
-                                </span>
-                                {proc.titleFr && (
-                                  <>
-                                    <span className="text-xs text-[#D9D0C3]">&bull;</span>
-                                    <span className="text-xs text-[#77766F] font-serif italic">
-                                      {proc.titleFr}
-                                    </span>
-                                  </>
-                                )}
-                              </div>
-                              <h3 className="font-serif font-medium text-xl sm:text-2xl text-[#222522] group-hover:text-[#A58C6A] transition-colors leading-snug">
-                                <Link href={procedureHref} className="hover:underline">
-                                  {proc.title}
-                                </Link>
-                              </h3>
-                            </div>
-
-                            <p className="text-xs sm:text-sm text-[#77766F] leading-relaxed font-light line-clamp-2 max-w-3xl">
-                              {proc.overview}
-                            </p>
-
-                            {/* Key Clinical Specifications */}
-                            <div className="flex flex-wrap items-center gap-4 text-xs text-[#222522] pt-1">
-                              <div className="flex items-center gap-1.5 text-[11px]">
-                                <Stethoscope size={13} className="text-[#A58C6A]" />
-                                <span className="font-medium">Addresses:</span>
-                                <span className="text-[#77766F] truncate max-w-xs">{proc.addresses}</span>
-                              </div>
-                              <div className="flex items-center gap-1.5 text-[11px]">
-                                <Clock size={13} className="text-[#A58C6A]" />
-                                <span className="font-medium">Recovery:</span>
-                                <span className="text-[#77766F] truncate max-w-xs">{proc.recovery}</span>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* Direct Actions */}
-                          <div className="flex flex-row lg:flex-col items-center lg:items-stretch gap-2.5 shrink-0 w-full lg:w-auto pt-3 lg:pt-0 border-t lg:border-t-0 border-[#D9D0C3]">
-                            <Link
-                              href={procedureHref}
-                              className="flex-1 lg:flex-none py-2.5 px-4 rounded-sm bg-[#222522] hover:bg-[#A58C6A] text-[#F4F0E8] text-xs font-semibold text-center uppercase tracking-wider font-mono transition-colors shadow-subtle flex items-center justify-center gap-1.5 whitespace-nowrap"
-                            >
-                              <span>Procedure Guide &amp; FAQs</span>
-                              <ArrowRight size={13} />
-                            </Link>
-                            <Link
-                              href={`/book-consultation?treatment=${encodeURIComponent(proc.title)}`}
-                              className="py-2.5 px-4 rounded-sm bg-white hover:bg-[#FAF8F5] text-[#222522] border border-[#D9D0C3] hover:border-[#A58C6A] text-xs font-semibold text-center uppercase tracking-wider font-mono transition-colors whitespace-nowrap"
-                            >
-                              <span>Book Consultation</span>
-                            </Link>
-                          </div>
-                        </div>
-                      )
-                    })}
-                  </div>
-                </div>
-              )
-            })
-          )}
-        </div>
-      </section>
-
-      {/* Global Medical Disclaimer Banner */}
-      <section className="bg-white text-[#222522] py-10 border-t border-[#D9D0C3] text-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-1.5 text-[#77766F] leading-relaxed">
-          <p className="font-semibold text-[#222522]">Doctor-Approved Medical Information Note:</p>
-          <p>
-            The surgical descriptions, recovery indications, and risk statements provided above are
-            provisional clinical summaries designed for patient educational orientation. A
-            face-to-face or video consultation with Dr. Matt Stefanelli is required to formulate an
-            accurate surgical treatment plan tailored to your medical history and anatomical
-            proportions.
-          </p>
         </div>
       </section>
     </div>

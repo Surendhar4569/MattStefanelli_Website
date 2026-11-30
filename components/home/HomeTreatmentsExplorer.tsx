@@ -11,14 +11,8 @@ import {
   Sparkles,
   Building2,
   ArrowRight,
-  Clock,
-  Stethoscope,
-  CheckCircle2,
   ChevronRight,
-  ExternalLink,
 } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
-import { Badge } from '@/components/ui/Badge'
 import { TREATMENT_CATEGORY_IMAGES, SITE_IMAGES } from '@/lib/images'
 import treatmentsData from '@/data/treatments.json'
 
@@ -131,14 +125,14 @@ export const HomeTreatmentsExplorer: React.FC = () => {
         </div>
       </div>
 
-      {/* 3. Direct Procedures Showcase Grid — 1-Click Access straight to the Treatment */}
+      {/* 3. Direct Procedures Showcase Grid — Concise & Image-Led */}
       <div className="space-y-4">
         <div className="flex items-center justify-between border-b border-[#D9D0C3] pb-3">
           <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#222522]">
-            Featured Procedures &mdash; Click Any to View Full Clinical Guide
+            Featured Procedures in {activeCategory.name}
           </p>
           <span className="text-xs text-[#77766F] font-mono hidden sm:inline">
-            Direct procedure specifications &amp; FAQs
+            Concise surgical and aesthetic repertoire
           </span>
         </div>
 
@@ -147,74 +141,42 @@ export const HomeTreatmentsExplorer: React.FC = () => {
             const procedureHref = `/treatments/${activeCategory.slug}/${proc.slug}`
 
             return (
-              <div
+              <Link
                 key={proc.id}
-                className="bg-white border border-[#D9D0C3] p-6 sm:p-7 rounded-sm shadow-subtle hover:border-[#A58C6A] transition-all flex flex-col justify-between group space-y-5"
+                href={procedureHref}
+                className="bg-white border border-[#D9D0C3] p-6 sm:p-7 rounded-sm shadow-subtle hover:border-[#A58C6A] transition-all flex flex-col justify-between group space-y-4"
               >
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-1">
                       <span className="text-[10px] font-mono text-[#A58C6A] uppercase font-semibold">
                         Procedure 0{idx + 1}
                       </span>
-                      <h4 className="font-serif font-normal text-xl sm:text-2xl text-[#222522] group-hover:text-[#A58C6A] transition-colors leading-tight">
-                        <Link href={procedureHref} className="hover:underline">
-                          {proc.title}
-                        </Link>
+                      <h4 className="font-serif font-medium text-xl sm:text-2xl text-[#222522] group-hover:text-[#A58C6A] transition-colors leading-tight">
+                        {proc.title}
                       </h4>
                       {proc.titleFr && (
                         <p className="text-xs text-[#77766F] font-serif italic">
-                          French: {proc.titleFr}
+                          {proc.titleFr}
                         </p>
                       )}
                     </div>
 
-                    <Link
-                      href={procedureHref}
-                      className="w-8 h-8 rounded-full bg-[#FAF8F5] border border-[#D9D0C3] flex items-center justify-center text-[#222522] group-hover:bg-[#222522] group-hover:text-[#F4F0E8] transition-colors shrink-0 mt-1"
-                      aria-label={`Open ${proc.title}`}
-                    >
+                    <div className="w-8 h-8 rounded-full bg-[#FAF8F5] border border-[#D9D0C3] flex items-center justify-center text-[#222522] group-hover:bg-[#222522] group-hover:text-[#F4F0E8] transition-colors shrink-0 mt-1">
                       <ArrowRight size={14} />
-                    </Link>
+                    </div>
                   </div>
 
                   <p className="text-xs sm:text-sm text-[#77766F] leading-relaxed font-light line-clamp-3">
                     {proc.overview}
                   </p>
-
-                  {/* Clinical Specifications Strip */}
-                  <div className="bg-[#FAF8F5] p-3 rounded-sm border border-[#D9D0C3]/60 space-y-1 text-xs">
-                    <div className="flex items-start gap-1.5 text-[11px] text-[#222522]">
-                      <Stethoscope size={13} className="text-[#A58C6A] shrink-0 mt-0.5" />
-                      <span className="font-medium text-[#222522]">Addresses:</span>
-                      <span className="text-[#77766F] truncate">{proc.addresses}</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 text-[11px] text-[#222522]">
-                      <Clock size={13} className="text-[#A58C6A] shrink-0" />
-                      <span className="font-medium text-[#222522]">Recovery:</span>
-                      <span className="text-[#77766F] truncate">{proc.recovery}</span>
-                    </div>
-                  </div>
                 </div>
 
-                {/* Direct Action Buttons: Never an intermediary page */}
-                <div className="pt-3 border-t border-[#D9D0C3]/60 flex flex-col sm:flex-row items-center gap-3">
-                  <Link
-                    href={procedureHref}
-                    className="w-full sm:flex-1 py-2.5 px-3 rounded-sm bg-[#222522] hover:bg-[#A58C6A] text-[#F4F0E8] text-xs font-semibold text-center uppercase tracking-wider font-mono transition-colors shadow-subtle flex items-center justify-center gap-1.5"
-                  >
-                    <span>Procedure Guide &amp; FAQs</span>
-                    <ArrowRight size={13} />
-                  </Link>
-
-                  <Link
-                    href={`/book-consultation?treatment=${encodeURIComponent(proc.title)}`}
-                    className="w-full sm:w-auto py-2.5 px-3.5 rounded-sm bg-white hover:bg-[#FAF8F5] text-[#222522] border border-[#D9D0C3] hover:border-[#A58C6A] text-xs font-semibold text-center uppercase tracking-wider font-mono transition-colors"
-                  >
-                    <span>Book</span>
-                  </Link>
+                <div className="pt-3 border-t border-[#D9D0C3]/60 flex items-center justify-between text-xs font-mono font-semibold text-[#222522] group-hover:text-[#A58C6A] uppercase tracking-wider">
+                  <span>View Treatment Details</span>
+                  <ArrowRight size={12} className="transform group-hover:translate-x-1 transition-transform" />
                 </div>
-              </div>
+              </Link>
             )
           })}
         </div>
