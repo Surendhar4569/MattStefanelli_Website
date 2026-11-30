@@ -449,25 +449,25 @@ export default function BookConsultationPage() {
                   </div>
                 </div>
 
-                <div className="pt-4 flex flex-col sm:flex-row items-center gap-3">
+                <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                   <Button
                     type="submit"
                     variant="primary"
-                    size="lg"
-                    className="w-full sm:flex-1 justify-center text-xs font-semibold uppercase tracking-wider font-sans"
+                    size="md"
+                    className="w-full sm:flex-1 justify-center min-h-[48px] text-[11px] font-semibold uppercase tracking-wider font-mono whitespace-nowrap shadow-subtle flex items-center justify-center gap-2 px-4"
                     disabled={isSubmitting}
                   >
-                    <Calendar size={15} />
+                    <Calendar size={14} className="shrink-0" />
                     <span>{isSubmitting ? 'Transmitting Triage...' : 'Book Consultation'}</span>
                   </Button>
 
                   <Button
                     href="/contact"
                     variant="secondary"
-                    size="lg"
-                    className="w-full sm:flex-1 justify-center text-xs font-semibold uppercase tracking-wider font-sans"
+                    size="md"
+                    className="w-full sm:flex-1 justify-center min-h-[48px] text-[11px] font-semibold uppercase tracking-wider font-mono whitespace-nowrap shadow-subtle flex items-center justify-center gap-2 px-4"
                   >
-                    <Send size={15} />
+                    <Send size={14} className="shrink-0" />
                     <span>Submit Confidential Query</span>
                   </Button>
                 </div>
