@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: #153C46;
+    --accent: #347F7C;
+    --bg-white: #FFFFFF;
+    --bg-alt: #F2F6F6;
+    --text-main: #263B42;
+    --text-muted: #71818A;
+    --border: #E7EEEE;
+  }
+
+  body {
+    @apply bg-white text-ink font-sans antialiased selection:bg-surface-ice selection:text-primary;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-primary tracking-tight;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  button, a, input, select, textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Crisp Clean Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F2F6F6;
+}
+::-webkit-scrollbar-thumb {
+  background: #B0C0C6;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #347F7C;
+}
+
+/* Subtle Architectural Accent Line */
+.accent-line-left {
+  height: 2px;
+  background: linear-gradient(90deg, #347F7C 0%, rgba(52, 127, 124, 0.2) 80%, transparent 100%);
+}
+
+.accent-line-center {
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #347F7C 50%, transparent 100%);
+}
+
+/* Legacy fallbacks */
+.gold-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #347F7C 50%, transparent 100%);
+}
+.gold-divider-left {
+  height: 2px;
+  background: linear-gradient(90deg, #347F7C 0%, rgba(52, 127, 124, 0.2) 80%, transparent 100%);
+}
+.teal-divider-left {
+  height: 2px;
+  background: linear-gradient(90deg, #347F7C 0%, rgba(52, 127, 124, 0.2) 80%, transparent 100%);
+}
+.teal-divider-center {
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #347F7C 50%, transparent 100%);
+}
+.gold-shimmer-text {
+  color: #153C46;
+}
+
+/* Clean Professional Card */
+.clean-card {
+  @apply bg-white border border-line rounded shadow-card transition-all duration-200;
+}
+.clean-card:hover {
+  @apply border-accent/40 shadow-elevated;
+}
