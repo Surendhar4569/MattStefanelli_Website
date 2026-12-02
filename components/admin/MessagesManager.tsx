@@ -4,7 +4,6 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import {
   Search,
-  Phone,
   Mail,
   CheckCircle2,
   XCircle,
@@ -140,8 +139,6 @@ export function MessagesManager({ enquiryType, title, subtitle }: MessagesManage
     const subject = `Re: ${item.subject || title} (${item.referenceCode || 'Clinic Enquiry'})`
     return `mailto:${item.email}?subject=${encodeURIComponent(subject)}`
   }
-
-  const buildTelHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`
 
   const isConfidential = enquiryType === 'CONFIDENTIAL_QUERY'
 
@@ -390,33 +387,18 @@ export function MessagesManager({ enquiryType, title, subtitle }: MessagesManage
               </div>
             </div>
 
-            {/* Direct Manual Contact Actions */}
+            {/* Direct Email Action */}
             <div className="space-y-2 pt-2 border-t border-[#D9D0C3]">
               <span className="text-[10px] font-mono uppercase tracking-wider text-[#77766F] block">
-                Manual Contact Actions
+                Manual Contact
               </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {selected.phone ? (
-                  <a
-                    href={buildTelHref(selected.phone)}
-                    className="flex items-center justify-center gap-2 px-4 py-2.5 bg-[#222522] hover:bg-[#A58C6A] text-white rounded-sm text-xs font-mono uppercase tracking-wider transition-colors"
-                  >
-                    <Phone size={13} />
-                    <span>Call</span>
-                  </a>
-                ) : (
-                  <span className="flex items-center justify-center gap-2 px-4 py-2.5 bg-[#FAF8F5] border border-[#D9D0C3] text-[#77766F] rounded-sm text-xs font-mono uppercase">
-                    <Phone size={13} /> No Phone Provided
-                  </span>
-                )}
-                <a
-                  href={buildMailtoHref(selected)}
-                  className="flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-[#222522] hover:bg-[#FAF8F5] text-[#222522] rounded-sm text-xs font-mono uppercase tracking-wider transition-colors"
-                >
-                  <Mail size={13} />
-                  <span>Send Email</span>
-                </a>
-              </div>
+              <a
+                href={buildMailtoHref(selected)}
+                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-[#222522] hover:bg-[#A58C6A] text-white rounded-sm text-xs font-mono uppercase tracking-wider transition-colors"
+              >
+                <Mail size={13} />
+                <span>Send Email</span>
+              </a>
             </div>
 
             {/* Simple Status Actions */}

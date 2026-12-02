@@ -126,6 +126,14 @@ async function run() {
     assert(!contactSrc.includes('dispatchContactEmails'))
   })
 
+  await check('8. Admin enquiry views contain zero tel: links or Call buttons while preserving mailto:', () => {
+    const conSrc = fs.readFileSync(path.join(__dirname, '..', 'components/admin/ConsultationsManager.tsx'), 'utf8')
+    const msgSrc = fs.readFileSync(path.join(__dirname, '..', 'components/admin/MessagesManager.tsx'), 'utf8')
+    assert(!conSrc.includes('tel:') && !conSrc.includes('Call Patient'))
+    assert(!msgSrc.includes('tel:') && !msgSrc.includes('>Call<'))
+    assert(conSrc.includes('mailto:') && msgSrc.includes('mailto:'))
+  })
+
   console.log('\n------------------------------------------------------------------')
   console.log(`UNIT & SECURITY VERIFICATION: PASSED=${passed} | FAILED=${failed}`)
   console.log('------------------------------------------------------------------')

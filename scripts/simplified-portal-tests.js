@@ -319,8 +319,8 @@ async function run() {
       assert.strictEqual((await closedQuery.json()).data.length, 1)
     })
 
-    // 8 & 9. Browser UI verification (tel: Call link, mailto: Email link, simplified sidebar = 4 links + Logout, 3 cards)
-    await test('8 & 9. Rendered Admin Dashboard & Consultation UI verify 4 nav items, 3 KPI cards, tel: and mailto: links', async () => {
+    // 8 & 9. Browser UI verification across Consultations, Confidential & General Contact (desktop + mobile)
+    await test('8 & 9. Admin UI renders plain phone numbers, mailto links & ZERO tel:/Call buttons across all 3 enquiry sections', async () => {
       const userDataDir = path.join('C:\\Users\\raven\\.gemini\\antigravity\\brain\\683ed978-4856-4da6-bec7-dc8746da58a8\\scratch', 'edge-simple-' + runTag)
       fs.mkdirSync(userDataDir, { recursive: true })
       edgeProcess = spawn(
@@ -360,7 +360,6 @@ async function run() {
           expression: `(() => ({
             path: location.pathname,
             navCount: document.querySelectorAll('aside nav a').length,
-            navLabels: Array.from(document.querySelectorAll('aside nav a')).map(a => a.textContent.trim()),
             cards: document.querySelectorAll('main a.group').length,
             overflow: document.documentElement.scrollWidth > window.innerWidth,
           }))()`,
@@ -370,22 +369,68 @@ async function run() {
         assert.strictEqual(dashUi.result.value.cards, 3)
         assert.strictEqual(dashUi.result.value.overflow, false)
 
-        const shotDash = await cdp.send('Page.captureScreenshot', { format: 'png' })
-        fs.writeFileSync('C:\\Users\\raven\\.gemini\\antigravity\\brain\\683ed978-4856-4da6-bec7-dc8746da58a8\\verify_simple_dashboard.png', Buffer.from(shotDash.data, 'base64'))
+        const sectionChecks = [
+          {
+            url: `${BASE}/admin/enquiries/consultations?selected=${encodeURIComponent(newConsultId)}`,
+            expectedPhone: '+971501112233',
+            expectedEmail: `layla.${runTag}@patient.test`,
+            shotName: 'verify_simple_consultations.png',
+          },
+          {
+            url: `${BASE}/admin/enquiries/confidential?selected=${encodeURIComponent(newConfId)}`,
+            expectedPhone: '+971504445566',
+            expectedEmail: `amira.${runTag}@patient.test`,
+          },
+          {
+            url: `${BASE}/admin/enquiries/contact?selected=${encodeURIComponent(newGeneralId)}`,
+            expectedPhone: '+971507778899',
+            expectedEmail: `omar.${runTag}@patient.test`,
+          },
+        ]
 
+        for (const sec of sectionChecks) {
+          await cdp.send('Page.navigate', { url: sec.url })
+          await new Promise((r) => setTimeout(r, 1400))
+          const secUi = await cdp.send('Runtime.evaluate', {
+            returnByValue: true,
+            expression: `(() => {
+              const bodyText = document.querySelector('main')?.innerText || '';
+              const telCount = document.querySelectorAll('a[href^="tel:"]').length;
+              const callBtns = Array.from(document.querySelectorAll('a, button')).filter(el => /^\\s*call(\\s+patient)?\\s*$/i.test(el.textContent || '')).length;
+              const mailtoHref = document.querySelector('a[href^="mailto:"]')?.getAttribute('href') || '';
+              return { bodyText, telCount, callBtns, mailtoHref, overflow: document.documentElement.scrollWidth > window.innerWidth };
+            })()`,
+          })
+          assert.strictEqual(secUi.result.value.telCount, 0, `Expected 0 tel: links on ${sec.url}`)
+          assert.strictEqual(secUi.result.value.callBtns, 0, `Expected 0 Call buttons on ${sec.url}`)
+          assert(secUi.result.value.bodyText.includes(sec.expectedPhone), `Phone ${sec.expectedPhone} missing on ${sec.url}`)
+          assert(secUi.result.value.mailtoHref.startsWith(`mailto:${sec.expectedEmail}?subject=`), `Invalid mailto on ${sec.url}`)
+          assert.strictEqual(secUi.result.value.overflow, false, `Overflow detected on ${sec.url}`)
+
+          if (sec.shotName) {
+            const shot = await cdp.send('Page.captureScreenshot', { format: 'png' })
+            fs.writeFileSync(`C:\\Users\\raven\\.gemini\\antigravity\\brain\\683ed978-4856-4da6-bec7-dc8746da58a8\\${sec.shotName}`, Buffer.from(shot.data, 'base64'))
+          }
+        }
+
+        // Verify mobile responsive layout preserves readable phone without overflow
+        await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true })
         await cdp.send('Page.navigate', { url: `${BASE}/admin/enquiries/consultations?selected=${encodeURIComponent(newConsultId)}` })
-        await new Promise((r) => setTimeout(r, 1600))
-        const conUi = await cdp.send('Runtime.evaluate', {
+        await new Promise((r) => setTimeout(r, 1200))
+        const mobileCheck = await cdp.send('Runtime.evaluate', {
           returnByValue: true,
           expression: `(() => ({
-            telHref: document.querySelector('a[href^="tel:"]')?.getAttribute('href') || '',
-            mailtoHref: document.querySelector('a[href^="mailto:"]')?.getAttribute('href') || '',
+            hasPhone: (document.querySelector('main')?.innerText || '').includes('+971501112233'),
+            telCount: document.querySelectorAll('a[href^="tel:"]').length,
+            mailtoOk: (document.querySelector('a[href^="mailto:"]')?.getAttribute('href') || '').startsWith('mailto:'),
+            overflow: document.documentElement.scrollWidth > window.innerWidth,
           }))()`,
         })
-        assert.strictEqual(conUi.result.value.telHref, 'tel:+971501112233')
-        assert(conUi.result.value.mailtoHref.startsWith(`mailto:layla.${runTag}@patient.test?subject=`))
-        const shotCon = await cdp.send('Page.captureScreenshot', { format: 'png' })
-        fs.writeFileSync('C:\\Users\\raven\\.gemini\\antigravity\\brain\\683ed978-4856-4da6-bec7-dc8746da58a8\\verify_simple_consultations.png', Buffer.from(shotCon.data, 'base64'))
+        assert.strictEqual(mobileCheck.result.value.hasPhone, true)
+        assert.strictEqual(mobileCheck.result.value.telCount, 0)
+        assert.strictEqual(mobileCheck.result.value.mailtoOk, true)
+        assert.strictEqual(mobileCheck.result.value.overflow, false)
+
         cdp.close()
       } finally {
         if (edgeProcess) edgeProcess.kill()
