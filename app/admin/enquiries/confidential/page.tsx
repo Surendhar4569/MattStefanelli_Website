@@ -7,7 +7,7 @@ export default function ConfidentialQueriesPage() {
       <MessagesManager
         enquiryType="CONFIDENTIAL_QUERY"
         title="Confidential Queries"
-        subtitle="Restricted Patient Communications • POST /api/contact"
+        subtitle="Private Medical Questions & Discreet Patient Enquiries"
       />
     </Suspense>
   )

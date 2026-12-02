@@ -5,7 +5,6 @@ import { hashOneTimeToken } from '@/lib/crypto'
 import { checkRateLimit } from '@/lib/rate-limit'
 import { extractClientIp, verifySameOriginRequest } from '@/lib/security'
 import { resetPasswordSchema } from '@/lib/validators'
-import { dispatchSecurityAccountAlert } from '@/lib/email'
 
 export async function GET(req: NextRequest) {
   const token = new URL(req.url).searchParams.get('token')?.trim()
@@ -134,16 +133,6 @@ export async function POST(req: NextRequest) {
 
       return { ...record.user, isRecovery: record.isRecovery }
     })
-
-    await dispatchSecurityAccountAlert({
-      recipientName: updatedUser.name,
-      recipientEmail: updatedUser.email,
-      eventType: updatedUser.isRecovery ? 'RECOVERY_COMPLETED' : 'PASSWORD_CHANGED',
-      summaryText: updatedUser.isRecovery
-        ? 'Your Super Admin recovery password reset has been completed and all earlier sessions were signed out.'
-        : 'Your Clinic CRM Portal password was changed and all previous active sessions were revoked.',
-      dedupeId: `${updatedUser.id}:${now.getTime()}`,
-    }).catch(() => {})
 
     return NextResponse.json({
       success: true,

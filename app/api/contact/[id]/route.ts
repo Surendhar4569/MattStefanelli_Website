@@ -2,70 +2,54 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { requireAdminApi } from '@/lib/auth'
 import { decryptSensitiveText } from '@/lib/crypto'
-import { hasPermission } from '@/lib/rbac'
 import { extractClientIp, verifySameOriginRequest, writeAuditLog } from '@/lib/security'
-import { updateContactSchema } from '@/lib/validators'
+import { updateEnquiryStatusSchema } from '@/lib/validators'
 
 export async function GET(
   req: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const guard = await requireAdminApi(req, 'confidential.read')
+  const guard = await requireAdminApi(req)
   if (!guard.authorized) return guard.response
 
   try {
     const msg = await prisma.contactMessage.findFirst({
       where: { id: params.id, deletedAt: null },
-      include: {
-        assignedTo: { select: { id: true, name: true, email: true, role: true } },
-        notes: {
-          orderBy: { createdAt: 'desc' },
-          include: { author: { select: { id: true, name: true, role: true } } },
-        },
-        followUps: {
-          orderBy: { scheduledAt: 'desc' },
-          include: { assignedTo: { select: { id: true, name: true, role: true } } },
-        },
-        assignments: {
-          orderBy: { createdAt: 'desc' },
-          include: {
-            assignedTo: { select: { id: true, name: true, role: true } },
-            assignedBy: { select: { id: true, name: true, role: true } },
-          },
-        },
-        emailLogs: { orderBy: { createdAt: 'desc' } },
-      },
     })
 
     if (!msg) {
       return NextResponse.json({ error: 'Message not found.' }, { status: 404 })
     }
 
-    if (guard.user.role === 'DOCTOR' && msg.assignedToId !== guard.user.userId) {
-      return NextResponse.json(
-        { error: 'Confidential messages are restricted to assigned staff.' },
-        { status: 403 }
-      )
+    if (msg.enquiryType === 'CONFIDENTIAL_QUERY') {
+      await writeAuditLog({
+        action: 'VIEW_CONFIDENTIAL_MESSAGE',
+        entity: 'ContactMessage',
+        entityId: msg.id,
+        performedBy: guard.user.userId,
+        details: `Viewed confidential query (${msg.referenceCode || msg.id})`,
+        ipAddress: extractClientIp(req),
+      })
     }
-
-    await writeAuditLog({
-      action: 'VIEW_CONFIDENTIAL_MESSAGE',
-      entity: 'ContactMessage',
-      entityId: msg.id,
-      performedBy: guard.user.userId,
-      details: `Viewed ${msg.enquiryType} (${msg.referenceCode || msg.id})`,
-      ipAddress: extractClientIp(req),
-    })
 
     return NextResponse.json({
       success: true,
       data: {
-        ...msg,
+        id: msg.id,
+        referenceCode: msg.referenceCode,
+        enquiryType: msg.enquiryType,
+        fullName: msg.fullName,
+        email: msg.email,
+        phone: msg.phone,
+        subject: msg.subject,
         message: decryptSensitiveText(msg.message, msg.isEncrypted),
-        notes: msg.notes.map((n) => ({
-          ...n,
-          content: decryptSensitiveText(n.content, n.isEncrypted),
-        })),
+        isRead: msg.isRead,
+        status:
+          msg.followUpStatus === 'CONTACTED' || msg.followUpStatus === 'CLOSED'
+            ? msg.followUpStatus
+            : 'NEW',
+        closedAt: msg.closedAt,
+        createdAt: msg.createdAt,
       },
     })
   } catch (err) {
@@ -82,7 +66,7 @@ export async function PATCH(
     return NextResponse.json({ error: 'Cross-origin request rejected.' }, { status: 403 })
   }
 
-  const guard = await requireAdminApi(req, 'confidential.manage')
+  const guard = await requireAdminApi(req)
   if (!guard.authorized) return guard.response
 
   try {
@@ -94,142 +78,56 @@ export async function PATCH(
     }
 
     const body = await req.json().catch(() => null)
-    const parsed = updateContactSchema.safeParse(body)
+    const parsed = updateEnquiryStatusSchema.safeParse(body)
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0]?.message || 'Invalid update payload.' },
+        { error: parsed.error.issues[0]?.message || 'Invalid status update payload.' },
         { status: 400 }
       )
     }
 
-    const input = parsed.data
-    if (input.assignedToId !== undefined && !hasPermission(guard.user.role, 'enquiries.assign')) {
-      return NextResponse.json({ error: 'Permission denied to reassign staff.' }, { status: 403 })
-    }
-
-    if (input.assignedToId) {
-      const targetUser = await prisma.adminUser.findFirst({
-        where: { id: input.assignedToId, isActive: true },
-      })
-      if (!targetUser) {
-        return NextResponse.json({ error: 'Assignee not found or inactive.' }, { status: 400 })
-      }
-    }
-
-    let nextIsRead = existing.isRead
-    let nextStatus = existing.status
-    if (input.isRead !== undefined) {
-      nextIsRead = input.isRead
-      nextStatus = input.isRead ? (existing.status === 'REPLIED' ? 'REPLIED' : 'READ') : 'UNREAD'
-    } else if (input.status !== undefined) {
-      nextStatus = input.status
-      nextIsRead = input.status !== 'UNREAD'
-    }
-
-    const nextFollowUpStatus = input.closeEnquiry
-      ? 'CLOSED'
-      : input.followUpStatus ?? existing.followUpStatus
-
-    const updated = await prisma.$transaction(async (tx) => {
-      const record = await tx.contactMessage.update({
-        where: { id: existing.id },
-        data: {
-          isRead: nextIsRead,
-          status: nextStatus,
-          followUpStatus: nextFollowUpStatus,
-          assignedToId: input.assignedToId !== undefined ? input.assignedToId : existing.assignedToId,
-          nextFollowUpAt:
-            input.nextFollowUpAt !== undefined
-              ? input.nextFollowUpAt
-                ? new Date(input.nextFollowUpAt)
-                : null
-              : existing.nextFollowUpAt,
-          coordinatorNotes:
-            input.coordinatorNotes !== undefined
-              ? input.coordinatorNotes
-              : existing.coordinatorNotes,
-          closedAt: nextFollowUpStatus === 'CLOSED' ? new Date() : null,
-        },
-        include: {
-          assignedTo: { select: { id: true, name: true, email: true, role: true } },
-        },
-      })
-
-      if (input.assignedToId && input.assignedToId !== existing.assignedToId) {
-        await tx.enquiryAssignment.create({
-          data: {
-            targetType: 'CONTACT',
-            contactMessageId: existing.id,
-            assignedToId: input.assignedToId,
-            assignedById: guard.user.userId,
-          },
-        })
-      }
-
-      return record
+    const nextStatus = parsed.data.status
+    const updated = await prisma.contactMessage.update({
+      where: { id: existing.id },
+      data: {
+        followUpStatus: nextStatus,
+        status: nextStatus,
+        isRead: nextStatus !== 'NEW',
+        closedAt: nextStatus === 'CLOSED' ? new Date() : null,
+      },
     })
 
     await writeAuditLog({
-      action: 'UPDATE_CONFIDENTIAL_MESSAGE',
+      action:
+        existing.enquiryType === 'CONFIDENTIAL_QUERY'
+          ? 'UPDATE_CONFIDENTIAL_STATUS'
+          : 'UPDATE_CONTACT_STATUS',
       entity: 'ContactMessage',
       entityId: existing.id,
       performedBy: guard.user.userId,
-      details: `isRead=${updated.isRead}; followUpStatus=${updated.followUpStatus}`,
+      details: `status=${existing.followUpStatus}->${updated.followUpStatus}`,
       ipAddress: extractClientIp(req),
     })
 
     return NextResponse.json({
       success: true,
       data: {
-        ...updated,
+        id: updated.id,
+        referenceCode: updated.referenceCode,
+        enquiryType: updated.enquiryType,
+        fullName: updated.fullName,
+        email: updated.email,
+        phone: updated.phone,
+        subject: updated.subject,
         message: decryptSensitiveText(updated.message, updated.isEncrypted),
+        isRead: updated.isRead,
+        status: updated.followUpStatus,
+        closedAt: updated.closedAt,
+        createdAt: updated.createdAt,
       },
     })
   } catch (err) {
-    console.error('Update Contact Error:', err instanceof Error ? err.message : 'unknown')
-    return NextResponse.json({ error: 'Unable to update message.' }, { status: 500 })
-  }
-}
-
-export async function DELETE(
-  req: NextRequest,
-  { params }: { params: { id: string } }
-) {
-  if (!verifySameOriginRequest(req)) {
-    return NextResponse.json({ error: 'Cross-origin request rejected.' }, { status: 403 })
-  }
-
-  const guard = await requireAdminApi(req, 'enquiries.delete')
-  if (!guard.authorized) return guard.response
-
-  try {
-    const existing = await prisma.contactMessage.findUnique({ where: { id: params.id } })
-    if (!existing) {
-      return NextResponse.json({ error: 'Message not found.' }, { status: 404 })
-    }
-
-    const hardDelete = new URL(req.url).searchParams.get('hard') === 'true'
-    if (hardDelete) {
-      await prisma.contactMessage.delete({ where: { id: existing.id } })
-    } else {
-      await prisma.contactMessage.update({
-        where: { id: existing.id },
-        data: { deletedAt: new Date(), followUpStatus: 'CLOSED', closedAt: new Date() },
-      })
-    }
-
-    await writeAuditLog({
-      action: hardDelete ? 'HARD_DELETE_CONTACT' : 'SOFT_DELETE_CONTACT',
-      entity: 'ContactMessage',
-      entityId: existing.id,
-      performedBy: guard.user.userId,
-      details: `PDPL retention removal (${existing.referenceCode || existing.id})`,
-      ipAddress: extractClientIp(req),
-    })
-
-    return NextResponse.json({ success: true })
-  } catch (err) {
-    console.error('Delete Contact Error:', err instanceof Error ? err.message : 'unknown')
-    return NextResponse.json({ error: 'Unable to delete message.' }, { status: 500 })
+    console.error('Update Message Status Error:', err instanceof Error ? err.message : 'unknown')
+    return NextResponse.json({ error: 'Unable to update message status.' }, { status: 500 })
   }
 }

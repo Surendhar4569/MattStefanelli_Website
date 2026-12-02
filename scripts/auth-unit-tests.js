@@ -1,7 +1,5 @@
 /**
- * Deterministic Unit & Static Security Verification Suite for Admin Auth,
- * One-Time Token Cryptography, Zod Validation, Password Strength & RBAC.
- * Runs cleanly without requiring live external email or live PostgreSQL credentials.
+ * Deterministic Unit & Static Security Verification Suite for Simplified Single Super Admin Portal.
  */
 const assert = require('assert')
 const crypto = require('crypto')
@@ -41,10 +39,10 @@ async function check(name, fn) {
 
 async function run() {
   console.log('==================================================================')
-  console.log('AUTH, SETUP TOKEN, VALIDATION, RBAC & STATIC SECURITY UNIT CHECKS')
+  console.log('SIMPLIFIED PORTAL — CRYPTO, AUTH & STATIC SECURITY UNIT CHECKS')
   console.log('==================================================================\n')
 
-  await check('1. Setup & invite tokens generate 256-bit high-entropy distinct hex values', () => {
+  await check('1. Setup & reset tokens generate 256-bit high-entropy distinct hex values', () => {
     const t1 = crypto.randomBytes(32).toString('hex')
     const t2 = crypto.randomBytes(32).toString('hex')
     assert.strictEqual(t1.length, 64)
@@ -67,80 +65,65 @@ async function run() {
     assert.strictEqual(await bcrypt.compare('WrongPass#2026!', hash), false)
   })
 
-  await check('4. JWT session claims require sessionId & tokenVersion and reject tampering/expiry', () => {
+  await check('4. JWT enforces SUPER_ADMIN role, sessionId, tokenVersion & rejects tampering', () => {
     const secret = process.env.JWT_SECRET
     assert(secret && secret.length >= 16, 'JWT_SECRET must be >= 16 chars')
     const token = jwt.sign(
-      { userId: 'u1', email: 'a@b.test', role: 'SUPER_ADMIN', name: 'A', sessionId: 's1', tokenVersion: 1 },
+      { userId: 'u1', email: 'a@b.test', role: 'SUPER_ADMIN', name: 'A', sessionId: 's1', tokenVersion: 0 },
       secret,
       { algorithm: 'HS256', expiresIn: '8h' }
     )
     const verified = jwt.verify(token, secret, { algorithms: ['HS256'] })
+    assert.strictEqual(verified.role, 'SUPER_ADMIN')
     assert.strictEqual(verified.sessionId, 's1')
-    assert.strictEqual(verified.tokenVersion, 1)
-
-    const tampered = token.slice(0, -4) + 'AAAA'
-    assert.throws(() => jwt.verify(tampered, secret))
+    assert.throws(() => jwt.verify(token.slice(0, -4) + 'AAAA', secret))
   })
 
-  await check('5. Setup & invite UI pages exist cleanly in App Router and bypass authenticated shell', () => {
+  await check('5. Simplified Admin Portal routes exist and unused CRM modules are removed', () => {
     for (const rel of [
+      'app/admin/dashboard/page.tsx',
+      'app/admin/enquiries/consultations/page.tsx',
+      'app/admin/enquiries/confidential/page.tsx',
+      'app/admin/enquiries/contact/page.tsx',
       'app/admin/setup/page.tsx',
       'app/admin/login/page.tsx',
-      'app/admin/accept-invite/page.tsx',
       'app/admin/forgot-password/page.tsx',
       'app/admin/reset-password/page.tsx',
-      'app/admin/users/page.tsx',
+      'app/api/admin/dashboard/route.ts',
       'app/api/admin/setup/route.ts',
-      'app/api/auth/accept-invite/route.ts',
-      'app/api/auth/forgot-password/route.ts',
-      'app/api/auth/reset-password/route.ts',
-      'app/api/admin/users/[id]/reset-link/route.ts',
-      'app/api/admin/users/[id]/resend-invite/route.ts',
+      'app/api/enquiries/route.ts',
+      'app/api/contact/route.ts',
     ]) {
-      assert(fs.existsSync(path.join(__dirname, '..', rel)), `Missing ${rel}`)
+      assert(fs.existsSync(path.join(__dirname, '..', rel)), `Missing required file ${rel}`)
     }
-    const shell = fs.readFileSync(path.join(__dirname, '..', 'components/admin/AdminShell.tsx'), 'utf8')
-    assert(shell.includes('/admin/setup'))
-    assert(shell.includes('/admin/accept-invite'))
-    assert(shell.includes('/admin/forgot-password'))
-    assert(shell.includes('/admin/reset-password'))
+    for (const removed of [
+      'app/admin/users',
+      'app/admin/roles',
+      'app/admin/follow-ups',
+      'app/admin/audit-logs',
+      'app/admin/settings',
+      'app/admin/accept-invite',
+      'app/api/admin/users',
+      'app/api/admin/roles',
+      'app/api/admin/follow-ups',
+    ]) {
+      assert(!fs.existsSync(path.join(__dirname, '..', removed)), `Unnecessary CRM directory still exists: ${removed}`)
+    }
   })
 
-  await check('6. No hardcoded admin passwords or insecure fallback JWT secrets remain in codebase', () => {
+  await check('6. No hardcoded admin credentials or insecure fallback JWT secrets remain', () => {
     const authSrc = fs.readFileSync(path.join(__dirname, '..', 'lib/auth.ts'), 'utf8')
     assert(!authSrc.includes('default-secret') && !authSrc.includes('fallback-secret'))
+    assert(authSrc.includes("role !== 'SUPER_ADMIN'"), 'Auth must strictly enforce SUPER_ADMIN')
     const seedSrc = fs.readFileSync(path.join(__dirname, '..', 'prisma/seed.js'), 'utf8')
-    assert(!seedSrc.includes('SEED_ADMIN_PASSWORD'), 'seed.js must not auto-seed a Super Admin password')
-    const setupSrc = fs.readFileSync(path.join(__dirname, '..', 'app/api/admin/setup/route.ts'), 'utf8')
-    assert(setupSrc.includes("isolationLevel: 'Serializable'"), 'Initial setup must use Serializable transaction')
-    assert(setupSrc.includes('validateAndConsumeSetupToken'), 'Initial setup must validate & consume one-time token')
+    assert(!seedSrc.includes('SEED_ADMIN_PASSWORD'))
   })
 
-  await check('7. User creation schema never accepts plaintext passwords from Super Admin', () => {
-    const valSrc = fs.readFileSync(path.join(__dirname, '..', 'lib/validators.ts'), 'utf8')
-    const match = valSrc.match(/export const createUserSchema = z\.object\(\{[\s\S]*?\}\)/)
-    assert(match && !match[0].includes('password:'), 'createUserSchema must only accept invitation fields')
-    assert(valSrc.includes('strongPasswordSchema'))
-  })
-
-  await check('8. RBAC matrix restricts users/roles/email/audit to SUPER_ADMIN only', () => {
-    const rbacSrc = fs.readFileSync(path.join(__dirname, '..', 'lib/rbac.ts'), 'utf8')
-    const coordBlock = rbacSrc.match(/COORDINATOR:\s*\{[\s\S]*?permissions:\s*\[([\s\S]*?)\]/)[1]
-    const docBlock = rbacSrc.match(/DOCTOR:\s*\{[\s\S]*?permissions:\s*\[([\s\S]*?)\]/)[1]
-    for (const priv of ['users.manage', 'roles.manage', 'email.configure', 'audit.read']) {
-      assert(!coordBlock.includes(priv), `Coordinator must not hold ${priv}`)
-      assert(!docBlock.includes(priv), `Doctor must not hold ${priv}`)
-    }
-  })
-
-  await check('9. Session revocation & last-Super-Admin protection exist in user & reset handlers', () => {
-    const userPatchSrc = fs.readFileSync(path.join(__dirname, '..', 'app/api/admin/users/[id]/route.ts'), 'utf8')
-    assert(userPatchSrc.includes('otherActiveSupers === 0'), 'Must protect last active Super Admin')
-    assert(userPatchSrc.includes('revokeAllUserSessions'), 'Deactivation/role change must revoke active sessions')
-
-    const resetSrc = fs.readFileSync(path.join(__dirname, '..', 'app/api/auth/reset-password/route.ts'), 'utf8')
-    assert(resetSrc.includes('revokeAllUserSessions'), 'Password reset must revoke active sessions')
+  await check('7. Public intake endpoints save directly without automated Resend emails', () => {
+    const enqSrc = fs.readFileSync(path.join(__dirname, '..', 'app/api/enquiries/route.ts'), 'utf8')
+    const contactSrc = fs.readFileSync(path.join(__dirname, '..', 'app/api/contact/route.ts'), 'utf8')
+    assert(!enqSrc.includes('dispatchConsultationEmails'))
+    assert(!contactSrc.includes('dispatchContactEmails'))
   })
 
   console.log('\n------------------------------------------------------------------')

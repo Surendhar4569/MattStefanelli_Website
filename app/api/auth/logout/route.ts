@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { ADMIN_COOKIE_NAME, revokeSessionById, verifyToken } from '@/lib/auth'
+import { ADMIN_COOKIE_NAME, isSecureCookieContext, revokeSessionById, verifyToken } from '@/lib/auth'
 import { extractClientIp, writeAuditLog } from '@/lib/security'
 
 export async function POST(req: NextRequest) {
@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
   res.cookies.set(ADMIN_COOKIE_NAME, '', {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: isSecureCookieContext(req),
     path: '/',
     maxAge: 0,
   })

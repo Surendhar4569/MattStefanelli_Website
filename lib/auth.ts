@@ -4,7 +4,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
 import { Prisma } from '@prisma/client'
 import { prisma } from './prisma'
-import { AdminRoleName, PermissionCode, hasPermission, normalizeRole } from './rbac'
 import { ADMIN_COOKIE_NAME, SESSION_TTL_SECONDS } from './constants'
 
 export { ADMIN_COOKIE_NAME }
@@ -12,7 +11,7 @@ export { ADMIN_COOKIE_NAME }
 export interface AdminSession {
   userId: string
   email: string
-  role: AdminRoleName
+  role: 'SUPER_ADMIN'
   name: string
   sessionId: string
   tokenVersion: number
@@ -47,9 +46,8 @@ export function createToken(payload: Omit<AdminSession, 'iat' | 'exp'>): string 
 export function verifyToken(token: string): AdminSession | null {
   try {
     const decoded = jwt.verify(token, getJwtSecret(), { algorithms: ['HS256'] }) as AdminSession
-    const role = normalizeRole(decoded.role)
     if (
-      !role ||
+      decoded.role !== 'SUPER_ADMIN' ||
       !decoded.userId ||
       !decoded.email ||
       !decoded.sessionId ||
@@ -57,7 +55,7 @@ export function verifyToken(token: string): AdminSession | null {
     ) {
       return null
     }
-    return { ...decoded, role }
+    return decoded
   } catch {
     return null
   }
@@ -68,7 +66,7 @@ export async function createSessionAndToken(params: {
     id: string
     email: string
     name: string
-    role: AdminRoleName
+    role: 'SUPER_ADMIN'
     tokenVersion: number
   }
   ipAddress?: string | null
@@ -87,7 +85,7 @@ export async function createSessionAndToken(params: {
   const token = createToken({
     userId: params.user.id,
     email: params.user.email,
-    role: params.user.role,
+    role: 'SUPER_ADMIN',
     name: params.user.name,
     sessionId: session.id,
     tokenVersion: params.user.tokenVersion,
@@ -120,11 +118,19 @@ export async function revokeAllUserSessions(
   })
 }
 
-export function buildSessionCookieOptions() {
+export function isSecureCookieContext(req?: NextRequest): boolean {
+  if (req) {
+    if (req.nextUrl.protocol === 'https:') return true
+    if (req.headers.get('x-forwarded-proto')?.includes('https')) return true
+  }
+  return (process.env.NEXT_PUBLIC_SITE_URL || '').startsWith('https://')
+}
+
+export function buildSessionCookieOptions(req?: NextRequest) {
   return {
     httpOnly: true,
     sameSite: 'lax' as const,
-    secure: process.env.NODE_ENV === 'production',
+    secure: isSecureCookieContext(req),
     path: '/',
     maxAge: SESSION_TTL_SECONDS,
   }
@@ -146,28 +152,22 @@ async function validateLiveSession(decoded: AdminSession): Promise<AdminSession 
     }),
   ])
 
-  if (!dbUser || !dbUser.isActive) return null
+  if (!dbUser || !dbUser.isActive || dbUser.role !== 'SUPER_ADMIN') return null
   if (dbUser.tokenVersion !== decoded.tokenVersion) return null
   if (!dbSession || dbSession.userId !== dbUser.id || dbSession.revokedAt !== null) return null
   if (dbSession.expiresAt.getTime() <= Date.now()) return null
-
-  const role = normalizeRole(dbUser.role)
-  if (!role) return null
 
   return {
     userId: dbUser.id,
     email: dbUser.email,
     name: dbUser.name,
-    role,
+    role: 'SUPER_ADMIN',
     sessionId: dbSession.id,
     tokenVersion: dbUser.tokenVersion,
   }
 }
 
-export async function requireAdminApi(
-  req: NextRequest,
-  requiredPermission?: PermissionCode
-): Promise<AuthGuardResult> {
+export async function requireAdminApi(req: NextRequest): Promise<AuthGuardResult> {
   try {
     let token = req.cookies.get(ADMIN_COOKIE_NAME)?.value
     if (!token) {
@@ -196,14 +196,7 @@ export async function requireAdminApi(
     if (!activeUser) {
       return {
         authorized: false,
-        response: NextResponse.json({ error: 'Session revoked or account disabled.' }, { status: 401 }),
-      }
-    }
-
-    if (requiredPermission && !hasPermission(activeUser.role, requiredPermission)) {
-      return {
-        authorized: false,
-        response: NextResponse.json({ error: 'Insufficient permissions for this action.' }, { status: 403 }),
+        response: NextResponse.json({ error: 'Session revoked or unauthorized.' }, { status: 401 }),
       }
     }
 

@@ -2,37 +2,11 @@
 
 import React, { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
-import {
-  Search,
-  ChevronLeft,
-  ChevronRight,
-  X,
-  CalendarPlus,
-  MessageSquarePlus,
-  Clock,
-  CheckCircle2,
-  Trash2,
-} from 'lucide-react'
-import { StatusBadge } from './StatusBadge'
+import { Search, Phone, Mail, CheckCircle2, XCircle, Eye, X, ChevronLeft, ChevronRight } from 'lucide-react'
+import { StatusBadge } from '@/components/admin/StatusBadge'
+import { StatusConfirmModal } from '@/components/admin/StatusConfirmModal'
 
-const STATUS_OPTIONS = [
-  'NEW',
-  'PENDING_REVIEW',
-  'CONTACTED',
-  'FOLLOW_UP_REQUIRED',
-  'CONSULTATION_SCHEDULED',
-  'CONSULTATION_COMPLETED',
-  'CLOSED',
-  'CANCELLED',
-]
-
-interface StaffOption {
-  id: string
-  name: string
-  role: string
-}
-
-interface ConsultationListItem {
+export interface ConsultationRecord {
   id: string
   referenceCode: string | null
   fullName: string
@@ -47,757 +21,453 @@ interface ConsultationListItem {
   preferredDate: string | null
   preferredTime: string | null
   message: string | null
-  consentAgreed: boolean
-  consentTimestamp: string | null
-  status: string
-  coordinatorNotes: string | null
-  assignedToId: string | null
-  assignedTo: { id: string; name: string; role: string } | null
-  nextFollowUpAt: string | null
+  status: 'NEW' | 'CONTACTED' | 'CLOSED'
   createdAt: string
 }
 
-interface ConsultationDetail extends ConsultationListItem {
-  notes: {
-    id: string
-    content: string
-    isClinical: boolean
-    createdAt: string
-    author: { name: string; role: string } | null
-  }[]
-  followUps: {
-    id: string
-    scheduledAt: string
-    status: string
-    contactMethod: string
-    attemptNumber: number
-    outcome: string | null
-    notes: string | null
-    assignedTo: { name: string } | null
-  }[]
-  appointments: {
-    id: string
-    scheduledStart: string
-    consultationFormat: string
-    location: string
-    verifiedBooked: boolean
-    bookingReference: string | null
-    status: string
-    doctor: { name: string } | null
-  }[]
-  assignments: {
-    id: string
-    createdAt: string
-    assignedTo: { name: string }
-    assignedBy: { name: string } | null
-  }[]
-}
+const STATUS_FILTERS: ('ALL' | 'NEW' | 'CONTACTED' | 'CLOSED')[] = [
+  'ALL',
+  'NEW',
+  'CONTACTED',
+  'CLOSED',
+]
 
 export function ConsultationsManager() {
   const searchParams = useSearchParams()
-  const initialSelected = searchParams?.get('selected') || ''
-  const initialStatus = searchParams?.get('status') || 'ALL'
+  const preselectedId = searchParams?.get('selected') || ''
 
-  const [items, setItems] = useState<ConsultationListItem[]>([])
-  const [staff, setStaff] = useState<StaffOption[]>([])
-  const [currentUserRole, setCurrentUserRole] = useState<string>('COORDINATOR')
-  const [statusFilter, setStatusFilter] = useState(initialStatus)
-  const [assigneeFilter, setAssigneeFilter] = useState('')
-  const [searchQuery, setSearchQuery] = useState('')
+  const [items, setItems] = useState<ConsultationRecord[]>([])
+  const [selected, setSelected] = useState<ConsultationRecord | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [totalCount, setTotalCount] = useState(0)
   const [page, setPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
-  const [totalCount, setTotalCount] = useState(0)
-  const [loading, setLoading] = useState(true)
 
-  const [selectedId, setSelectedId] = useState<string>(initialSelected)
-  const [detail, setDetail] = useState<ConsultationDetail | null>(null)
-  const [detailLoading, setDetailLoading] = useState(false)
-  const [actionMsg, setActionMsg] = useState('')
-  const [actionError, setActionError] = useState('')
+  const [q, setQ] = useState('')
+  const [statusFilter, setStatusFilter] = useState<'ALL' | 'NEW' | 'CONTACTED' | 'CLOSED'>('ALL')
 
-  // Sub-forms inside detail drawer
-  const [noteText, setNoteText] = useState('')
-  const [isClinicalNote, setIsClinicalNote] = useState(false)
-  const [followDate, setFollowDate] = useState('')
-  const [followMethod, setFollowMethod] = useState('WhatsApp')
-  const [followNotes, setFollowNotes] = useState('')
-  const [slotStart, setSlotStart] = useState('')
-  const [slotFormat, setSlotFormat] = useState<'IN_PERSON_DUBAI' | 'ONLINE_VIDEO'>('IN_PERSON_DUBAI')
-  const [slotVerified, setSlotVerified] = useState(false)
-  const [slotRef, setSlotRef] = useState('')
+  const [confirmState, setConfirmState] = useState<{
+    record: ConsultationRecord
+    nextStatus: 'NEW' | 'CONTACTED' | 'CLOSED'
+  } | null>(null)
+  const [updating, setUpdating] = useState(false)
+  const [feedback, setFeedback] = useState('')
+  const [errorMsg, setErrorMsg] = useState('')
 
   const loadList = useCallback(async () => {
     setLoading(true)
-    const params = new URLSearchParams({
-      page: String(page),
-      pageSize: '15',
-    })
-    if (statusFilter && statusFilter !== 'ALL') params.set('status', statusFilter)
-    if (assigneeFilter) params.set('assignedTo', assigneeFilter)
-    if (searchQuery.trim()) params.set('q', searchQuery.trim())
-
+    setErrorMsg('')
     try {
+      const params = new URLSearchParams()
+      if (q.trim()) params.set('q', q.trim())
+      if (statusFilter !== 'ALL') params.set('status', statusFilter)
+      params.set('page', String(page))
+      params.set('pageSize', '20')
+
       const res = await fetch(`/api/enquiries?${params.toString()}`)
-      const json = await res.json()
-      if (res.ok) {
-        setItems(json.data || [])
-        setTotalPages(json.totalPages || 1)
-        setTotalCount(json.count || 0)
+      const json = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(json.error || 'Failed to load consultation enquiries.')
+
+      const list: ConsultationRecord[] = json.data || []
+      setItems(list)
+      setTotalCount(json.count || 0)
+      setTotalPages(json.totalPages || 1)
+
+      if (preselectedId && !selected) {
+        const hit = list.find((item) => item.id === preselectedId)
+        if (hit) setSelected(hit)
       }
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : 'Unable to load consultation enquiries.')
     } finally {
       setLoading(false)
     }
-  }, [page, statusFilter, assigneeFilter, searchQuery])
-
-  const loadDetail = useCallback(async (id: string) => {
-    if (!id) {
-      setDetail(null)
-      return
-    }
-    setDetailLoading(true)
-    setActionError('')
-    try {
-      const res = await fetch(`/api/enquiries/${id}`)
-      const json = await res.json()
-      if (res.ok) {
-        setDetail(json.data)
-      } else {
-        setActionError(json.error || 'Unable to load details')
-      }
-    } finally {
-      setDetailLoading(false)
-    }
-  }, [])
-
-  useEffect(() => {
-    fetch('/api/auth/me')
-      .then((r) => r.json())
-      .then((d) => {
-        if (d.user?.role) setCurrentUserRole(d.user.role)
-      })
-      .catch(() => {})
-    fetch('/api/admin/users?mode=assignees')
-      .then((r) => r.json())
-      .then((d) => {
-        if (d.data) setStaff(d.data)
-      })
-      .catch(() => {})
-  }, [])
+  }, [q, statusFilter, page, preselectedId, selected])
 
   useEffect(() => {
     loadList()
   }, [loadList])
 
-  useEffect(() => {
-    if (selectedId) loadDetail(selectedId)
-  }, [selectedId, loadDetail])
-
-  const updateEnquiryField = async (patch: Record<string, unknown>, feedback: string) => {
-    if (!detail) return
-    setActionError('')
-    setActionMsg('')
-    const res = await fetch(`/api/enquiries/${detail.id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(patch),
-    })
-    const json = await res.json()
-    if (!res.ok) {
-      setActionError(json.error || 'Update failed')
-      return
+  const openDetails = async (item: ConsultationRecord) => {
+    setSelected(item)
+    const res = await fetch(`/api/enquiries/${item.id}`)
+    const json = await res.json().catch(() => ({}))
+    if (res.ok && json.data) {
+      setSelected(json.data)
     }
-    setActionMsg(feedback)
-    await Promise.all([loadDetail(detail.id), loadList()])
   }
 
-  const handleAddNote = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!detail || !noteText.trim()) return
-    setActionError('')
-    const res = await fetch('/api/admin/notes', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        targetType: 'CONSULTATION',
-        targetId: detail.id,
-        content: noteText,
-        isClinical: isClinicalNote,
-      }),
-    })
-    const json = await res.json()
-    if (!res.ok) {
-      setActionError(json.error || 'Failed to save note')
-      return
-    }
-    setNoteText('')
-    setActionMsg('Note saved to enquiry timeline.')
-    await loadDetail(detail.id)
-  }
-
-  const handleScheduleFollowUp = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!detail || !followDate) return
-    setActionError('')
-    const res = await fetch('/api/admin/follow-ups', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        targetType: 'CONSULTATION',
-        targetId: detail.id,
-        scheduledAt: new Date(followDate).toISOString(),
-        contactMethod: followMethod,
-        notes: followNotes || null,
-        assignedToId: detail.assignedToId || null,
-      }),
-    })
-    const json = await res.json()
-    if (!res.ok) {
-      setActionError(json.error || 'Failed to create follow-up')
-      return
-    }
-    setFollowDate('')
-    setFollowNotes('')
-    setActionMsg('Follow-up scheduled.')
-    await Promise.all([loadDetail(detail.id), loadList()])
-  }
-
-  const handleScheduleAppointment = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!detail || !slotStart) return
-    setActionError('')
-    const res = await fetch('/api/admin/consultations', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        enquiryId: detail.id,
-        scheduledStart: new Date(slotStart).toISOString(),
-        consultationFormat: slotFormat,
-        verifiedBooked: slotVerified,
-        bookingReference: slotRef || null,
-        status: slotVerified && slotRef ? 'CONFIRMED' : 'PROPOSED',
-      }),
-    })
-    const json = await res.json()
-    if (!res.ok) {
-      setActionError(json.error || 'Failed to save consultation slot')
-      return
-    }
-    setSlotStart('')
-    setSlotVerified(false)
-    setSlotRef('')
-    setActionMsg(
-      slotVerified ? 'Verified consultation slot confirmed.' : 'Proposed consultation slot saved (unconfirmed).'
-    )
-    await Promise.all([loadDetail(detail.id), loadList()])
-  }
-
-  const handleDeleteEnquiry = async () => {
-    if (!detail) return
-    if (!window.confirm(`Archive/delete enquiry ${detail.referenceCode || detail.id} under PDPL retention policy?`)) return
-    const res = await fetch(`/api/enquiries/${detail.id}`, { method: 'DELETE' })
-    if (res.ok) {
-      setSelectedId('')
-      setDetail(null)
-      await loadList()
-    } else {
+  const handleConfirmStatus = async () => {
+    if (!confirmState) return
+    setUpdating(true)
+    setFeedback('')
+    setErrorMsg('')
+    try {
+      const res = await fetch(`/api/enquiries/${confirmState.record.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: confirmState.nextStatus }),
+      })
       const json = await res.json().catch(() => ({}))
-      setActionError(json.error || 'Delete not permitted')
+      if (!res.ok) throw new Error(json.error || 'Failed to update status.')
+
+      setFeedback(`Updated status to ${confirmState.nextStatus}.`)
+      if (selected?.id === confirmState.record.id && json.data) {
+        setSelected(json.data)
+      }
+      setConfirmState(null)
+      await loadList()
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : 'Unable to update status.')
+    } finally {
+      setUpdating(false)
     }
   }
+
+  const buildMailtoHref = (item: ConsultationRecord) => {
+    const subject = `Dr. Matt Stefanelli Clinic — Consultation Enquiry (${item.referenceCode || item.treatmentName})`
+    return `mailto:${item.email}?subject=${encodeURIComponent(subject)}`
+  }
+
+  const buildTelHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#D9D0C3] pb-4">
+      <div className="border-b border-[#D9D0C3] pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#A58C6A] font-semibold">
-            Enquiry Management &bull; POST /api/enquiries
+            Patient Requests &bull; Manual Review
           </span>
           <h1 className="text-3xl font-serif font-normal text-[#222522] mt-0.5">
-            Consultation Requests
+            Consultation Enquiries
           </h1>
         </div>
-        <span className="text-xs font-mono text-[#77766F]">{totalCount} total records</span>
+        <span className="text-xs font-mono text-[#77766F]">{totalCount} total enquiries</span>
       </div>
 
-      {/* Filters Toolbar */}
-      <div className="bg-white border border-[#D9D0C3] p-4 rounded-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+      {feedback && (
+        <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-sm text-xs">
+          {feedback}
+        </div>
+      )}
+      {errorMsg && (
+        <div className="p-3 bg-red-50 border border-red-200 text-red-800 rounded-sm text-xs">
+          {errorMsg}
+        </div>
+      )}
+
+      {/* Search & Status Filters */}
+      <div className="bg-white border border-[#D9D0C3] rounded-sm p-4 shadow-subtle flex flex-col md:flex-row gap-3 md:items-center justify-between">
         <div className="relative flex-1 max-w-md">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#77766F]" />
           <input
             type="text"
-            value={searchQuery}
+            value={q}
             onChange={(e) => {
               setPage(1)
-              setSearchQuery(e.target.value)
+              setQ(e.target.value)
             }}
-            placeholder="Search by patient name, email, phone, treatment, or reference..."
+            placeholder="Search by name, email, or phone..."
             className="w-full pl-9 pr-3 py-2 bg-[#FAF8F5] border border-[#D9D0C3] rounded-sm text-xs text-[#222522] focus:outline-none focus:border-[#A58C6A]"
           />
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          <select
-            value={statusFilter}
-            onChange={(e) => {
-              setPage(1)
-              setStatusFilter(e.target.value)
-            }}
-            className="px-3 py-2 bg-[#FAF8F5] border border-[#D9D0C3] rounded-sm text-xs text-[#222522]"
-          >
-            <option value="ALL">All Statuses</option>
-            {STATUS_OPTIONS.map((st) => (
-              <option key={st} value={st}>
-                {st.replace(/_/g, ' ')}
-              </option>
-            ))}
-          </select>
-
-          {currentUserRole !== 'DOCTOR' && (
-            <select
-              value={assigneeFilter}
-              onChange={(e) => {
+        <div className="flex flex-wrap gap-1.5">
+          {STATUS_FILTERS.map((st) => (
+            <button
+              key={st}
+              onClick={() => {
                 setPage(1)
-                setAssigneeFilter(e.target.value)
+                setStatusFilter(st)
               }}
-              className="px-3 py-2 bg-[#FAF8F5] border border-[#D9D0C3] rounded-sm text-xs text-[#222522]"
+              className={`px-3 py-1.5 rounded-sm text-[11px] font-mono uppercase tracking-wider border transition-colors ${
+                statusFilter === st
+                  ? 'bg-[#222522] text-white border-[#222522]'
+                  : 'bg-[#FAF8F5] text-[#222522] border-[#D9D0C3] hover:border-[#A58C6A]'
+              }`}
             >
-              <option value="">All Staff Assignees</option>
-              <option value="UNASSIGNED">Unassigned Only</option>
-              {staff.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name} ({s.role})
-                </option>
-              ))}
-            </select>
-          )}
+              {st}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* Consultations Table */}
-      <div className="bg-white border border-[#D9D0C3] rounded-sm overflow-hidden shadow-subtle">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr className="bg-[#FAF8F5] border-b border-[#D9D0C3] text-[10px] font-mono uppercase tracking-wider text-[#77766F]">
-                <th className="py-3 px-4">Reference</th>
-                <th className="py-3 px-4">Patient</th>
-                <th className="py-3 px-4">Treatment</th>
-                <th className="py-3 px-4">Preferred Date</th>
-                <th className="py-3 px-4">Submitted</th>
-                <th className="py-3 px-4">Assigned To</th>
-                <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4 text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#D9D0C3]/60">
-              {loading ? (
-                <tr>
-                  <td colSpan={8} className="py-8 text-center text-[#77766F] font-mono">
-                    Loading consultation enquiries...
-                  </td>
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        {/* Table */}
+        <div
+          className={`${
+            selected ? 'xl:col-span-7' : 'xl:col-span-12'
+          } bg-white border border-[#D9D0C3] rounded-sm shadow-subtle overflow-hidden`}
+        >
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr className="bg-[#FAF8F5] border-b border-[#D9D0C3] text-[10px] font-mono uppercase tracking-wider text-[#77766F]">
+                  <th className="py-3 px-4">Patient</th>
+                  <th className={`py-3 px-4 ${selected ? 'hidden 2xl:table-cell' : ''}`}>Phone</th>
+                  <th className="py-3 px-4">Treatment &amp; Preferred Date</th>
+                  <th className={`py-3 px-4 ${selected ? 'hidden 2xl:table-cell' : ''}`}>Submitted</th>
+                  <th className="py-3 px-4">Status</th>
+                  <th className={`py-3 px-4 text-right ${selected ? 'hidden 2xl:table-cell' : ''}`}>
+                    Details
+                  </th>
                 </tr>
-              ) : items.length === 0 ? (
-                <tr>
-                  <td colSpan={8} className="py-8 text-center text-[#77766F]">
-                    No consultation enquiries match your filters.
-                  </td>
-                </tr>
-              ) : (
-                items.map((item) => (
-                  <tr
-                    key={item.id}
-                    onClick={() => setSelectedId(item.id)}
-                    className={`cursor-pointer hover:bg-[#FAF8F5] transition-colors ${
-                      selectedId === item.id ? 'bg-[#F4F0E8]/70' : ''
-                    }`}
-                  >
-                    <td className="py-3 px-4 font-mono text-[11px] text-[#A58C6A] font-semibold whitespace-nowrap">
-                      {item.referenceCode || item.id.slice(0, 10)}
-                    </td>
-                    <td className="py-3 px-4">
-                      <div className="font-medium text-[#222522]">{item.fullName}</div>
-                      <div className="text-[11px] text-[#77766F]">{item.email} &bull; {item.phone}</div>
-                    </td>
-                    <td className="py-3 px-4 max-w-[200px]">
-                      <div className="truncate text-[#222522]">{item.treatmentName}</div>
-                      <div className="text-[10px] font-mono text-[#77766F]">
-                        {item.consultationType === 'ONLINE_VIDEO' ? 'Online Video' : 'In-Person Dubai'}
-                      </div>
-                    </td>
-                    <td className="py-3 px-4 whitespace-nowrap text-[#77766F]">
-                      {item.preferredDate || 'Flexible'}
-                    </td>
-                    <td className="py-3 px-4 whitespace-nowrap text-[#77766F] font-mono text-[11px]">
-                      {new Date(item.createdAt).toLocaleDateString()}
-                    </td>
-                    <td className="py-3 px-4 whitespace-nowrap">
-                      {item.assignedTo ? (
-                        <span className="text-[#222522]">{item.assignedTo.name}</span>
-                      ) : (
-                        <span className="text-[#77766F] italic">Unassigned</span>
-                      )}
-                    </td>
-                    <td className="py-3 px-4">
-                      <StatusBadge value={item.status} />
-                    </td>
-                    <td className="py-3 px-4 text-right">
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          setSelectedId(item.id)
-                        }}
-                        className="px-2.5 py-1 border border-[#D9D0C3] rounded-sm hover:border-[#222522] text-[11px] font-mono uppercase tracking-wider text-[#222522]"
-                      >
-                        Manage
-                      </button>
+              </thead>
+              <tbody className="divide-y divide-[#D9D0C3]/60">
+                {loading ? (
+                  <tr>
+                    <td colSpan={6} className="py-10 text-center font-mono text-[#77766F]">
+                      Loading consultation requests...
                     </td>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Pagination */}
-        <div className="px-4 py-3 bg-[#FAF8F5] border-t border-[#D9D0C3] flex items-center justify-between text-xs text-[#77766F]">
-          <span className="font-mono">
-            Page {page} of {totalPages}
-          </span>
-          <div className="flex gap-2">
-            <button
-              disabled={page <= 1}
-              onClick={() => setPage((p) => p - 1)}
-              className="p-1.5 bg-white border border-[#D9D0C3] rounded-sm disabled:opacity-40"
-            >
-              <ChevronLeft size={14} />
-            </button>
-            <button
-              disabled={page >= totalPages}
-              onClick={() => setPage((p) => p + 1)}
-              className="p-1.5 bg-white border border-[#D9D0C3] rounded-sm disabled:opacity-40"
-            >
-              <ChevronRight size={14} />
-            </button>
+                ) : items.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} className="py-10 text-center text-[#77766F]">
+                      No consultation enquiries match your search criteria.
+                    </td>
+                  </tr>
+                ) : (
+                  items.map((item) => {
+                    const active = selected?.id === item.id
+                    return (
+                      <tr
+                        key={item.id}
+                        className={`cursor-pointer transition-colors ${
+                          active ? 'bg-[#F4F0E8]' : 'hover:bg-[#FAF8F5]'
+                        }`}
+                        onClick={() => openDetails(item)}
+                      >
+                        <td className="py-3 px-4">
+                          <div className="font-medium text-[#222522]">{item.fullName}</div>
+                          <div className="text-[11px] font-mono text-[#77766F]">{item.email}</div>
+                          {selected && (
+                            <div className="text-[11px] font-mono text-[#77766F] 2xl:hidden">
+                              {item.phone}
+                            </div>
+                          )}
+                        </td>
+                        <td
+                          className={`py-3 px-4 font-mono text-[11px] text-[#222522] whitespace-nowrap ${
+                            selected ? 'hidden 2xl:table-cell' : ''
+                          }`}
+                        >
+                          {item.phone}
+                        </td>
+                        <td className="py-3 px-4">
+                          <div className="text-[#222522] line-clamp-1">{item.treatmentName}</div>
+                          <div className="text-[11px] text-[#77766F]">
+                            {item.preferredDate || 'Flexible date'}
+                          </div>
+                        </td>
+                        <td
+                          className={`py-3 px-4 font-mono text-[11px] text-[#77766F] whitespace-nowrap ${
+                            selected ? 'hidden 2xl:table-cell' : ''
+                          }`}
+                        >
+                          {new Date(item.createdAt).toLocaleDateString()}
+                        </td>
+                        <td className="py-3 px-4">
+                          <StatusBadge value={item.status} />
+                        </td>
+                        <td
+                          className={`py-3 px-4 text-right whitespace-nowrap ${
+                            selected ? 'hidden 2xl:table-cell' : ''
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              openDetails(item)
+                            }}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 border border-[#D9D0C3] hover:border-[#222522] rounded-sm text-[10px] font-mono uppercase"
+                          >
+                            <Eye size={11} /> View
+                          </button>
+                        </td>
+                      </tr>
+                    )
+                  })
+                )}
+              </tbody>
+            </table>
           </div>
-        </div>
-      </div>
 
-      {/* Interactive Detail Drawer */}
-      {selectedId && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-black/40">
-          <div className="w-full max-w-2xl bg-white h-full overflow-y-auto shadow-elevated border-l border-[#D9D0C3] flex flex-col">
-            <div className="sticky top-0 bg-[#222522] text-[#F4F0E8] px-6 py-4 flex items-center justify-between z-10">
-              <div>
-                <div className="text-[10px] font-mono uppercase tracking-widest text-[#A58C6A]">
-                  {detail?.referenceCode || selectedId}
+          {totalPages > 1 && (
+            <div className="px-4 py-3 border-t border-[#D9D0C3] bg-[#FAF8F5] flex items-center justify-between text-xs">
+              <span className="font-mono text-[11px] text-[#77766F]">
+                Page {page} of {totalPages}
+              </span>
+              <div className="flex gap-2">
+                <button
+                  disabled={page <= 1}
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  className="px-2.5 py-1 bg-white border border-[#D9D0C3] disabled:opacity-50 rounded-sm inline-flex items-center gap-1"
+                >
+                  <ChevronLeft size={12} /> Prev
+                </button>
+                <button
+                  disabled={page >= totalPages}
+                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  className="px-2.5 py-1 bg-white border border-[#D9D0C3] disabled:opacity-50 rounded-sm inline-flex items-center gap-1"
+                >
+                  Next <ChevronRight size={12} />
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Detail Drawer */}
+        {selected && (
+          <div className="xl:col-span-5 bg-white border border-[#D9D0C3] rounded-sm p-6 shadow-subtle space-y-5">
+            <div className="flex items-start justify-between gap-3 border-b border-[#D9D0C3] pb-4">
+              <div className="space-y-1">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#A58C6A] font-semibold">
+                  {selected.referenceCode || 'Consultation Request'}
+                </span>
+                <h2 className="font-serif text-2xl text-[#222522]">{selected.fullName}</h2>
+                <div className="pt-1">
+                  <StatusBadge value={selected.status} />
                 </div>
-                <h2 className="text-xl font-serif text-white">
-                  {detail ? detail.fullName : 'Loading Enquiry...'}
-                </h2>
               </div>
               <button
-                onClick={() => {
-                  setSelectedId('')
-                  setDetail(null)
-                }}
-                className="p-1.5 rounded-sm bg-white/10 hover:bg-white/20 text-white"
+                onClick={() => setSelected(null)}
+                className="p-1 text-[#77766F] hover:text-[#222522]"
+                aria-label="Close details"
               >
                 <X size={16} />
               </button>
             </div>
 
-            {detailLoading || !detail ? (
-              <div className="p-8 text-xs font-mono text-[#77766F]">Loading details...</div>
-            ) : (
-              <div className="p-6 space-y-6 text-xs">
-                {actionMsg && (
-                  <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-sm flex items-center gap-2">
-                    <CheckCircle2 size={14} />
-                    <span>{actionMsg}</span>
-                  </div>
-                )}
-                {actionError && (
-                  <div className="p-3 bg-red-50 border border-red-200 text-red-800 rounded-sm">
-                    {actionError}
-                  </div>
-                )}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-[#FAF8F5] p-4 border border-[#D9D0C3] rounded-sm">
+              <div>
+                <span className="text-[10px] font-mono uppercase text-[#77766F] block">Email</span>
+                <span className="font-mono text-[#222522] break-all">{selected.email}</span>
+              </div>
+              <div>
+                <span className="text-[10px] font-mono uppercase text-[#77766F] block">Phone</span>
+                <span className="font-mono text-[#222522]">{selected.phone}</span>
+              </div>
+              <div>
+                <span className="text-[10px] font-mono uppercase text-[#77766F] block">Procedure</span>
+                <span className="text-[#222522] font-medium">{selected.treatmentName}</span>
+              </div>
+              <div>
+                <span className="text-[10px] font-mono uppercase text-[#77766F] block">
+                  Preferred Date
+                </span>
+                <span className="text-[#222522]">
+                  {selected.preferredDate || 'Not specified'}
+                  {selected.preferredTime ? ` (${selected.preferredTime})` : ''}
+                </span>
+              </div>
+              <div>
+                <span className="text-[10px] font-mono uppercase text-[#77766F] block">Format</span>
+                <span className="text-[#222522]">
+                  {selected.consultationType === 'ONLINE_VIDEO'
+                    ? 'Online Video Consultation'
+                    : 'In-Person (Dubai)'}
+                </span>
+              </div>
+              <div>
+                <span className="text-[10px] font-mono uppercase text-[#77766F] block">
+                  Submitted
+                </span>
+                <span className="font-mono text-[#222522]">
+                  {new Date(selected.createdAt).toLocaleString()}
+                </span>
+              </div>
+            </div>
 
-                {/* Patient Summary */}
-                <div className="bg-[#FAF8F5] border border-[#D9D0C3] p-4 rounded-sm grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <span className="text-[#77766F] block font-mono text-[10px] uppercase">Email / Phone</span>
-                    <span className="font-medium text-[#222522] block">{detail.email}</span>
-                    <span className="text-[#222522]">{detail.phone} {detail.whatsapp ? `(WA: ${detail.whatsapp})` : ''}</span>
-                  </div>
-                  <div>
-                    <span className="text-[#77766F] block font-mono text-[10px] uppercase">Preferences</span>
-                    <span className="text-[#222522] block">
-                      {detail.preferredContactMethod} &bull; {detail.preferredLanguage.toUpperCase()} &bull; {detail.country}
-                    </span>
-                    <span className="text-[#77766F]">
-                      Submitted: {new Date(detail.createdAt).toLocaleString()}
-                    </span>
-                  </div>
-                  <div className="sm:col-span-2 pt-2 border-t border-[#D9D0C3]/60">
-                    <span className="text-[#77766F] block font-mono text-[10px] uppercase">Treatment &amp; Schedule Request</span>
-                    <strong className="text-sm text-[#222522] font-serif">{detail.treatmentName}</strong>
-                    <div className="text-[#77766F]">
-                      {detail.consultationType === 'ONLINE_VIDEO' ? 'Online Video' : 'In-Person Dubai'} &bull; Date:{' '}
-                      {detail.preferredDate || 'Flexible'} ({detail.preferredTime || 'Any'})
-                    </div>
-                  </div>
-                  {detail.message && (
-                    <div className="sm:col-span-2 pt-2 border-t border-[#D9D0C3]/60">
-                      <span className="text-[#77766F] block font-mono text-[10px] uppercase mb-1">
-                        Patient Context Note
-                      </span>
-                      <p className="text-[#222522] bg-white p-3 border border-[#D9D0C3] rounded-sm whitespace-pre-wrap">
-                        {detail.message}
-                      </p>
-                    </div>
-                  )}
-                  <div className="sm:col-span-2 text-[11px] font-mono text-[#77766F]">
-                    PDPL Consent: {detail.consentAgreed ? 'Confirmed' : 'Pending'}{' '}
-                    {detail.consentTimestamp ? `(${new Date(detail.consentTimestamp).toLocaleString()})` : ''}
-                  </div>
+            {selected.message && (
+              <div className="space-y-1.5">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#77766F] font-semibold block">
+                  Patient Message / Additional Notes
+                </span>
+                <div className="p-4 bg-[#FAF8F5] border border-[#D9D0C3] rounded-sm text-xs text-[#222522] leading-relaxed whitespace-pre-wrap">
+                  {selected.message}
                 </div>
-
-                {/* Status & Assignee Controls */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white border border-[#D9D0C3] p-4 rounded-sm">
-                  <div className="space-y-1.5">
-                    <label className="text-[10px] font-mono uppercase tracking-wider text-[#77766F] font-semibold">
-                      Lifecycle Status
-                    </label>
-                    <select
-                      value={detail.status}
-                      onChange={(e) =>
-                        updateEnquiryField({ status: e.target.value }, `Status updated to ${e.target.value}`)
-                      }
-                      className="w-full px-3 py-2 bg-[#FAF8F5] border border-[#D9D0C3] rounded-sm text-xs"
-                    >
-                      {STATUS_OPTIONS.map((st) => (
-                        <option key={st} value={st}>
-                          {st.replace(/_/g, ' ')}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  {currentUserRole !== 'DOCTOR' && (
-                    <div className="space-y-1.5">
-                      <label className="text-[10px] font-mono uppercase tracking-wider text-[#77766F] font-semibold">
-                        Assigned Staff
-                      </label>
-                      <select
-                        value={detail.assignedToId || ''}
-                        onChange={(e) =>
-                          updateEnquiryField(
-                            { assignedToId: e.target.value || null },
-                            'Staff assignment updated'
-                          )
-                        }
-                        className="w-full px-3 py-2 bg-[#FAF8F5] border border-[#D9D0C3] rounded-sm text-xs"
-                      >
-                        <option value="">Unassigned</option>
-                        {staff.map((s) => (
-                          <option key={s.id} value={s.id}>
-                            {s.name} ({s.role})
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  )}
-
-                  <div className="sm:col-span-2 flex flex-wrap gap-2 pt-2">
-                    {detail.status !== 'CLOSED' && currentUserRole !== 'DOCTOR' && (
-                      <button
-                        onClick={() => updateEnquiryField({ closeEnquiry: true }, 'Enquiry closed')}
-                        className="px-3 py-1.5 bg-[#222522] text-[#F4F0E8] rounded-sm font-mono uppercase text-[10px] tracking-wider"
-                      >
-                        Close Enquiry
-                      </button>
-                    )}
-                    {currentUserRole === 'SUPER_ADMIN' && (
-                      <button
-                        onClick={handleDeleteEnquiry}
-                        className="px-3 py-1.5 bg-red-50 text-red-700 border border-red-200 rounded-sm font-mono uppercase text-[10px] tracking-wider inline-flex items-center gap-1"
-                      >
-                        <Trash2 size={12} /> PDPL Archive/Delete
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                {/* Verified Consultation Scheduling Box */}
-                <form onSubmit={handleScheduleAppointment} className="bg-white border border-[#D9D0C3] p-4 rounded-sm space-y-3">
-                  <div className="flex items-center gap-2 font-mono uppercase text-[11px] font-semibold text-[#222522]">
-                    <CalendarPlus size={14} className="text-[#A58C6A]" />
-                    <span>Schedule / Verify Clinic Consultation Slot</span>
-                  </div>
-                  <p className="text-[11px] text-[#77766F]">
-                    Marking a slot <strong>Confirmed</strong> requires explicit clinic booking verification &amp; reference number.
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input
-                      type="datetime-local"
-                      required
-                      value={slotStart}
-                      onChange={(e) => setSlotStart(e.target.value)}
-                      className="px-3 py-2 bg-[#FAF8F5] border border-[#D9D0C3] rounded-sm text-xs"
-                    />
-                    <select
-                      value={slotFormat}
-                      onChange={(e) =>
-                        setSlotFormat(e.target.value as 'IN_PERSON_DUBAI' | 'ONLINE_VIDEO')
-                      }
-                      className="px-3 py-2 bg-[#FAF8F5] border border-[#D9D0C3] rounded-sm text-xs"
-                    >
-                      <option value="IN_PERSON_DUBAI">In-Person (FMC Dubai)</option>
-                      <option value="ONLINE_VIDEO">Online Video</option>
-                    </select>
-                  </div>
-                  <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
-                    <label className="flex items-center gap-2 text-xs cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={slotVerified}
-                        onChange={(e) => setSlotVerified(e.target.checked)}
-                      />
-                      <span>Verified booked with clinic diary</span>
-                    </label>
-                    <input
-                      type="text"
-                      value={slotRef}
-                      onChange={(e) => setSlotRef(e.target.value)}
-                      placeholder="Booking Reference (required if verified)"
-                      className="flex-1 w-full px-3 py-1.5 bg-[#FAF8F5] border border-[#D9D0C3] rounded-sm text-xs"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 bg-[#222522] hover:bg-[#A58C6A] text-white text-[11px] font-mono uppercase tracking-wider rounded-sm"
-                  >
-                    Save Consultation Slot
-                  </button>
-                  {detail.appointments.length > 0 && (
-                    <div className="pt-2 space-y-1.5">
-                      {detail.appointments.map((a) => (
-                        <div key={a.id} className="text-[11px] bg-[#FAF8F5] p-2 rounded-sm border border-[#D9D0C3]/60 flex justify-between items-center">
-                          <span>
-                            {new Date(a.scheduledStart).toLocaleString()} &bull; {a.consultationFormat}{' '}
-                            {a.bookingReference ? `(${a.bookingReference})` : ''}
-                          </span>
-                          <StatusBadge value={a.status} />
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </form>
-
-                {/* Follow-Up Scheduler */}
-                <form onSubmit={handleScheduleFollowUp} className="bg-white border border-[#D9D0C3] p-4 rounded-sm space-y-3">
-                  <div className="flex items-center gap-2 font-mono uppercase text-[11px] font-semibold text-[#222522]">
-                    <Clock size={14} className="text-[#A58C6A]" />
-                    <span>Schedule Follow-Up &amp; Record Contact Attempt</span>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input
-                      type="datetime-local"
-                      required
-                      value={followDate}
-                      onChange={(e) => setFollowDate(e.target.value)}
-                      className="px-3 py-2 bg-[#FAF8F5] border border-[#D9D0C3] rounded-sm text-xs"
-                    />
-                    <select
-                      value={followMethod}
-                      onChange={(e) => setFollowMethod(e.target.value)}
-                      className="px-3 py-2 bg-[#FAF8F5] border border-[#D9D0C3] rounded-sm text-xs"
-                    >
-                      <option value="WhatsApp">WhatsApp</option>
-                      <option value="Email">Email</option>
-                      <option value="Phone">Phone</option>
-                    </select>
-                  </div>
-                  <input
-                    type="text"
-                    value={followNotes}
-                    onChange={(e) => setFollowNotes(e.target.value)}
-                    placeholder="Follow-up task notes..."
-                    className="w-full px-3 py-2 bg-[#FAF8F5] border border-[#D9D0C3] rounded-sm text-xs"
-                  />
-                  <button
-                    type="submit"
-                    className="px-4 py-2 bg-[#A58C6A] hover:bg-[#8E7454] text-white text-[11px] font-mono uppercase tracking-wider rounded-sm"
-                  >
-                    Create Follow-Up Reminder
-                  </button>
-                  {detail.followUps.length > 0 && (
-                    <div className="pt-2 space-y-1.5">
-                      {detail.followUps.map((f) => (
-                        <div key={f.id} className="text-[11px] bg-[#FAF8F5] p-2 rounded-sm border border-[#D9D0C3]/60 flex justify-between items-center">
-                          <span>
-                            Attempt #{f.attemptNumber} &bull; {new Date(f.scheduledAt).toLocaleString()} ({f.contactMethod})
-                          </span>
-                          <StatusBadge value={f.status} />
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </form>
-
-                {/* Notes & History */}
-                <form onSubmit={handleAddNote} className="bg-white border border-[#D9D0C3] p-4 rounded-sm space-y-3">
-                  <div className="flex items-center gap-2 font-mono uppercase text-[11px] font-semibold text-[#222522]">
-                    <MessageSquarePlus size={14} className="text-[#A58C6A]" />
-                    <span>Internal &amp; Clinical Notes</span>
-                  </div>
-                  <textarea
-                    rows={3}
-                    required
-                    value={noteText}
-                    onChange={(e) => setNoteText(e.target.value)}
-                    placeholder="Add coordinator coordination update or clinical review comment..."
-                    className="w-full px-3 py-2 bg-[#FAF8F5] border border-[#D9D0C3] rounded-sm text-xs"
-                  />
-                  {(currentUserRole === 'DOCTOR' || currentUserRole === 'SUPER_ADMIN') && (
-                    <label className="flex items-center gap-2 text-xs cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={isClinicalNote}
-                        onChange={(e) => setIsClinicalNote(e.target.checked)}
-                      />
-                      <span>Mark as Clinical Review Note (Doctor / Super Admin)</span>
-                    </label>
-                  )}
-                  <button
-                    type="submit"
-                    className="px-4 py-2 bg-[#222522] text-white text-[11px] font-mono uppercase tracking-wider rounded-sm"
-                  >
-                    Save Note
-                  </button>
-
-                  {detail.notes.length > 0 && (
-                    <div className="pt-3 space-y-2 border-t border-[#D9D0C3]/60">
-                      {detail.notes.map((n) => (
-                        <div key={n.id} className="bg-[#FAF8F5] p-3 rounded-sm border border-[#D9D0C3]/60 space-y-1">
-                          <div className="flex justify-between text-[10px] font-mono text-[#77766F]">
-                            <span>
-                              {n.author?.name || 'Staff'} &bull;{' '}
-                              {n.isClinical ? 'CLINICAL NOTE' : 'INTERNAL NOTE'}
-                            </span>
-                            <span>{new Date(n.createdAt).toLocaleString()}</span>
-                          </div>
-                          <p className="text-xs text-[#222522] whitespace-pre-wrap">{n.content}</p>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </form>
               </div>
             )}
+
+            {/* Direct Manual Contact Actions */}
+            <div className="space-y-2 pt-2 border-t border-[#D9D0C3]">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#77766F] block">
+                Manual Contact Actions
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <a
+                  href={buildTelHref(selected.phone)}
+                  className="flex items-center justify-center gap-2 px-4 py-2.5 bg-[#222522] hover:bg-[#A58C6A] text-white rounded-sm text-xs font-mono uppercase tracking-wider transition-colors"
+                >
+                  <Phone size={13} />
+                  <span>Call Patient</span>
+                </a>
+                <a
+                  href={buildMailtoHref(selected)}
+                  className="flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-[#222522] hover:bg-[#FAF8F5] text-[#222522] rounded-sm text-xs font-mono uppercase tracking-wider transition-colors"
+                >
+                  <Mail size={13} />
+                  <span>Send Email</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Simple Status Actions */}
+            <div className="space-y-2 pt-2 border-t border-[#D9D0C3]">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#77766F] block">
+                Update Status
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {selected.status !== 'CONTACTED' && (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmState({ record: selected, nextStatus: 'CONTACTED' })}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-sky-50 border border-sky-200 hover:bg-sky-100 text-sky-900 rounded-sm text-xs font-mono uppercase"
+                  >
+                    <CheckCircle2 size={13} />
+                    <span>Mark as Contacted</span>
+                  </button>
+                )}
+                {selected.status !== 'CLOSED' && (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmState({ record: selected, nextStatus: 'CLOSED' })}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-neutral-100 border border-neutral-300 hover:bg-neutral-200 text-neutral-800 rounded-sm text-xs font-mono uppercase"
+                  >
+                    <XCircle size={13} />
+                    <span>Mark as Closed</span>
+                  </button>
+                )}
+                {selected.status === 'CLOSED' && (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmState({ record: selected, nextStatus: 'NEW' })}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-900 rounded-sm text-xs font-mono uppercase"
+                  >
+                    <span>Reopen as New</span>
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
+
+      <StatusConfirmModal
+        open={Boolean(confirmState)}
+        title={`Confirm Status Change (${confirmState?.nextStatus || ''})`}
+        description={
+          confirmState
+            ? `Update consultation enquiry from ${confirmState.record.fullName} to "${confirmState.nextStatus}"? Closed enquiries remain archived cleanly for historical reference.`
+            : ''
+        }
+        confirmLabel={`Mark ${confirmState?.nextStatus || ''}`}
+        busy={updating}
+        onCancel={() => setConfirmState(null)}
+        onConfirm={handleConfirmStatus}
+      />
     </div>
   )
 }

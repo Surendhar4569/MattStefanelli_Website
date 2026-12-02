@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { requireAdminApi } from '@/lib/auth'
 import { decryptSensitiveText, encryptSensitiveText } from '@/lib/crypto'
-import { dispatchContactEmails } from '@/lib/email'
 import { checkRateLimit } from '@/lib/rate-limit'
 import { extractClientIp, generateReferenceCode, verifySameOriginRequest } from '@/lib/security'
 import { contactCreateSchema } from '@/lib/validators'
@@ -73,7 +72,7 @@ export async function POST(req: NextRequest) {
         subject: data.subject,
         message: encrypted.ciphertext,
         isEncrypted: encrypted.isEncrypted,
-        status: 'UNREAD',
+        status: 'NEW',
         isRead: false,
         followUpStatus: 'NEW',
         consentAgreed: Boolean(data.consentAgreed),
@@ -81,35 +80,11 @@ export async function POST(req: NextRequest) {
       },
     })
 
-    // Privacy safeguard: confidential message content is NEVER placed in outgoing alert emails
-    let notifications = { clinicStatus: 'SKIPPED', patientStatus: 'SKIPPED' }
-    try {
-      const res = await dispatchContactEmails({
-        id: contactMsg.id,
-        referenceCode,
-        enquiryType: data.enquiryType,
-        fullName: contactMsg.fullName,
-        email: contactMsg.email,
-        subject: contactMsg.subject,
-        createdAt: contactMsg.createdAt,
-      })
-      notifications = {
-        clinicStatus: res.clinicResult.status,
-        patientStatus: res.patientResult.status,
-      }
-    } catch (emailErr) {
-      console.error(
-        'Contact email dispatch exception:',
-        emailErr instanceof Error ? emailErr.message : 'unknown'
-      )
-    }
-
     return NextResponse.json(
       {
         success: true,
         messageId: contactMsg.id,
         referenceCode,
-        notifications,
       },
       { status: 201 }
     )
@@ -123,42 +98,34 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
-  const guard = await requireAdminApi(req, 'confidential.read')
+  const guard = await requireAdminApi(req)
   if (!guard.authorized) return guard.response
 
   try {
     const { searchParams } = new URL(req.url)
     const enquiryType = searchParams.get('enquiryType')?.trim() || ''
-    const isReadParam = searchParams.get('isRead')?.trim() || ''
-    const followUpStatus = searchParams.get('followUpStatus')?.trim() || ''
+    const status = searchParams.get('status')?.trim() || ''
     const q = searchParams.get('q')?.trim() || ''
     const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10) || 1)
     const pageSize = Math.min(100, Math.max(1, parseInt(searchParams.get('pageSize') || '20', 10) || 20))
 
     const where: Record<string, unknown> = { deletedAt: null }
 
-    if (guard.user.role === 'DOCTOR') {
-      where.assignedToId = guard.user.userId
-    }
-
     if (enquiryType === 'CONFIDENTIAL_QUERY' || enquiryType === 'GENERAL_CONTACT') {
       where.enquiryType = enquiryType
     }
 
-    if (isReadParam === 'true') where.isRead = true
-    if (isReadParam === 'false') where.isRead = false
-
-    if (followUpStatus && followUpStatus !== 'ALL') {
-      where.followUpStatus = followUpStatus
+    if (status === 'NEW' || status === 'CONTACTED' || status === 'CLOSED') {
+      where.followUpStatus = status
     }
 
     if (q) {
       where.OR = [
-        { fullName: { contains: q } },
-        { email: { contains: q } },
-        { subject: { contains: q } },
-        { referenceCode: { contains: q } },
-        { id: { contains: q } },
+        { fullName: { contains: q, mode: 'insensitive' } },
+        { email: { contains: q, mode: 'insensitive' } },
+        { phone: { contains: q, mode: 'insensitive' } },
+        { subject: { contains: q, mode: 'insensitive' } },
+        { referenceCode: { contains: q, mode: 'insensitive' } },
       ]
     }
 
@@ -169,16 +136,40 @@ export async function GET(req: NextRequest) {
         orderBy: { createdAt: 'desc' },
         skip: (page - 1) * pageSize,
         take: pageSize,
-        include: {
-          assignedTo: { select: { id: true, name: true, email: true, role: true } },
-          _count: { select: { notes: true, followUps: true } },
+        select: {
+          id: true,
+          referenceCode: true,
+          enquiryType: true,
+          fullName: true,
+          email: true,
+          phone: true,
+          subject: true,
+          message: true,
+          isEncrypted: true,
+          isRead: true,
+          followUpStatus: true,
+          closedAt: true,
+          createdAt: true,
         },
       }),
     ])
 
     const decrypted = items.map((item) => ({
-      ...item,
+      id: item.id,
+      referenceCode: item.referenceCode,
+      enquiryType: item.enquiryType,
+      fullName: item.fullName,
+      email: item.email,
+      phone: item.phone,
+      subject: item.subject,
       message: decryptSensitiveText(item.message, item.isEncrypted),
+      isRead: item.isRead,
+      status:
+        item.followUpStatus === 'CONTACTED' || item.followUpStatus === 'CLOSED'
+          ? item.followUpStatus
+          : 'NEW',
+      closedAt: item.closedAt,
+      createdAt: item.createdAt,
     }))
 
     return NextResponse.json({

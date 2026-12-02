@@ -6,7 +6,6 @@ import { extractClientIp, verifySameOriginRequest } from '@/lib/security'
 import { initialSetupSchema } from '@/lib/validators'
 import { getSetupStatus, validateAndConsumeSetupToken } from '@/lib/setup'
 import { ROLE_DEFINITIONS } from '@/lib/rbac'
-import { dispatchSecurityAccountAlert } from '@/lib/email'
 
 export async function GET() {
   try {
@@ -148,15 +147,6 @@ export async function POST(req: NextRequest) {
       },
       { isolationLevel: 'Serializable' }
     )
-
-    await dispatchSecurityAccountAlert({
-      recipientName: result.name,
-      recipientEmail: result.email,
-      eventType: 'SUPER_ADMIN_INITIALIZED',
-      summaryText:
-        'Your initial Super Admin account for the Dr. Matt Stefanelli Clinic CRM Portal was created and initial setup has been permanently closed.',
-      dedupeId: result.id,
-    }).catch(() => {})
 
     return NextResponse.json(
       {

@@ -9,7 +9,6 @@ import {
 import { checkRateLimit } from '@/lib/rate-limit'
 import { extractClientIp, verifySameOriginRequest, writeAuditLog } from '@/lib/security'
 import { loginSchema } from '@/lib/validators'
-import { normalizeRole } from '@/lib/rbac'
 
 const MAX_FAILED_ATTEMPTS = 5
 const LOCKOUT_MS = 15 * 60 * 1000
@@ -86,21 +85,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: GENERIC_LOGIN_ERROR }, { status: 401 })
     }
 
-    if (!user.isActive) {
+    if (!user.isActive || user.role !== 'SUPER_ADMIN') {
       await writeAuditLog({
         action: 'LOGIN_BLOCKED_INACTIVE',
         entity: 'AdminUser',
         entityId: user.id,
         performedBy: user.id,
-        details: 'Attempted login on deactivated or pending staff account',
+        details: 'Attempted login on inactive or non-Super-Admin account',
         ipAddress: ip,
       })
       return NextResponse.json({ error: GENERIC_LOGIN_ERROR }, { status: 401 })
-    }
-
-    const role = normalizeRole(user.role)
-    if (!role) {
-      return NextResponse.json({ error: 'Staff account role configuration is invalid.' }, { status: 403 })
     }
 
     const updatedUser = await prisma.adminUser.update({
@@ -124,7 +118,7 @@ export async function POST(req: NextRequest) {
         id: updatedUser.id,
         email: updatedUser.email,
         name: updatedUser.name,
-        role,
+        role: 'SUPER_ADMIN',
         tokenVersion: updatedUser.tokenVersion,
       },
       ipAddress: ip,
@@ -136,7 +130,7 @@ export async function POST(req: NextRequest) {
       entity: 'AdminUser',
       entityId: updatedUser.id,
       performedBy: updatedUser.id,
-      details: `Signed in with role ${role}`,
+      details: 'Super Admin signed in',
       ipAddress: ip,
     })
 
@@ -146,10 +140,10 @@ export async function POST(req: NextRequest) {
         id: updatedUser.id,
         email: updatedUser.email,
         name: updatedUser.name,
-        role,
+        role: 'SUPER_ADMIN',
       },
     })
-    res.cookies.set(ADMIN_COOKIE_NAME, token, buildSessionCookieOptions())
+    res.cookies.set(ADMIN_COOKIE_NAME, token, buildSessionCookieOptions(req))
     return res
   } catch (err) {
     console.error('Auth Login Error:', err instanceof Error ? err.message : 'unknown')

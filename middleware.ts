@@ -37,7 +37,7 @@ async function verifyEdgeJwt(token: string, secret: string): Promise<boolean> {
       role?: string
       sessionId?: string
     }
-    if (!payload.userId || !payload.role || !payload.sessionId) return false
+    if (!payload.userId || payload.role !== 'SUPER_ADMIN' || !payload.sessionId) return false
     if (payload.exp && Date.now() >= payload.exp * 1000) return false
     return true
   } catch {
@@ -48,7 +48,6 @@ async function verifyEdgeJwt(token: string, secret: string): Promise<boolean> {
 const PUBLIC_ADMIN_AUTH_PATHS = new Set([
   '/admin/login',
   '/admin/setup',
-  '/admin/accept-invite',
   '/admin/forgot-password',
   '/admin/reset-password',
 ])

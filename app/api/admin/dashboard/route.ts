@@ -3,155 +3,112 @@ import { prisma } from '@/lib/prisma'
 import { requireAdminApi } from '@/lib/auth'
 
 export async function GET(req: NextRequest) {
-  const guard = await requireAdminApi(req, 'dashboard.view')
+  const guard = await requireAdminApi(req)
   if (!guard.authorized) return guard.response
 
   try {
-    const isDoctor = guard.user.role === 'DOCTOR'
-    const enqScope = isDoctor
-      ? { deletedAt: null, assignedToId: guard.user.userId }
-      : { deletedAt: null }
-    const contactScope = isDoctor
-      ? { deletedAt: null, assignedToId: guard.user.userId }
-      : { deletedAt: null }
-    const followScope = isDoctor ? { assignedToId: guard.user.userId } : {}
-    const apptScope = isDoctor ? { doctorId: guard.user.userId } : {}
-
-    const now = new Date()
-    const fourteenDaysAgo = new Date(now.getTime() - 13 * 24 * 60 * 60 * 1000)
-
     const [
-      consultationCount,
-      contactCount,
-      newConsultations,
-      newContacts,
-      pendingFollowUps,
-      overdueFollowUps,
-      scheduledConsultations,
-      completedConsultations,
-      unreadConfidential,
-      failedEmails,
+      consultationTotal,
+      consultationNew,
+      confidentialTotal,
+      confidentialNew,
+      contactTotal,
+      contactNew,
       recentConsultations,
-      recentContacts,
-      recentAudit,
-      windowEnquiries,
-      windowContacts,
+      recentMessages,
     ] = await Promise.all([
-      prisma.appointmentEnquiry.count({ where: enqScope }),
-      prisma.contactMessage.count({ where: contactScope }),
-      prisma.appointmentEnquiry.count({
-        where: { ...enqScope, status: { in: ['NEW', 'PENDING_REVIEW'] } },
-      }),
+      prisma.appointmentEnquiry.count({ where: { deletedAt: null } }),
+      prisma.appointmentEnquiry.count({ where: { deletedAt: null, status: 'NEW' } }),
+      prisma.contactMessage.count({ where: { deletedAt: null, enquiryType: 'CONFIDENTIAL_QUERY' } }),
       prisma.contactMessage.count({
-        where: { ...contactScope, followUpStatus: 'NEW' },
+        where: { deletedAt: null, enquiryType: 'CONFIDENTIAL_QUERY', followUpStatus: 'NEW' },
       }),
-      prisma.followUp.count({
-        where: { ...followScope, status: 'PENDING', scheduledAt: { gte: now } },
-      }),
-      prisma.followUp.count({
-        where: { ...followScope, status: 'PENDING', scheduledAt: { lt: now } },
-      }),
-      prisma.appointmentEnquiry.count({
-        where: { ...enqScope, status: 'CONSULTATION_SCHEDULED' },
-      }),
-      prisma.appointmentEnquiry.count({
-        where: { ...enqScope, status: 'CONSULTATION_COMPLETED' },
-      }),
+      prisma.contactMessage.count({ where: { deletedAt: null, enquiryType: 'GENERAL_CONTACT' } }),
       prisma.contactMessage.count({
-        where: { ...contactScope, enquiryType: 'CONFIDENTIAL_QUERY', isRead: false },
-      }),
-      prisma.emailNotificationLog.count({
-        where: { status: 'FAILED' },
+        where: { deletedAt: null, enquiryType: 'GENERAL_CONTACT', followUpStatus: 'NEW' },
       }),
       prisma.appointmentEnquiry.findMany({
-        where: enqScope,
+        where: { deletedAt: null },
         orderBy: { createdAt: 'desc' },
-        take: 5,
+        take: 10,
         select: {
           id: true,
           referenceCode: true,
           fullName: true,
-          treatmentName: true,
+          email: true,
+          phone: true,
           status: true,
           createdAt: true,
         },
       }),
       prisma.contactMessage.findMany({
-        where: contactScope,
+        where: { deletedAt: null },
         orderBy: { createdAt: 'desc' },
-        take: 5,
+        take: 10,
         select: {
           id: true,
           referenceCode: true,
-          fullName: true,
-          subject: true,
           enquiryType: true,
-          isRead: true,
+          fullName: true,
+          email: true,
+          phone: true,
           followUpStatus: true,
           createdAt: true,
         },
       }),
-      guard.user.role === 'SUPER_ADMIN'
-        ? prisma.auditLog.findMany({
-            orderBy: { createdAt: 'desc' },
-            take: 8,
-            include: { user: { select: { name: true, role: true } } },
-          })
-        : Promise.resolve([]),
-      prisma.appointmentEnquiry.findMany({
-        where: { ...enqScope, createdAt: { gte: fourteenDaysAgo } },
-        select: { createdAt: true },
-      }),
-      prisma.contactMessage.findMany({
-        where: { ...contactScope, createdAt: { gte: fourteenDaysAgo } },
-        select: { createdAt: true },
-      }),
     ])
 
-    // Build 14-day daily chart series from real timestamps
-    const dayBuckets = new Map<string, { date: string; consultations: number; messages: number }>()
-    for (let i = 13; i >= 0; i--) {
-      const d = new Date(now.getTime() - i * 24 * 60 * 60 * 1000)
-      const key = d.toISOString().slice(0, 10)
-      dayBuckets.set(key, { date: key, consultations: 0, messages: 0 })
-    }
-    for (const row of windowEnquiries) {
-      const key = row.createdAt.toISOString().slice(0, 10)
-      const b = dayBuckets.get(key)
-      if (b) b.consultations++
-    }
-    for (const row of windowContacts) {
-      const key = row.createdAt.toISOString().slice(0, 10)
-      const b = dayBuckets.get(key)
-      if (b) b.messages++
-    }
-
-    const verifiedBookedAppointments = await prisma.consultationAppointment.count({
-      where: { ...apptScope, status: 'CONFIRMED', verifiedBooked: true },
-    })
+    // Combine and sort recent website submissions by newest first, NEVER exposing confidential body text
+    const recentSubmissions = [
+      ...recentConsultations.map((c) => ({
+        id: c.id,
+        referenceCode: c.referenceCode,
+        enquiryType: 'CONSULTATION' as const,
+        enquiryLabel: 'Consultation Enquiry',
+        fullName: c.fullName,
+        email: c.email,
+        phone: c.phone || '',
+        createdAt: c.createdAt.toISOString(),
+        status: c.status === 'CONTACTED' || c.status === 'CLOSED' ? c.status : 'NEW',
+        href: `/admin/enquiries/consultations?selected=${encodeURIComponent(c.id)}`,
+      })),
+      ...recentMessages.map((m) => ({
+        id: m.id,
+        referenceCode: m.referenceCode,
+        enquiryType:
+          m.enquiryType === 'GENERAL_CONTACT'
+            ? ('GENERAL_CONTACT' as const)
+            : ('CONFIDENTIAL_QUERY' as const),
+        enquiryLabel:
+          m.enquiryType === 'GENERAL_CONTACT' ? 'General Contact' : 'Confidential Query',
+        fullName: m.fullName,
+        email: m.email,
+        phone: m.phone || '',
+        createdAt: m.createdAt.toISOString(),
+        status:
+          m.followUpStatus === 'CONTACTED' || m.followUpStatus === 'CLOSED'
+            ? m.followUpStatus
+            : 'NEW',
+        href:
+          m.enquiryType === 'GENERAL_CONTACT'
+            ? `/admin/enquiries/contact?selected=${encodeURIComponent(m.id)}`
+            : `/admin/enquiries/confidential?selected=${encodeURIComponent(m.id)}`,
+      })),
+    ]
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+      .slice(0, 10)
 
     return NextResponse.json({
       success: true,
-      metrics: {
-        totalEnquiries: consultationCount + contactCount,
-        consultationCount,
-        contactCount,
-        newEnquiries: newConsultations + newContacts,
-        pendingFollowUps,
-        overdueFollowUps,
-        consultationsScheduled: scheduledConsultations,
-        verifiedBookedAppointments,
-        completedConsultations,
-        unreadConfidentialMessages: unreadConfidential,
-        failedEmails,
+      cards: {
+        consultations: { total: consultationTotal, newCount: consultationNew },
+        confidential: { total: confidentialTotal, newCount: confidentialNew },
+        generalContact: { total: contactTotal, newCount: contactNew },
       },
-      dailySeries: Array.from(dayBuckets.values()),
-      recentConsultations,
-      recentContacts,
-      recentAudit,
+      recentSubmissions,
     })
   } catch (err) {
     console.error('Dashboard Metrics Error:', err instanceof Error ? err.message : 'unknown')
-    return NextResponse.json({ error: 'Unable to calculate dashboard metrics.' }, { status: 500 })
+    return NextResponse.json({ error: 'Unable to load dashboard summary.' }, { status: 500 })
   }
 }

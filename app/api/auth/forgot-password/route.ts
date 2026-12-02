@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
 
     const user = await prisma.adminUser.findUnique({ where: { email } })
 
-    if (user && user.isActive) {
+    if (user && user.isActive && user.role === 'SUPER_ADMIN') {
       const rawToken = generateSecureToken(32)
       const tokenHash = hashOneTimeToken(rawToken)
       const expiresAt = new Date(Date.now() + 60 * 60 * 1000) // 1 hour

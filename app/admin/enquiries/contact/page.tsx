@@ -7,7 +7,7 @@ export default function GeneralContactMessagesPage() {
       <MessagesManager
         enquiryType="GENERAL_CONTACT"
         title="General Contact Messages"
-        subtitle="Logistics & Academic Correspondence • POST /api/contact"
+        subtitle="General Clinic Information & Practice Correspondence"
       />
     </Suspense>
   )
