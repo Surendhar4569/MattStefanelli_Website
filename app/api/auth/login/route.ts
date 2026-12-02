@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { ADMIN_COOKIE_NAME, buildSessionCookieOptions, createToken, verifyPassword } from '@/lib/auth'
+import {
+  ADMIN_COOKIE_NAME,
+  buildSessionCookieOptions,
+  createSessionAndToken,
+  verifyPassword,
+} from '@/lib/auth'
 import { checkRateLimit } from '@/lib/rate-limit'
 import { extractClientIp, verifySameOriginRequest, writeAuditLog } from '@/lib/security'
 import { loginSchema } from '@/lib/validators'
@@ -8,6 +13,7 @@ import { normalizeRole } from '@/lib/rbac'
 
 const MAX_FAILED_ATTEMPTS = 5
 const LOCKOUT_MS = 15 * 60 * 1000
+const GENERIC_LOGIN_ERROR = 'Invalid credentials or inactive staff account.'
 
 export async function POST(req: NextRequest) {
   try {
@@ -48,19 +54,7 @@ export async function POST(req: NextRequest) {
         details: 'Unknown staff email login attempt',
         ipAddress: ip,
       })
-      return NextResponse.json({ error: 'Invalid medical portal credentials.' }, { status: 401 })
-    }
-
-    if (!user.isActive) {
-      await writeAuditLog({
-        action: 'LOGIN_BLOCKED_INACTIVE',
-        entity: 'AdminUser',
-        entityId: user.id,
-        performedBy: user.id,
-        details: 'Attempted login on deactivated staff account',
-        ipAddress: ip,
-      })
-      return NextResponse.json({ error: 'This staff account is deactivated.' }, { status: 403 })
+      return NextResponse.json({ error: GENERIC_LOGIN_ERROR }, { status: 401 })
     }
 
     if (user.lockedUntil && user.lockedUntil.getTime() > Date.now()) {
@@ -89,7 +83,19 @@ export async function POST(req: NextRequest) {
         details: `Failed attempt #${nextAttempts}`,
         ipAddress: ip,
       })
-      return NextResponse.json({ error: 'Invalid medical portal credentials.' }, { status: 401 })
+      return NextResponse.json({ error: GENERIC_LOGIN_ERROR }, { status: 401 })
+    }
+
+    if (!user.isActive) {
+      await writeAuditLog({
+        action: 'LOGIN_BLOCKED_INACTIVE',
+        entity: 'AdminUser',
+        entityId: user.id,
+        performedBy: user.id,
+        details: 'Attempted login on deactivated or pending staff account',
+        ipAddress: ip,
+      })
+      return NextResponse.json({ error: GENERIC_LOGIN_ERROR }, { status: 401 })
     }
 
     const role = normalizeRole(user.role)
@@ -97,27 +103,39 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Staff account role configuration is invalid.' }, { status: 403 })
     }
 
-    await prisma.adminUser.update({
+    const updatedUser = await prisma.adminUser.update({
       where: { id: user.id },
       data: {
         failedLoginAttempts: 0,
         lockedUntil: null,
         lastLoginAt: new Date(),
       },
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        role: true,
+        tokenVersion: true,
+      },
     })
 
-    const token = createToken({
-      userId: user.id,
-      email: user.email,
-      role,
-      name: user.name,
+    const { token } = await createSessionAndToken({
+      user: {
+        id: updatedUser.id,
+        email: updatedUser.email,
+        name: updatedUser.name,
+        role,
+        tokenVersion: updatedUser.tokenVersion,
+      },
+      ipAddress: ip,
+      userAgent: req.headers.get('user-agent'),
     })
 
     await writeAuditLog({
       action: 'LOGIN_SUCCESS',
       entity: 'AdminUser',
-      entityId: user.id,
-      performedBy: user.id,
+      entityId: updatedUser.id,
+      performedBy: updatedUser.id,
       details: `Signed in with role ${role}`,
       ipAddress: ip,
     })
@@ -125,9 +143,9 @@ export async function POST(req: NextRequest) {
     const res = NextResponse.json({
       success: true,
       user: {
-        id: user.id,
-        email: user.email,
-        name: user.name,
+        id: updatedUser.id,
+        email: updatedUser.email,
+        name: updatedUser.name,
         role,
       },
     })

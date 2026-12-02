@@ -111,17 +111,63 @@ export const scheduleAppointmentSchema = z.object({
   notes: z.string().trim().max(2000).optional().nullable(),
 })
 
+export const strongPasswordSchema = z
+  .string()
+  .min(10, 'Password must be at least 10 characters.')
+  .max(128, 'Password cannot exceed 128 characters.')
+  .regex(/[A-Z]/, 'Password must contain at least one uppercase letter.')
+  .regex(/[a-z]/, 'Password must contain at least one lowercase letter.')
+  .regex(/[0-9]/, 'Password must contain at least one number.')
+  .regex(/[^A-Za-z0-9]/, 'Password must contain at least one special character.')
+
+export const initialSetupSchema = z
+  .object({
+    name: z.string().trim().min(2, 'Full name must be at least 2 characters.').max(120),
+    email: z.string().trim().email('Valid email address is required.').max(160).transform((s) => s.toLowerCase()),
+    password: strongPasswordSchema,
+    confirmPassword: z.string().min(1, 'Please confirm your password.'),
+    setupToken: z.string().trim().min(16, 'A valid one-time setup token is required.').max(256),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: 'Passwords do not match.',
+    path: ['confirmPassword'],
+  })
+
 export const createUserSchema = z.object({
-  name: z.string().trim().min(2).max(120),
-  email: z.string().trim().email().max(160).transform((s) => s.toLowerCase()),
-  password: z.string().min(10, 'Password must be at least 10 characters').max(128),
+  name: z.string().trim().min(2, 'Full name is required.').max(120),
+  email: z.string().trim().email('Valid email address required.').max(160).transform((s) => s.toLowerCase()),
   role: z.enum(['SUPER_ADMIN', 'COORDINATOR', 'DOCTOR']),
-  isActive: z.boolean().optional().default(true),
 })
+
+export const acceptInviteSchema = z
+  .object({
+    token: z.string().trim().min(16, 'Invalid activation token.').max(256),
+    password: strongPasswordSchema,
+    confirmPassword: z.string().min(1, 'Please confirm your password.'),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: 'Passwords do not match.',
+    path: ['confirmPassword'],
+  })
+
+export const forgotPasswordSchema = z.object({
+  email: z.string().trim().email('Valid email address is required.').max(160).transform((s) => s.toLowerCase()),
+})
+
+export const resetPasswordSchema = z
+  .object({
+    token: z.string().trim().min(16, 'Invalid password reset token.').max(256),
+    password: strongPasswordSchema,
+    confirmPassword: z.string().min(1, 'Please confirm your password.'),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: 'Passwords do not match.',
+    path: ['confirmPassword'],
+  })
 
 export const updateUserSchema = z.object({
   name: z.string().trim().min(2).max(120).optional(),
   role: z.enum(['SUPER_ADMIN', 'COORDINATOR', 'DOCTOR']).optional(),
   isActive: z.boolean().optional(),
-  newPassword: z.string().min(10).max(128).optional(),
+  unlockAccount: z.boolean().optional(),
 })

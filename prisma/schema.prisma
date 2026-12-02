@@ -51,12 +51,20 @@ model AdminUser {
   roleId               String?
   roleDef              Role?                     @relation(fields: [roleId], references: [id], onDelete: SetNull)
   isActive             Boolean                   @default(true)
+  tokenVersion         Int                       @default(0)
+  invitedAt            DateTime?
+  activatedAt          DateTime?
   lastLoginAt          DateTime?
   failedLoginAttempts  Int                       @default(0)
   lockedUntil          DateTime?
   createdAt            DateTime                  @default(now())
   updatedAt            DateTime                  @updatedAt
   auditLogs            AuditLog[]
+  sessions             UserSession[]
+  invitations          UserInvitation[]          @relation("InvitedUser")
+  sentInvites          UserInvitation[]          @relation("InviteSender")
+  passwordResets       PasswordResetToken[]
+  initializedSystem    SystemSetupState[]        @relation("SetupInitializer")
   assignedEnquiries    AppointmentEnquiry[]      @relation("EnquiryAssignee")
   assignedContacts     ContactMessage[]          @relation("ContactAssignee")
   enquiryNotes         EnquiryNote[]
@@ -360,4 +368,76 @@ model AuditLog {
 
   @@index([createdAt])
   @@index([entity, entityId])
+}
+
+model SystemSetupState {
+  id                  String     @id @default("primary")
+  isInitialized       Boolean    @default(false)
+  initializedAt       DateTime?
+  initializedByUserId String?
+  initializedByUser   AdminUser? @relation("SetupInitializer", fields: [initializedByUserId], references: [id], onDelete: SetNull)
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+}
+
+model SetupToken {
+  id          String    @id @default(cuid())
+  tokenHash   String    @unique
+  label       String?
+  expiresAt   DateTime
+  usedAt      DateTime?
+  revokedAt   DateTime?
+  usedByEmail String?
+  createdAt   DateTime  @default(now())
+
+  @@index([expiresAt])
+}
+
+model UserSession {
+  id         String    @id @default(cuid())
+  userId     String
+  user       AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  ipAddress  String?
+  userAgent  String?
+  lastSeenAt DateTime  @default(now())
+  createdAt  DateTime  @default(now())
+
+  @@index([userId, revokedAt])
+  @@index([expiresAt])
+}
+
+model UserInvitation {
+  id          String     @id @default(cuid())
+  userId      String
+  user        AdminUser  @relation("InvitedUser", fields: [userId], references: [id], onDelete: Cascade)
+  email       String
+  role        String
+  tokenHash   String     @unique
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  revokedAt   DateTime?
+  invitedById String?
+  invitedBy   AdminUser? @relation("InviteSender", fields: [invitedById], references: [id], onDelete: SetNull)
+  createdAt   DateTime   @default(now())
+
+  @@index([email])
+  @@index([userId, revokedAt])
+}
+
+model PasswordResetToken {
+  id          String    @id @default(cuid())
+  userId      String
+  user        AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash   String    @unique
+  isRecovery  Boolean   @default(false)
+  expiresAt   DateTime
+  usedAt      DateTime?
+  revokedAt   DateTime?
+  requestedIp String?
+  createdAt   DateTime  @default(now())
+
+  @@index([userId, usedAt])
+  @@index([expiresAt])
 }

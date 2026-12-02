@@ -169,6 +169,14 @@ const NAV_GROUPS: NavGroup[] = [
   },
 ]
 
+const PUBLIC_ADMIN_AUTH_PATHS = new Set([
+  '/admin/login',
+  '/admin/setup',
+  '/admin/accept-invite',
+  '/admin/forgot-password',
+  '/admin/reset-password',
+])
+
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -178,9 +186,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const searchStr = searchParams ? searchParams.toString() : ''
+  const isPublicAuthPage = Boolean(pathname && PUBLIC_ADMIN_AUTH_PATHS.has(pathname))
 
   useEffect(() => {
-    if (pathname === '/admin/login') {
+    if (isPublicAuthPage) {
       setLoading(false)
       return
     }
@@ -202,9 +211,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     return () => {
       mounted = false
     }
-  }, [pathname, router])
+  }, [pathname, isPublicAuthPage, router])
 
-  if (pathname === '/admin/login') {
+  if (isPublicAuthPage) {
     return <>{children}</>
   }
 

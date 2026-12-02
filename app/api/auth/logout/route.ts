@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { ADMIN_COOKIE_NAME, verifyToken } from '@/lib/auth'
+import { ADMIN_COOKIE_NAME, revokeSessionById, verifyToken } from '@/lib/auth'
 import { extractClientIp, writeAuditLog } from '@/lib/security'
 
 export async function POST(req: NextRequest) {
@@ -7,12 +7,13 @@ export async function POST(req: NextRequest) {
   const decoded = token ? verifyToken(token) : null
 
   if (decoded) {
+    await revokeSessionById(decoded.sessionId)
     await writeAuditLog({
       action: 'LOGOUT',
       entity: 'AdminUser',
       entityId: decoded.userId,
       performedBy: decoded.userId,
-      details: 'Staff user logged out',
+      details: `Staff user logged out (session ${decoded.sessionId})`,
       ipAddress: extractClientIp(req),
     })
   }

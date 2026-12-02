@@ -31,8 +31,13 @@ async function verifyEdgeJwt(token: string, secret: string): Promise<boolean> {
     if (!valid) return false
 
     const payloadJson = atob(normalizeB64(payloadB64))
-    const payload = JSON.parse(payloadJson) as { exp?: number; userId?: string; role?: string }
-    if (!payload.userId || !payload.role) return false
+    const payload = JSON.parse(payloadJson) as {
+      exp?: number
+      userId?: string
+      role?: string
+      sessionId?: string
+    }
+    if (!payload.userId || !payload.role || !payload.sessionId) return false
     if (payload.exp && Date.now() >= payload.exp * 1000) return false
     return true
   } catch {
@@ -40,10 +45,18 @@ async function verifyEdgeJwt(token: string, secret: string): Promise<boolean> {
   }
 }
 
+const PUBLIC_ADMIN_AUTH_PATHS = new Set([
+  '/admin/login',
+  '/admin/setup',
+  '/admin/accept-invite',
+  '/admin/forgot-password',
+  '/admin/reset-password',
+])
+
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl
 
-  if (pathname.startsWith('/admin') && pathname !== '/admin/login') {
+  if (pathname.startsWith('/admin') && !PUBLIC_ADMIN_AUTH_PATHS.has(pathname)) {
     const token = req.cookies.get(ADMIN_COOKIE_NAME)?.value
     const secret = process.env.JWT_SECRET?.trim()
 

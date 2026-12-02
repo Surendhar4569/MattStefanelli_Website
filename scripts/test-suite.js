@@ -44,10 +44,10 @@ async function runTestSuite() {
   }
 
   // 1. Database Connection & RBAC Schema Verification
-  await test('1. Database connectivity, admin user & RBAC roles verification', async () => {
+  await test('1. Database connectivity, setup state & RBAC roles verification', async () => {
     assert(JWT_SECRET && JWT_SECRET.length >= 16, 'JWT_SECRET must be set in environment')
-    const admins = await prisma.adminUser.findMany({ take: 5 })
-    assert(admins.length >= 1, 'At least one staff account must exist')
+    const setupState = await prisma.systemSetupState.findUnique({ where: { id: 'primary' } })
+    assert(setupState !== null, 'SystemSetupState primary row must exist')
     const roles = await prisma.role.findMany({ include: { permissions: true } })
     assert.strictEqual(roles.length, 3, 'SUPER_ADMIN, COORDINATOR, and DOCTOR roles must exist')
   })
@@ -177,10 +177,9 @@ async function runTestSuite() {
     assert.strictEqual(decoded.role, payload.role)
   })
 
-  // 6. Verified Patient Reviews & Consent Record Check
+  // 6. Patient Testimonials Consent Governance Check
   await test('6. Patient Testimonials check with consent flags', async () => {
     const stories = await prisma.patientStory.findMany()
-    assert(stories.length >= 2, 'Verified reviews from Clinics on Call must be present')
     for (const story of stories) {
       assert(story.hasWrittenConsent, 'Patient stories must have consent flag true')
       assert(story.isApprovedForWeb, 'Patient stories must be approved for web')

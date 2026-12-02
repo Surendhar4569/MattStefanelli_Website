@@ -1,13 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { hashPassword, requireAdminApi } from '@/lib/auth'
-import { extractClientIp, verifySameOriginRequest, writeAuditLog } from '@/lib/security'
+import { generateSecureToken, hashOneTimeToken } from '@/lib/crypto'
+import { extractClientIp, verifySameOriginRequest } from '@/lib/security'
 import { createUserSchema } from '@/lib/validators'
+import { dispatchStaffInviteEmail } from '@/lib/email'
 
 export async function GET(req: NextRequest) {
   const mode = new URL(req.url).searchParams.get('mode')
 
-  // Allow coordinators/doctors holding enquiry assignment/read access to fetch active staff names ONLY for assignment selectors
+  // Allow active staff with dashboard access to list assignee names/roles only
   if (mode === 'assignees') {
     const guard = await requireAdminApi(req, 'dashboard.view')
     if (!guard.authorized) return guard.response
@@ -33,6 +35,8 @@ export async function GET(req: NextRequest) {
         name: true,
         role: true,
         isActive: true,
+        invitedAt: true,
+        activatedAt: true,
         lastLoginAt: true,
         failedLoginAttempts: true,
         lockedUntil: true,
@@ -44,6 +48,12 @@ export async function GET(req: NextRequest) {
             assignedContacts: true,
             auditLogs: true,
           },
+        },
+        invitations: {
+          where: { acceptedAt: null, revokedAt: null },
+          orderBy: { createdAt: 'desc' },
+          take: 1,
+          select: { id: true, expiresAt: true, createdAt: true },
         },
       },
     })
@@ -68,54 +78,102 @@ export async function POST(req: NextRequest) {
     const parsed = createUserSchema.safeParse(body)
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0]?.message || 'Invalid user payload.' },
+        { error: parsed.error.issues[0]?.message || 'Invalid staff user payload.' },
         { status: 400 }
       )
     }
 
-    const { name, email, password, role, isActive } = parsed.data
+    const { name, email, role } = parsed.data
     const existing = await prisma.adminUser.findUnique({ where: { email } })
     if (existing) {
       return NextResponse.json(
-        { error: 'An admin account with this email already exists.' },
+        { error: 'An admin or staff account with this email address already exists.' },
         { status: 409 }
       )
     }
 
     const roleDef = await prisma.role.findUnique({ where: { name: role } })
-    const passwordHash = await hashPassword(password)
+    // Generate an unguessable lock password hash until staff member activates via invite token
+    const lockedSentinelHash = await hashPassword(generateSecureToken(32))
+    const rawInviteToken = generateSecureToken(32)
+    const inviteTokenHash = hashOneTimeToken(rawInviteToken)
+    const now = new Date()
+    const expiresAt = new Date(now.getTime() + 48 * 60 * 60 * 1000) // 48 hours
+    const ip = extractClientIp(req)
 
-    const created = await prisma.adminUser.create({
-      data: {
-        name,
-        email,
-        passwordHash,
-        role,
-        roleId: roleDef?.id || null,
-        isActive,
-      },
-      select: {
-        id: true,
-        email: true,
-        name: true,
-        role: true,
-        isActive: true,
-        createdAt: true,
-      },
+    const created = await prisma.$transaction(async (tx) => {
+      const user = await tx.adminUser.create({
+        data: {
+          name,
+          email,
+          passwordHash: lockedSentinelHash,
+          role,
+          roleId: roleDef?.id || null,
+          isActive: false, // Becomes active strictly after staff accepts invitation and sets password
+          invitedAt: now,
+        },
+        select: {
+          id: true,
+          email: true,
+          name: true,
+          role: true,
+          isActive: true,
+          invitedAt: true,
+          createdAt: true,
+        },
+      })
+
+      await tx.userInvitation.create({
+        data: {
+          userId: user.id,
+          email: user.email,
+          role: user.role,
+          tokenHash: inviteTokenHash,
+          expiresAt,
+          invitedById: guard.user.userId,
+        },
+      })
+
+      await tx.auditLog.create({
+        data: {
+          action: 'STAFF_USER_INVITED',
+          entity: 'AdminUser',
+          entityId: user.id,
+          performedBy: guard.user.userId,
+          details: `Provisioned pending ${role} invitation for ${user.email} (expires ${expiresAt.toISOString()})`,
+          ipAddress: ip,
+        },
+      })
+
+      return user
     })
 
-    await writeAuditLog({
-      action: 'CREATE_STAFF_USER',
-      entity: 'AdminUser',
-      entityId: created.id,
-      performedBy: guard.user.userId,
-      details: `Created ${role} account (${email})`,
-      ipAddress: extractClientIp(req),
-    })
+    const emailResult = await dispatchStaffInviteEmail({
+      recipientName: created.name,
+      recipientEmail: created.email,
+      role: created.role,
+      inviteToken: rawInviteToken,
+      expiresAt,
+    }).catch(() => ({ status: 'FAILED' as const }))
 
-    return NextResponse.json({ success: true, data: created }, { status: 201 })
+    const emailDelivered = emailResult.status === 'SENT'
+
+    return NextResponse.json(
+      {
+        success: true,
+        data: created,
+        emailDelivered,
+        emailStatus: emailResult.status,
+        invitationExpiresAt: expiresAt.toISOString(),
+        // Provide controlled single-use activation path ONLY to the authenticated Super Admin if email provider is unconfigured/failed
+        ...(emailDelivered
+          ? {}
+          : { fallbackActivationPath: `/admin/accept-invite?token=${rawInviteToken}` }),
+      },
+      { status: 201 }
+    )
   } catch (err) {
     console.error('Create User Error:', err instanceof Error ? err.message : 'unknown')
-    return NextResponse.json({ error: 'Unable to create staff account.' }, { status: 500 })
+    return NextResponse.json({ error: 'Unable to provision staff invitation.' }, { status: 500 })
   }
 }

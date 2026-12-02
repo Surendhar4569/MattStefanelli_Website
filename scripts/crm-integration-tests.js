@@ -70,7 +70,8 @@ async function run() {
   await new Promise((resolve) => mockResend.listen(0, '127.0.0.1', resolve))
   const mockPort = mockResend.address().port
 
-  const server = spawn('npx', ['next', 'start', '-p', String(PORT)], {
+  const nextBin = path.join(__dirname, '..', 'node_modules', 'next', 'dist', 'bin', 'next')
+  const server = spawn(process.execPath, [nextBin, 'start', '-p', String(PORT)], {
     cwd: path.join(__dirname, '..'),
     env: {
       ...process.env,
@@ -78,7 +79,7 @@ async function run() {
       EMAIL_API_URL_OVERRIDE: `http://127.0.0.1:${mockPort}/emails`,
       CLINIC_EMAIL: 'clinic.test@example.test',
     },
-    shell: true,
+    shell: false,
     stdio: 'ignore',
   })
 
@@ -391,21 +392,40 @@ async function run() {
       assert.strictEqual(readRes.status, 200)
     })
 
-    // 5. ADMIN USER MANAGEMENT & DEACTIVATION
-    await test('5. Admin User Creation & Deactivation terminates active session access immediately', async () => {
+    // 5. ADMIN USER MANAGEMENT & DEACTIVATION (Invitation Flow)
+    await test('5. Admin User Invitation, Activation & Deactivation terminates active session immediately', async () => {
       const createRes = await fetch(`${BASE}/api/admin/users`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Cookie: superCookie },
         body: JSON.stringify({
           name: 'Temp Nurse',
           email: `temp.nurse.${runTag}@example.test`,
-          password: 'TempNurse#2026!Secure',
           role: 'COORDINATOR',
         }),
       })
       assert.strictEqual(createRes.status, 201)
       const created = await createRes.json()
       createdUserIds.push(created.data.id)
+      assert.strictEqual(created.data.isActive, false)
+
+      // Accept invite via captured mock email link (no permanent plaintext password set by admin)
+      const inviteEmail = sentEmails.find(
+        (e) => Array.isArray(e.to) && e.to.includes(created.data.email) && e.subject.includes('Invitation')
+      )
+      assert(inviteEmail, 'Staff invitation email must be dispatched')
+      const tokenMatch = inviteEmail.text.match(/token=([a-f0-9]+)/i)
+      assert(tokenMatch, 'Invite email must include activation token URL')
+
+      const acceptRes = await fetch(`${BASE}/api/auth/accept-invite`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          token: tokenMatch[1],
+          password: 'TempNurse#2026!Secure',
+          confirmPassword: 'TempNurse#2026!Secure',
+        }),
+      })
+      assert.strictEqual(acceptRes.status, 200)
 
       const nurseLogin = await loginAs(created.data.email, 'TempNurse#2026!Secure')
       assert.strictEqual(nurseLogin.res.status, 200)

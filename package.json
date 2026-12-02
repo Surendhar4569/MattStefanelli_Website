@@ -13,8 +13,12 @@
     "prisma:migrate": "prisma migrate deploy",
     "prisma:validate": "prisma validate",
     "prisma:seed": "node prisma/seed.js",
+    "admin:setup-token": "node scripts/generate-setup-token.js",
+    "admin:recover": "node scripts/recover-super-admin.js",
     "test": "node scripts/test-suite.js",
-    "test:crm": "node scripts/crm-integration-tests.js"
+    "test:crm": "node scripts/crm-integration-tests.js",
+    "test:auth": "node scripts/auth-setup-tests.js",
+    "test:auth:unit": "node scripts/auth-unit-tests.js"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",

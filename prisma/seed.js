@@ -137,37 +137,39 @@ async function main() {
   }
   console.log('Seeded RBAC roles and permissions')
 
-  // 2. Seed initial Admin User ONLY from environment variables (no committed hardcoded default credentials)
-  const seedEmail = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase()
-  const seedPassword = process.env.SEED_ADMIN_PASSWORD?.trim()
-  if (seedEmail && seedPassword) {
-    const passwordHash = await bcrypt.hash(seedPassword, 12)
-    await prisma.adminUser.upsert({
-      where: { email: seedEmail },
-      update: { roleId: roleMap.SUPER_ADMIN },
-      create: {
-        email: seedEmail,
-        passwordHash,
-        name: process.env.SEED_ADMIN_NAME?.trim() || 'Super Admin',
-        role: 'SUPER_ADMIN',
-        roleId: roleMap.SUPER_ADMIN,
-        isActive: true,
-      },
-    })
-    console.log(`Configured bootstrap admin account for ${seedEmail}`)
-  } else {
-    // Link any existing AdminUser rows to their normalized Role record without altering passwords
-    const existingAdmins = await prisma.adminUser.findMany()
-    for (const a of existingAdmins) {
-      if (!a.roleId && roleMap[a.role]) {
-        await prisma.adminUser.update({
-          where: { id: a.id },
-          data: { roleId: roleMap[a.role] },
-        })
-      }
+  // 2. Preserve existing staff role links and synchronize SystemSetupState without auto-creating any Super Admin
+  const existingAdmins = await prisma.adminUser.findMany()
+  for (const a of existingAdmins) {
+    if (!a.roleId && roleMap[a.role]) {
+      await prisma.adminUser.update({
+        where: { id: a.id },
+        data: { roleId: roleMap[a.role] },
+      })
     }
-    console.log(`Preserved ${existingAdmins.length} existing admin account(s); set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD to create a new bootstrap admin.`)
   }
+  const existingSuperAdmins = existingAdmins.filter((a) => a.role === 'SUPER_ADMIN')
+  const firstSuperAdmin = existingSuperAdmins[0] || null
+  await prisma.systemSetupState.upsert({
+    where: { id: 'primary' },
+    update: existingSuperAdmins.length > 0
+      ? {
+          isInitialized: true,
+          initializedAt: new Date(),
+          initializedByUserId: firstSuperAdmin ? firstSuperAdmin.id : null,
+        }
+      : {},
+    create: {
+      id: 'primary',
+      isInitialized: existingSuperAdmins.length > 0,
+      initializedAt: existingSuperAdmins.length > 0 ? new Date() : null,
+      initializedByUserId: firstSuperAdmin ? firstSuperAdmin.id : null,
+    },
+  })
+  console.log(
+    existingSuperAdmins.length > 0
+      ? `System setup state marked initialized (${existingSuperAdmins.length} existing Super Admin(s)).`
+      : 'No Super Admin found: System setup remains ready for one-time /admin/setup initialization.'
+  )
 
   // Backfill reference codes cleanly for any existing AppointmentEnquiry & ContactMessage rows
   const enqNoRef = await prisma.appointmentEnquiry.findMany({ where: { referenceCode: null } })

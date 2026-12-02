@@ -1,4 +1,5 @@
 import { prisma } from './prisma'
+import { hashOneTimeToken } from './crypto'
 
 export interface EmailSendPayload {
   to: string
@@ -139,7 +140,10 @@ async function deliverWithDedupeAndRetry(params: {
     | 'CLINIC_CONFIDENTIAL_ALERT'
     | 'CLINIC_CONTACT_ALERT'
     | 'PATIENT_ACKNOWLEDGEMENT'
-  recipientRole: 'CLINIC' | 'PATIENT'
+    | 'STAFF_INVITATION'
+    | 'PASSWORD_RESET'
+    | 'SECURITY_ACCOUNT_ALERT'
+  recipientRole: 'CLINIC' | 'PATIENT' | 'STAFF'
   recipientEmail: string
   subject: string
   html: string
@@ -446,5 +450,118 @@ export async function retryEmailLogById(logId: string) {
     enquiryId: existing.enquiryId || undefined,
     contactMessageId: existing.contactMessageId || undefined,
     maxAttempts: 2,
+  })
+}
+
+export async function dispatchStaffInviteEmail(params: {
+  recipientName: string
+  recipientEmail: string
+  role: string
+  inviteToken: string
+  expiresAt: Date
+}) {
+  const { siteUrl } = getEmailConfigSummary()
+  const activateUrl = `${siteUrl}/admin/accept-invite?token=${encodeURIComponent(params.inviteToken)}`
+  const expiryStr = params.expiresAt.toUTCString()
+  const dedupeSuffix = hashOneTimeToken(params.inviteToken).slice(0, 24)
+
+  const body = `
+    <p>Hello ${escapeHtml(params.recipientName)},</p>
+    <p>An authorized clinic administrator has provisioned a staff invitation for you on the <strong>Dr. Matt Stefanelli Clinic CRM Portal</strong> with the assigned role <strong>${escapeHtml(params.role)}</strong>.</p>
+    <p>To protect clinic and patient data security, no password has been created on your behalf. Please open the private activation link below to set your own password and activate your account before <strong>${escapeHtml(expiryStr)}</strong>:</p>
+    <p style="margin:20px 0;"><a href="${escapeHtml(activateUrl)}" style="display:inline-block;padding:12px 20px;background:#222522;color:#F4F0E8;text-decoration:none;font-size:12px;letter-spacing:1px;text-transform:uppercase;">Set Password &amp; Activate Account</a></p>
+    <p style="font-size:12px;color:#77766F;">This link is strictly single-use and expires automatically. If you did not expect this invitation, please disregard this email or inform the Clinic Super Admin.</p>
+  `
+  const text = `Hello ${params.recipientName}, you have been invited (${params.role}) to the Dr. Matt Stefanelli Clinic CRM Portal. Set your password once via: ${activateUrl} (expires ${expiryStr}).`
+
+  return deliverWithDedupeAndRetry({
+    dedupeKey: `staff:invite:${dedupeSuffix}`,
+    notificationType: 'STAFF_INVITATION',
+    recipientRole: 'STAFF',
+    recipientEmail: params.recipientEmail,
+    subject: 'Staff Portal Invitation — Dr. Matt Stefanelli Clinic',
+    html: wrapEmailTemplate('Activate Your Clinic Staff Account', body, 'en'),
+    text,
+  })
+}
+
+export async function dispatchPasswordResetEmail(params: {
+  recipientName: string
+  recipientEmail: string
+  resetToken: string
+  expiresAt: Date
+  isRecovery?: boolean
+}) {
+  const { siteUrl } = getEmailConfigSummary()
+  const resetUrl = `${siteUrl}/admin/reset-password?token=${encodeURIComponent(params.resetToken)}`
+  const expiryStr = params.expiresAt.toUTCString()
+  const dedupeSuffix = hashOneTimeToken(params.resetToken).slice(0, 24)
+
+  const body = `
+    <p>Hello ${escapeHtml(params.recipientName)},</p>
+    <p>${
+      params.isRecovery
+        ? 'An authorized Super Admin recovery token has been issued for your clinic account.'
+        : 'A password reset request was received for your Dr. Matt Stefanelli Clinic CRM account.'
+    }</p>
+    <p>Use the single-use link below to establish a new password before <strong>${escapeHtml(expiryStr)}</strong>. Completing this reset will immediately revoke all active portal sessions:</p>
+    <p style="margin:20px 0;"><a href="${escapeHtml(resetUrl)}" style="display:inline-block;padding:12px 20px;background:#222522;color:#F4F0E8;text-decoration:none;font-size:12px;letter-spacing:1px;text-transform:uppercase;">Reset Portal Password</a></p>
+    <p style="font-size:12px;color:#77766F;">If you did not request a password reset, no changes have been made to your password yet, and you may safely ignore this message.</p>
+  `
+  const text = `Hello ${params.recipientName}, use this single-use link to reset your Dr. Matt Stefanelli Clinic CRM password before ${expiryStr}: ${resetUrl}`
+
+  return deliverWithDedupeAndRetry({
+    dedupeKey: `staff:pwreset:${dedupeSuffix}`,
+    notificationType: 'PASSWORD_RESET',
+    recipientRole: 'STAFF',
+    recipientEmail: params.recipientEmail,
+    subject: params.isRecovery
+      ? 'Super Admin Account Recovery Link — Dr. Matt Stefanelli Clinic'
+      : 'Password Reset Request — Dr. Matt Stefanelli Clinic',
+    html: wrapEmailTemplate(
+      params.isRecovery ? 'Super Admin Account Recovery' : 'Clinic Portal Password Reset',
+      body,
+      'en'
+    ),
+    text,
+  })
+}
+
+export async function dispatchSecurityAccountAlert(params: {
+  recipientName: string
+  recipientEmail: string
+  eventType:
+    | 'ACCOUNT_ACTIVATED'
+    | 'PASSWORD_CHANGED'
+    | 'SUPER_ADMIN_INITIALIZED'
+    | 'RECOVERY_COMPLETED'
+  summaryText: string
+  dedupeId: string
+}) {
+  const { clinicEmail } = getEmailConfigSummary()
+  const target = params.recipientEmail || clinicEmail
+  if (!target) return { status: 'FAILED', error: 'No recipient configured' }
+
+  const titleMap: Record<typeof params.eventType, string> = {
+    ACCOUNT_ACTIVATED: 'Clinic Staff Account Activated',
+    PASSWORD_CHANGED: 'Clinic Portal Password Updated',
+    SUPER_ADMIN_INITIALIZED: 'Initial Super Admin Setup Completed',
+    RECOVERY_COMPLETED: 'Super Admin Recovery Completed',
+  }
+
+  const body = `
+    <p>Hello ${escapeHtml(params.recipientName)},</p>
+    <p>${escapeHtml(params.summaryText)}</p>
+    <p style="font-size:12px;color:#77766F;">Timestamp (UTC): ${escapeHtml(new Date().toISOString())}. If you do not recognize this security event, contact your Clinic Super Admin immediately.</p>
+  `
+
+  return deliverWithDedupeAndRetry({
+    dedupeKey: `security:${params.eventType}:${params.dedupeId}`,
+    notificationType: 'SECURITY_ACCOUNT_ALERT',
+    recipientRole: 'STAFF',
+    recipientEmail: target,
+    subject: `[Security Notice] ${titleMap[params.eventType]} — Dr. Matt Stefanelli Clinic`,
+    html: wrapEmailTemplate(titleMap[params.eventType], body, 'en'),
+    text: `${titleMap[params.eventType]}: ${params.summaryText}`,
   })
 }

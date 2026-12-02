@@ -63,3 +63,22 @@ export function hashIpForConsent(ip: string): string {
   const salt = process.env.JWT_SECRET || 'clinic-ip-privacy-salt'
   return crypto.createHmac('sha256', salt).update(ip).digest('hex').slice(0, 24)
 }
+
+export function generateSecureToken(byteLength = 32): string {
+  return crypto.randomBytes(byteLength).toString('hex')
+}
+
+export function hashOneTimeToken(rawToken: string): string {
+  return crypto.createHash('sha256').update(rawToken.trim()).digest('hex')
+}
+
+export function constantTimeEqualHex(a: string, b: string): boolean {
+  try {
+    const bufA = Buffer.from(a.trim().toLowerCase(), 'utf8')
+    const bufB = Buffer.from(b.trim().toLowerCase(), 'utf8')
+    if (bufA.length === 0 || bufA.length !== bufB.length) return false
+    return crypto.timingSafeEqual(bufA, bufB)
+  } catch {
+    return false
+  }
+}
