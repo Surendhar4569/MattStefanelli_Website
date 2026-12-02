@@ -2,113 +2,93 @@
   "en": {
     "nav": {
       "home": "Home",
-      "about": "About Dr. Matt",
+      "about": "About",
       "treatments": "Treatments",
-      "research": "Research & Publications",
-      "education": "Education & Global",
-      "stories": "Patient Stories",
-      "blog": "Medical Insights",
+      "research": "Research",
+      "education": "Education",
+      "stories": "Stories",
       "contact": "Contact",
       "book": "Book Consultation",
-      "frenchTouch": "French Touch in Dubai"
+      "frenchTouch": "French & European Surgical Practice in Dubai"
     },
     "hero": {
       "badge": "French Plastic, Reconstructive & Aesthetic Surgeon",
-      "subtitle": "Board-Certified in France & Europe * Anatomist & Scientific Director",
-      "title": "The Art of Natural Harmony.",
-      "titleHighlight": "French Elegance in Dubai.",
-      "description": "Combining European surgical precision, published anatomical mastery, and the renowned French Touch to deliver bespoke facial, breast, and dynamic body aesthetics.",
+      "subtitle": "CFCPRE (France) & FEBOPRAS (Europe) * Scientific Director, iClass Anatomy",
+      "title": "Anatomical Precision.",
+      "titleHighlight": "French Surgical Practice in Dubai.",
+      "description": "Dr. Matt Stefanelli, MD, MBA, FEBOPRAS is a French and European board-certified plastic, reconstructive, and aesthetic surgeon and clinical anatomist practicing in Dubai and Paris.",
       "ctaConsultation": "Request a Consultation",
       "ctaWhatsApp": "WhatsApp Concierge",
       "credentials": [
         "MD (France), MBA, FEBOPRAS",
         "Scientific Director, iClass Anatomy",
         "Secretary, ISGAPS & ISRAD",
-        "14 International Publications"
+        "14 PubMed Publications"
       ]
     },
-    "philosophy": {
-      "tagline": "The French Touch Philosophy",
-      "title": "Surgical Mastery Governed by Deep Anatomy",
-      "description": "True aesthetic surgery does not alter identity; it restores youthful anatomical vectors with mathematical balance and artistic discretion. Dr. Matt Stefanelli brings 20+ years of European surgical scholarship directly to Dubai.",
-      "pillars": [
-        {
-          "title": "Anatomical Authority",
-          "desc": "As co-founder and Scientific Director of iClass Anatomy, Dr. Stefanelli trains plastic surgeons globally in cadaveric planes, maximizing precision and patient safety."
-        },
-        {
-          "title": "Natural French Harmony",
-          "desc": "Subtle, imperceptible results that honour your unique facial architecture and bodily proportions, rejecting artificial over-correction."
-        },
-        {
-          "title": "Published Safety Benchmark",
-          "desc": "Co-author of the 2026 Global Risk Assessment for Fat Transfer (GRAFT Score) in Plastic and Reconstructive Surgery, setting worldwide safety standards."
-        }
-      ]
+    "footer": {
+      "specializations": "Surgical & Aesthetic Disciplines",
+      "academic": "Academic & Legal",
+      "suite": "Dubai Consultation Location",
+      "concierge": "WhatsApp Concierge",
+      "hours": "Saturday – Thursday: 10:00 – 20:00 (Confirm physician schedule)",
+      "rights": "All rights reserved. Active practice in Dubai under Dubai Health Authority (DHA) licensing.",
+      "privacy": "Privacy Policy",
+      "terms": "Terms & Medical Disclaimer",
+      "consent": "Patient Consent"
     },
     "common": {
-      "learnMore": "Explore Procedure",
-      "viewAllTreatments": "View Complete Treatment Catalogue",
-      "viewPublications": "View All 14 Publications on PubMed",
-      "consultationNotice": "Submitting an enquiry initiates a clinical coordinator triage. Appointments are confirmed manually by our Dubai medical concierge.",
-      "disclaimer": "Medical Disclaimer: The clinical information provided on this platform is for educational and orientation purposes only and does not replace a formal medical consultation. Individual surgical results vary.",
-      "rights": "All rights reserved. Practicing in Dubai under Dubai Health Authority (DHA) licensing regulations."
+      "learnMore": "View Treatment",
+      "viewAllTreatments": "Explore All Treatments",
+      "viewPublications": "View 14 Scientific Papers",
+      "consultationNotice": "Submitting an enquiry initiates medical coordinator triage. Appointment dates are confirmed directly by our Dubai clinic team.",
+      "disclaimer": "Medical Notice: Website information serves educational orientation only and does not substitute for an individual medical examination."
     }
   },
   "fr": {
     "nav": {
       "home": "Accueil",
-      "about": "Dr. Matt Stefanelli",
+      "about": "À Propos",
       "treatments": "Traitements",
-      "research": "Recherche & Publications",
-      "education": "Enseignement & International",
-      "stories": "Témoignages Patients",
-      "blog": "Actualités Médicales",
+      "research": "Recherche",
+      "education": "Enseignement",
+      "stories": "Témoignages",
       "contact": "Contact",
       "book": "Prendre Rendez-vous",
-      "frenchTouch": "La French Touch à Dubaï"
+      "frenchTouch": "Pratique Chirurgicale Française à Dubaï"
     },
     "hero": {
       "badge": "Chirurgien Plasticien, Reconstructeur & Esthétique Français",
-      "subtitle": "Certifié CFCPRE & FEBOPRAS * Anatomiste & Directeur Scientifique",
-      "title": "L'Art de l'Harmonie Naturelle.",
-      "titleHighlight": "L'Élégance Française à Dubaï.",
-      "description": "Alliant la rigueur chirurgicale européenne, une expertise anatomique internationale et la renommée French Touch pour sublimer le visage, la poitrine et la silhouette.",
+      "subtitle": "Certifié CFCPRE & FEBOPRAS * Directeur Scientifique, iClass Anatomy",
+      "title": "Précision Anatomique.",
+      "titleHighlight": "Chirurgie Plastique Française à Dubaï.",
+      "description": "Le Dr Matt Stefanelli (MD, MBA, FEBOPRAS) est chirurgien plasticien, reconstructeur et esthétique certifié en France et en Europe, et anatomiste exerçant à Dubaï et Paris.",
       "ctaConsultation": "Demander une Consultation",
       "ctaWhatsApp": "Conciergerie WhatsApp",
       "credentials": [
         "MD (France), MBA, FEBOPRAS",
         "Directeur Scientifique, iClass Anatomy",
-        "Secrétaire Général, ISGAPS & ISRAD",
-        "14 Publications Internationales"
+        "Secrétaire, ISGAPS & ISRAD",
+        "14 Publications PubMed"
       ]
     },
-    "philosophy": {
-      "tagline": "La Philosophie French Touch",
-      "title": "La Maîtrise Chirurgicale Guidée par l'Anatomie",
-      "description": "La véritable chirurgie esthétique ne transforme pas l'identité ; elle restaure les vecteurs anatomiques de jeunesse avec subtilité et discrétion. Le Dr Matt Stefanelli apporte plus de 20 ans d'excellence chirurgicale européenne à Dubaï.",
-      "pillars": [
-        {
-          "title": "Autorité Anatomique",
-          "desc": "Cofondateur et Directeur Scientifique d'iClass Anatomy, le Dr Stefanelli forme les chirurgiens du monde entier à la sécurité et à la dissection anatomique."
-        },
-        {
-          "title": "Harmonie Naturelle",
-          "desc": "Des résultats subtils et imperceptibles respectant votre singularité anatomique, à l'opposé de toute artificialité."
-        },
-        {
-          "title": "Sécurité Scientifique Validée",
-          "desc": "Coauteur du score de référence GRAFT Score (PRS 2026), établissant les protocoles mondiaux de sécurité en transfert graisseux."
-        }
-      ]
+    "footer": {
+      "specializations": "Disciplines Chirurgicales & Esthétiques",
+      "academic": "Recherche & Mentions Légales",
+      "suite": "Lieu de Consultation à Dubaï",
+      "concierge": "Conciergerie WhatsApp",
+      "hours": "Samedi – Jeudi : 10:00 – 20:00 (Selon planning du chirurgien)",
+      "rights": "Tous droits réservés. Pratique à Dubaï sous licence de la Dubai Health Authority (DHA).",
+      "privacy": "Confidentialité",
+      "terms": "Conditions & Avertissement",
+      "consent": "Consentement Patient"
     },
     "common": {
-      "learnMore": "Découvrir l'Intervention",
-      "viewAllTreatments": "Voir le Catalogue Complet des Soins",
-      "viewPublications": "Consulter les 14 Publications sur PubMed",
-      "consultationNotice": "L'envoi d'une demande initie une étude par notre coordinatrice médicale. Le rendez-vous est confirmé directement par notre conciergerie à Dubaï.",
-      "disclaimer": "Avertissement Médical : Les informations fournies sur ce site sont à vocation purement éducative et ne se substituent aucunement à une consultation médicale personnalisée.",
-      "rights": "Tous droits réservés. Pratique médicale à Dubaï sous licence de la Dubai Health Authority (DHA)."
+      "learnMore": "Découvrir l'Acte",
+      "viewAllTreatments": "Explorer Tous les Traitements",
+      "viewPublications": "Consulter les 14 Publications",
+      "consultationNotice": "Toute demande initie une évaluation par notre coordinatrice médicale ; le rendez-vous est confirmé personnellement.",
+      "disclaimer": "Avertissement Médical : Les informations publiées ont un but éducatif et ne remplacent pas une consultation médicale individuelle."
     }
   }
 }

@@ -1,61 +1,262 @@
-// Prisma Schema for Dr. Matt Stefanelli Medical Platform
+// PostgreSQL Prisma Schema for Dr. Matt Stefanelli Medical Platform
+// Connects via DATABASE_URL environment variable (local or managed PostgreSQL).
 
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 generator client {
   provider = "prisma-client-js"
 }
 
-model AdminUser {
+model Role {
+  id          String           @id @default(cuid())
+  name        String           @unique // "SUPER_ADMIN", "COORDINATOR", "DOCTOR"
+  label       String
+  description String?
+  isSystem    Boolean          @default(true)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  users       AdminUser[]
+  permissions RolePermission[]
+}
+
+model Permission {
+  id          String           @id @default(cuid())
+  code        String           @unique
+  label       String
+  category    String
+  description String?
+  createdAt   DateTime         @default(now())
+  roles       RolePermission[]
+}
+
+model RolePermission {
   id           String     @id @default(cuid())
-  email        String     @unique
-  passwordHash String
-  name         String
-  role         String     @default("COORDINATOR") // "SUPER_ADMIN", "COORDINATOR", "EDITOR"
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
-  auditLogs    AuditLog[]
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+}
+
+model AdminUser {
+  id                   String                    @id @default(cuid())
+  email                String                    @unique
+  passwordHash         String
+  name                 String
+  role                 String                    @default("COORDINATOR")
+  roleId               String?
+  roleDef              Role?                     @relation(fields: [roleId], references: [id], onDelete: SetNull)
+  isActive             Boolean                   @default(true)
+  lastLoginAt          DateTime?
+  failedLoginAttempts  Int                       @default(0)
+  lockedUntil          DateTime?
+  createdAt            DateTime                  @default(now())
+  updatedAt            DateTime                  @updatedAt
+  auditLogs            AuditLog[]
+  assignedEnquiries    AppointmentEnquiry[]      @relation("EnquiryAssignee")
+  assignedContacts     ContactMessage[]          @relation("ContactAssignee")
+  enquiryNotes         EnquiryNote[]
+  followUps            FollowUp[]
+  assignedRecords      EnquiryAssignment[]       @relation("AssignmentAssignee")
+  createdAssignments   EnquiryAssignment[]       @relation("AssignmentCreator")
+  doctorConsultations  ConsultationAppointment[] @relation("ConsultationDoctor")
+
+  @@index([role])
+  @@index([isActive])
 }
 
 model AppointmentEnquiry {
-  id                     String   @id @default(cuid())
+  id                     String                    @id @default(cuid())
+  referenceCode          String?                   @unique
+  enquiryType            String                    @default("CONSULTATION")
   fullName               String
   email                  String
   phone                  String
   whatsapp               String?
-  country                String   @default("United Arab Emirates")
-  preferredContactMethod String   @default("WhatsApp") // "WhatsApp", "Email", "Phone"
-  preferredLanguage      String   @default("en") // "en", "fr"
+  country                String                    @default("United Arab Emirates")
+  preferredContactMethod String                    @default("WhatsApp")
+  preferredLanguage      String                    @default("en")
   treatmentId            String?
   treatmentName          String
   categorySlug           String
-  consultationType       String   @default("IN_PERSON_DUBAI") // "IN_PERSON_DUBAI", "ONLINE_VIDEO"
+  consultationType       String                    @default("IN_PERSON_DUBAI")
   preferredDate          String?
-  preferredTime          String?  // e.g., "Morning (10:00 - 13:00)", "Afternoon (14:00 - 17:00)", "Evening (17:00 - 20:00)"
+  preferredTime          String?
   message                String?
-  photoUrl               String?  // Secure private path
-  consentAgreed          Boolean  @default(true)
-  status                 String   @default("PENDING_REVIEW") // "PENDING_REVIEW", "CONTACTED", "SCHEDULED", "COMPLETED", "CANCELLED"
+  isMessageEncrypted     Boolean                   @default(false)
+  photoUrl               String?
+  consentAgreed          Boolean                   @default(true)
+  consentTimestamp       DateTime?
+  consentIpHash          String?
+  status                 String                    @default("NEW")
   coordinatorNotes       String?
-  createdAt              DateTime @default(now())
-  updatedAt              DateTime @updatedAt
+  assignedToId           String?
+  assignedTo             AdminUser?                @relation("EnquiryAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  nextFollowUpAt         DateTime?
+  closedAt               DateTime?
+  deletedAt              DateTime?
+  createdAt              DateTime                  @default(now())
+  updatedAt              DateTime                  @updatedAt
+  notes                  EnquiryNote[]
+  followUps              FollowUp[]
+  assignments            EnquiryAssignment[]
+  appointments           ConsultationAppointment[]
+  emailLogs              EmailNotificationLog[]
 
   @@index([status])
   @@index([createdAt])
+  @@index([assignedToId])
+  @@index([nextFollowUpAt])
 }
 
 model ContactMessage {
-  id        String   @id @default(cuid())
-  fullName  String
-  email     String
-  phone     String?
-  subject   String
-  message   String
-  status    String   @default("UNREAD") // "UNREAD", "READ", "REPLIED"
-  createdAt DateTime @default(now())
+  id               String                 @id @default(cuid())
+  referenceCode    String?                @unique
+  enquiryType      String                 @default("CONFIDENTIAL_QUERY")
+  fullName         String
+  email            String
+  phone            String?
+  subject          String
+  message          String
+  isEncrypted      Boolean                @default(false)
+  status           String                 @default("UNREAD")
+  isRead           Boolean                @default(false)
+  followUpStatus   String                 @default("NEW")
+  coordinatorNotes String?
+  assignedToId     String?
+  assignedTo       AdminUser?             @relation("ContactAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  nextFollowUpAt   DateTime?
+  consentAgreed    Boolean                @default(false)
+  consentTimestamp DateTime?
+  closedAt         DateTime?
+  deletedAt        DateTime?
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @default(now()) @updatedAt
+  notes            EnquiryNote[]
+  followUps        FollowUp[]
+  assignments      EnquiryAssignment[]
+  emailLogs        EmailNotificationLog[]
+
+  @@index([enquiryType])
+  @@index([isRead])
+  @@index([followUpStatus])
+  @@index([createdAt])
+  @@index([assignedToId])
+}
+
+model EnquiryAssignment {
+  id               String              @id @default(cuid())
+  targetType       String
+  enquiryId        String?
+  contactMessageId String?
+  assignedToId     String
+  assignedById     String?
+  notes            String?
+  createdAt        DateTime            @default(now())
+  enquiry          AppointmentEnquiry? @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  contactMessage   ContactMessage?     @relation(fields: [contactMessageId], references: [id], onDelete: Cascade)
+  assignedTo       AdminUser           @relation("AssignmentAssignee", fields: [assignedToId], references: [id], onDelete: Cascade)
+  assignedBy       AdminUser?          @relation("AssignmentCreator", fields: [assignedById], references: [id], onDelete: SetNull)
+
+  @@index([enquiryId])
+  @@index([contactMessageId])
+  @@index([assignedToId])
+}
+
+model EnquiryNote {
+  id               String              @id @default(cuid())
+  targetType       String
+  enquiryId        String?
+  contactMessageId String?
+  authorId         String?
+  content          String
+  isClinical       Boolean             @default(false)
+  isInternal       Boolean             @default(true)
+  isEncrypted      Boolean             @default(false)
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+  enquiry          AppointmentEnquiry? @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  contactMessage   ContactMessage?     @relation(fields: [contactMessageId], references: [id], onDelete: Cascade)
+  author           AdminUser?          @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([enquiryId])
+  @@index([contactMessageId])
+  @@index([createdAt])
+}
+
+model FollowUp {
+  id               String              @id @default(cuid())
+  targetType       String
+  enquiryId        String?
+  contactMessageId String?
+  assignedToId     String?
+  scheduledAt      DateTime
+  completedAt      DateTime?
+  contactMethod    String              @default("WhatsApp")
+  attemptNumber    Int                 @default(1)
+  status           String              @default("PENDING")
+  outcome          String?
+  notes            String?
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+  enquiry          AppointmentEnquiry? @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  contactMessage   ContactMessage?     @relation(fields: [contactMessageId], references: [id], onDelete: Cascade)
+  assignedTo       AdminUser?          @relation(fields: [assignedToId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@index([scheduledAt])
+  @@index([assignedToId])
+}
+
+model ConsultationAppointment {
+  id                 String             @id @default(cuid())
+  enquiryId          String
+  doctorId           String?
+  scheduledStart     DateTime
+  scheduledEnd       DateTime?
+  consultationFormat String             @default("IN_PERSON_DUBAI")
+  location           String             @default("FMC Medical Center, Villa 5, Al Wasl Road, Dubai")
+  verifiedBooked     Boolean            @default(false)
+  bookingReference   String?
+  status             String             @default("PROPOSED")
+  notes              String?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  enquiry            AppointmentEnquiry @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  doctor             AdminUser?         @relation("ConsultationDoctor", fields: [doctorId], references: [id], onDelete: SetNull)
+
+  @@index([enquiryId])
+  @@index([status])
+  @@index([scheduledStart])
+}
+
+model EmailNotificationLog {
+  id                String              @id @default(cuid())
+  notificationType  String
+  recipientRole     String
+  recipientEmail    String
+  subject           String
+  status            String              @default("PENDING")
+  provider          String              @default("resend")
+  providerMessageId String?
+  attempts          Int                 @default(0)
+  errorMessage      String?
+  dedupeKey         String              @unique
+  enquiryId         String?
+  contactMessageId  String?
+  sentAt            DateTime?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  enquiry           AppointmentEnquiry? @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  contactMessage    ContactMessage?     @relation(fields: [contactMessageId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([enquiryId])
+  @@index([contactMessageId])
 }
 
 model Publication {
@@ -68,7 +269,7 @@ model Publication {
   pmid                  String   @unique
   pubmedUrl             String
   category              String
-  tags                  String   // Stored as JSON string array
+  tags                  String
   doctorAffiliationNote String?
   createdAt             DateTime @default(now())
 
@@ -99,7 +300,7 @@ model Treatment {
   consultationProcess String
   recovery            String
   risks               String
-  faqJson             String   // Serialized JSON of FAQ items
+  faqJson             String
   isApprovedByDoctor  Boolean  @default(false)
   createdAt           DateTime @default(now())
 
@@ -108,13 +309,13 @@ model Treatment {
 
 model PatientStory {
   id                 String   @id @default(cuid())
-  patientName        String   // Anonymized or approved name
-  patientLocation    String   // e.g., "Canada", "UAE"
+  patientName        String
+  patientLocation    String
   procedureName      String
   procedureSlug      String?
   rating             Float    @default(5.0)
   reviewText         String
-  storyType          String   // "CLINICS_ON_CALL", "DIRECT_FEEDBACK", "CASE_TRANSFORMATION"
+  storyType          String
   hasWrittenConsent  Boolean  @default(false)
   isApprovedForWeb   Boolean  @default(false)
   consentDocumentRef String?
@@ -130,7 +331,7 @@ model ProfessionalMilestone {
   title        String
   organization String
   location     String
-  category     String   // "PUBLICATION", "EDUCATION", "SURGICAL_INNOVATION", "CLINICAL_TRAINING"
+  category     String
   description  String
   isVerified   Boolean  @default(true)
   createdAt    DateTime @default(now())
@@ -148,13 +349,15 @@ model WebsiteSetting {
 
 model AuditLog {
   id          String     @id @default(cuid())
-  action      String     // e.g. "UPDATE_ENQUIRY", "APPROVE_PATIENT_STORY"
+  action      String
   entity      String
   entityId    String
   details     String?
+  ipAddress   String?
   performedBy String?
-  user        AdminUser? @relation(fields: [performedBy], references: [id])
+  user        AdminUser? @relation(fields: [performedBy], references: [id], onDelete: SetNull)
   createdAt   DateTime   @default(now())
 
   @@index([createdAt])
+  @@index([entity, entityId])
 }

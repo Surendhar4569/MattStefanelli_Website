@@ -17,8 +17,13 @@ yarn-error.log*
 *.log
 
 # Environment Files (Keep .env.example tracked)
+.env
 .env.local
 .env.*.local
+/prisma/postgres-snapshot*.json
+/prisma/*.db
+/prisma/*.db-journal
+/prisma/*.bak
 
 # Vercel Deployment Metadata
 .vercel

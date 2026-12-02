@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
-import { Header } from '@/components/layout/Header'
-import { Footer } from '@/components/layout/Footer'
-import { WhatsAppFloatingCTA } from '@/components/common/WhatsAppFloatingCTA'
+import { SiteShell } from '@/components/layout/SiteShell'
+import { LanguageProvider } from '@/components/providers/LanguageProvider'
 import { generateDoctorSchema } from '@/lib/seo'
 
 export const viewport: Viewport = {
@@ -14,7 +13,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: 'Dr. Matt Stefanelli, MD, MBA, FEBOPRAS | Plastic Surgeon Dubai',
   description:
-    'French and European Board-Certified Plastic, Reconstructive and Aesthetic Surgeon & Anatomist based in Dubai. Scientific Director of iClass Anatomy. Specializing in Facelift, French Butt Reshaping, High-Definition Liposculpture (Total Definer), and Breast Surgery.',
+    'French and European board-certified plastic, reconstructive, and aesthetic surgeon in Dubai. Scientific Director of iClass Anatomy.',
   keywords: [
     'Plastic Surgeon Dubai',
     'French plastic surgeon Dubai',
@@ -23,17 +22,16 @@ export const metadata: Metadata = {
     'FEBOPRAS Dubai',
     'Facelift Dubai',
     'French Butt Reshaping',
-    'BBL Dubai',
-    'High-definition liposuction Dubai',
-    'Total Definer Dubai',
+    'Dynamic Definition Liposculpture Dubai',
+    'Reconstructive Surgery Dubai',
     'iClass Anatomy',
-    'FMC Medical Center Dubai'
+    'FMC Medical Center Dubai',
   ],
   authors: [{ name: 'Dr. Matt Stefanelli, MD, MBA, FEBOPRAS' }],
   openGraph: {
-    title: 'Dr. Matt Stefanelli | French Plastic & Aesthetic Surgeon in Dubai',
+    title: 'Dr. Matt Stefanelli | French Plastic & Reconstructive Surgeon in Dubai',
     description:
-      'European Board-Certified Plastic Surgeon and Anatomist. Discover the French Touch in Dubai: natural facial rejuvenation, precision body contouring, and advanced reconstructive surgery.',
+      'French and European board-certified plastic surgeon and clinical anatomist practicing at FMC Medical Center in Dubai.',
     url: 'https://drmattstefanelli.com',
     siteName: 'Dr. Matt Stefanelli',
     locale: 'en_AE',
@@ -74,10 +72,9 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-white text-charcoal overflow-x-hidden">
-        <Header />
-        <main className="flex-grow">{children}</main>
-        <Footer />
-        <WhatsAppFloatingCTA />
+        <LanguageProvider>
+          <SiteShell>{children}</SiteShell>
+        </LanguageProvider>
       </body>
     </html>
   )

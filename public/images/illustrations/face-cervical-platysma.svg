@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Cervicomental &amp; Platysmal Vector">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="55%" stop-color="#F4F0E8"/>
+      <stop offset="100%" stop-color="#EAE4DC"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#D9D0C3" stroke-width="0.6" opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <rect x="28" y="28" width="744" height="544" fill="none" stroke="#D9D0C3" stroke-width="1.2"/>
+  <rect x="36" y="36" width="728" height="528" fill="none" stroke="#A58C6A" stroke-width="0.6" stroke-opacity="0.4"/>
+  <g transform="translate(0, 10)">
+    
+      <circle cx="430" cy="255" r="150" fill="none" stroke="#D9D0C3" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <path d="M 320 110 C 310 175 305 225 322 275 C 335 310 375 328 430 332 L 420 435" fill="none" stroke="#222522" stroke-width="3" stroke-linecap="round"/>
+      <path d="M 430 332 C 470 332 510 315 538 282" fill="none" stroke="#A58C6A" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <path d="M 380 326 L 380 430 M 405 330 L 405 430" stroke="#A58C6A" stroke-width="2"/>
+      <path d="M 368 355 L 417 355 M 372 385 L 413 385" stroke="#222522" stroke-width="1.2" opacity="0.5"/>
+      <circle cx="430" cy="332" r="5" fill="#A58C6A"/>
+      <text x="450" y="346" fill="#A58C6A" font-family="monospace" font-size="11">Cervicomental Angle</text>
+    
+  </g>
+  <rect x="52" y="52" width="230" height="26" rx="2" fill="#222522"/>
+  <text x="64" y="69" fill="#F4F0E8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5">FACE • NECK LIFT</text>
+  <text x="54" y="518" fill="#222522" font-family="Georgia, serif" font-size="23" font-weight="500">Cervicomental &amp; Platysmal Vector</text>
+  <text x="54" y="544" fill="#77766F" font-family="system-ui, sans-serif" font-size="13">Submental contour and deep platysma midline anatomical axis</text>
+  <line x1="54" y1="490" x2="220" y2="490" stroke="#A58C6A" stroke-width="1.5"/>
+</svg>

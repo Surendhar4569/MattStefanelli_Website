@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Focal Subcutaneous Defect Fill">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="55%" stop-color="#F4F0E8"/>
+      <stop offset="100%" stop-color="#EAE4DC"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#D9D0C3" stroke-width="0.6" opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <rect x="28" y="28" width="744" height="544" fill="none" stroke="#D9D0C3" stroke-width="1.2"/>
+  <rect x="36" y="36" width="728" height="528" fill="none" stroke="#A58C6A" stroke-width="0.6" stroke-opacity="0.4"/>
+  <g transform="translate(0, 10)">
+    
+      <path d="M 215 255 Q 345 255 400 285 Q 455 255 585 255" fill="none" stroke="#D9D0C3" stroke-width="2" stroke-dasharray="5 5"/>
+      <path d="M 215 255 L 585 255" fill="none" stroke="#222522" stroke-width="2.8"/>
+      <path d="M 340 255 Q 400 285 460 255 Z" fill="#A58C6A" fill-opacity="0.25" stroke="#A58C6A" stroke-width="2"/>
+      <text x="415" y="315" fill="#A58C6A" font-family="monospace" font-size="11">Subdermal Continuity</text>
+    
+  </g>
+  <rect x="52" y="52" width="230" height="26" rx="2" fill="#222522"/>
+  <text x="64" y="69" fill="#F4F0E8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5">BODY FILLERS • VOLUME</text>
+  <text x="54" y="518" fill="#222522" font-family="Georgia, serif" font-size="23" font-weight="500">Focal Subcutaneous Defect Fill</text>
+  <text x="54" y="544" fill="#77766F" font-family="system-ui, sans-serif" font-size="13">Smoothing localized contour depressions without surgical excision</text>
+  <line x1="54" y1="490" x2="220" y2="490" stroke="#A58C6A" stroke-width="1.5"/>
+</svg>

@@ -4,23 +4,22 @@
     "slug": "face-surgery",
     "name": "Face Surgery",
     "nameFr": "Chirurgie du Visage",
-    "tagline": "Architectural facial rejuvenation harmonizing French aesthetics with anatomical precision",
-    "description": "Comprehensive surgical procedures for the face and neck designed to restore youthfulness, refine proportions, and enhance natural contours without a pulled or artificial appearance.",
+    "tagline": "Structural facial rejuvenation guided by retaining-ligament anatomy and natural proportion",
+    "description": "Surgical procedures for the face, eyelids, ears, and neck aimed at restoring structural support and profile balance while maintaining natural facial expression.",
     "procedures": [
       {
         "id": "facelift",
         "slug": "facelift-dubai",
         "title": "Deep Plane & SMAS Facelift",
         "titleFr": "Lifting Facial Profond & SMAS",
-        "overview": "Surgical elevation and anatomical repositioning of deeper facial structures (SMAS and deep facial fat compartments) to restore a defined jawline, smooth cheeks, and an unforced, youthful vitality.",
-        "addresses": "Midface descent, deep nasolabial folds, jowling along the mandible, loss of cheek projection, and facial sagging.",
-        "candidate": "Individuals experiencing moderate to pronounced facial laxity who seek lasting, natural rejuvenation rooted in deep anatomical repositioning.",
-        "consultationProcess": "Detailed clinical anatomical mapping, 3D photography analysis, evaluation of facial vectors, skin quality assessment, and personalized surgical design.",
-        "recovery": "Initial swelling and bruising typically subside across 10 to 14 days; socially presentable around 2 weeks; full refinement develops over 3 to 6 months.",
-        "risks": "Asymmetry, hematoma, temporary sensory numbness, delayed wound healing, and rare injury to motor nerve branches. Strictly mitigated through deep anatomical training.",
+        "overview": "A structural facelift repositions the deeper fibromuscular SMAS layer and soft-tissue pads rather than tightening skin alone. Addressing midface descent and jawline laxity through deep release limits cutaneous tension around the ears and preserves natural facial movement.",
+        "addresses": "Lower-cheek descent, prominent nasolabial creases, jawline jowling, and loss of midface support.",
+        "candidate": "Adults with moderate to pronounced facial tissue descent seeking durable restoration of cheek and mandibular contours.",
+        "consultationProcess": "Clinical examination of facial retaining ligaments, skin thickness, asymmetry, and vector support.",
+        "recovery": "Initial swelling and bruising typically ease over 10 to 14 days; final tissue settling continues across 3 to 6 months.",
+        "risks": "Hematoma, transient sensory numbness, scarring variation, or rare facial nerve branch irritation.",
         "faq": [
-          { "q": "Will a facelift make my face look tight or unnatural?", "a": "No. The French surgical philosophy focuses on deep anatomical repositioning of underlying muscular layers (SMAS) rather than pulling the skin, ensuring a rested, natural look." },
-          { "q": "How long do facelift results typically endure?", "a": "Surgical deep SMAS repositioning provides long-term anatomical restoration typically lasting 10 to 15 years, moving with your natural facial expressions." }
+          { "q": "Does deep repositioning avoid a tight appearance?", "a": "Working beneath the skin in the SMAS plane shifts structural tissue upward instead of pulling superficially." }
         ]
       },
       {
@@ -28,14 +27,14 @@
         "slug": "neck-lift-dubai",
         "title": "Neck Lift & Platysmaplasty",
         "titleFr": "Lifting du Cou & Platysmaplastie",
-        "overview": "Targeted restoration of the cervicomental angle through muscular platysmaplasty, submental contouring, and precise redraping of cervical tissue.",
-        "addresses": "Platysmal banding, submental fullness ('double chin'), turkey neck appearance, and loss of jawline definition.",
-        "candidate": "Patients with skin laxity or visible muscle cords in the neck seeking a sharp, defined jawline and slender neck contour.",
-        "consultationProcess": "Cervical anatomy assessment, measurement of the cervicomental angle, examination of deep subplatysmal fat vs superficial fat.",
-        "recovery": "Compression garment worn for 7 to 10 days; light activity resumed in 1 week; final contour defined over 2 to 3 months.",
-        "risks": "Temporary tight sensation, seroma, hematoma, skin irregularity. Managed with tailored post-operative care.",
+        "overview": "Cervicoplasty with platysmaplasty restores a cleaner angle between the chin and neck by tightening separated platysmal muscle bands and managing submental fat. When upper cheeks retain volume, cervical lifting may be performed independently or paired with a facelift.",
+        "addresses": "Vertical neck bands, submental fullness, blunted jawline angle, and redundant cervical skin.",
+        "candidate": "Patients troubled by visible muscle cords or skin laxity beneath the chin and along the mandibular border.",
+        "consultationProcess": "Assessment of platysma tone, hyoid bone position, and superficial versus subplatysmal adipose distribution.",
+        "recovery": "A supportive chin-neck wrap is typically worn for 7 to 10 days, with progressive softening over several weeks.",
+        "risks": "Seroma, hematoma, transient tightness, or minor skin contour unevenness.",
         "faq": [
-          { "q": "Can a neck lift be performed without a full facelift?", "a": "Yes. When midface and upper cheek volume are well preserved, an isolated cervicoplasty with platysmaplasty effectively restores a crisp jaw-neck angle." }
+          { "q": "Can a neck lift be done without a full facelift?", "a": "Yes, when midfacial volume remains balanced, isolated neck contouring can clarify the cervicomental angle." }
         ]
       },
       {
@@ -43,14 +42,14 @@
         "slug": "blepharoplasty-dubai",
         "title": "Eyelid Surgery / Blepharoplasty",
         "titleFr": "Chirurgie des Paupières / Blépharoplastie",
-        "overview": "Refined upper and lower eyelid correction addressing heavy upper hoods, under-eye bags, and tear-trough hollows while preserving individual eye shape.",
-        "addresses": "Hooded upper lids, tired appearance, lower eyelid fat herniation, wrinkles, and vision obstruction from heavy skin.",
-        "candidate": "Men and women seeking to open up the peri-orbital region and eliminate chronic tired appearance.",
-        "consultationProcess": "Evaluation of eyelid aperture, canthal tilt, dry eye history, tear-trough depth, and orbital fat distribution.",
-        "recovery": "Sutures removed at 5–7 days; bruising clears within 7–10 days; return to light makeup at day 8.",
-        "risks": "Dry eyes, temporary eyelid lag, minor asymmetry, bruising. Minimized through conservative tissue preservation.",
+        "overview": "Upper and lower blepharoplasty removes excess overhanging eyelid skin and selectively contours or repositions protruding orbital fat pads. Conservative tissue preservation opens the visual aperture and softens under-eye bags without altering your natural eye shape.",
+        "addresses": "Hooded upper eyelids, under-eye fat bulging, fine periorbital skin creases, and upper-lid heaviness.",
+        "candidate": "Men and women bothered by heavy upper lids or persistent under-eye puffiness unrelated to temporary fatigue.",
+        "consultationProcess": "Evaluation of lid laxity, brow position, tear-film symptoms, and lower-lid support before surgery.",
+        "recovery": "Fine sutures are typically removed between days 5 and 7, with bruising fading over 7 to 10 days.",
+        "risks": "Temporary dry eyes, bruising, minor asymmetry, or transient eyelid closure tightness.",
         "faq": [
-          { "q": "Will blepharoplasty change the shape of my eyes?", "a": "The goal is natural restoration of the aperture and contour, retaining your personal ethnic and individual aesthetic character." }
+          { "q": "Will eyelid surgery alter my eye shape?", "a": "Conservative skin and fat management respects your natural eyelid aperture and individual anatomical character." }
         ]
       },
       {
@@ -58,14 +57,14 @@
         "slug": "otoplasty-dubai",
         "title": "Ear Surgery / Otoplasty",
         "titleFr": "Otoplastie / Chirurgie des Oreilles",
-        "overview": "Cosmetic reshaping and repositioning of protruding or asymmetrical ears through delicate cartilaginous restructuring.",
-        "addresses": "Prominent ears, asymmetrical ear shape, enlarged conchal bowls, or stretched earlobes.",
-        "candidate": "Adults and adolescents seeking balanced ear placement and reduced prominence.",
-        "consultationProcess": "Cartilage pliability testing, concho-scaphal angle measurement, and symmetric goal planning.",
-        "recovery": "Headband worn day and night for 1 week, then at night for 2 weeks; sports avoided for 4 weeks.",
-        "risks": "Cartilage memory recurrence, suture sensitivity, asymmetry.",
+        "overview": "Otoplasty reshapes cartilage folds and adjusts the angle between prominent ears and the side of the head through discreet postauricular incisions. Cartilage scoring and internal sutures restore balanced bilateral ear positioning and antihelical contour.",
+        "addresses": "Protruding auricles, absent antihelical fold definition, enlarged conchal bowls, or side-to-side ear asymmetry.",
+        "candidate": "Adults and older adolescents seeking balanced ear placement closer to the cranial profile.",
+        "consultationProcess": "Measurement of concho-scaphal angles, cartilage stiffness, and symmetry comparisons.",
+        "recovery": "A protective headband is worn continuously for the first week and nightly for two additional weeks.",
+        "risks": "Cartilage spring-back, suture palpability, bruising, or minor asymmetry.",
         "faq": [
-          { "q": "Are the scars visible after otoplasty?", "a": "Incisions are placed strictly in the natural groove behind the ear, rendering them virtually invisible under normal circumstances." }
+          { "q": "Where are otoplasty incisions placed?", "a": "Incisions lie inside the natural crease behind the ear, keeping healed scars well concealed." }
         ]
       },
       {
@@ -73,14 +72,14 @@
         "slug": "chin-implants-dubai",
         "title": "Chin Implants & Mentoplasty",
         "titleFr": "Implants Mentonniers & Génioplastie",
-        "overview": "Surgical augmentation of a recessed or weak chin using biocompatible implants to balance the facial profile and enhance jawline projection.",
-        "addresses": "Microgenia (weak chin), imbalanced side profile, perceived nose prominence due to retrusive chin.",
-        "candidate": "Individuals seeking permanent mandibular definition and enhanced profile harmony.",
-        "consultationProcess": "Profile photographic cephalometrics, bite evaluation, and customized implant sizing.",
-        "recovery": "Soft food diet for 3–5 days; taping for 5 days; light activity in 1 week.",
-        "risks": "Implant shift, mental nerve temporary hypoesthesia, infection.",
+        "overview": "Chin augmentation places a contoured biocompatible implant directly over the anterior mandibular bone to strengthen weak chin projection. Enhancing lower-third skeletal balance often improves overall side-profile proportions between the forehead, nose, and jawline.",
+        "addresses": "Recessed chin projection (microgenia), soft profile contour, and perceived nasal disproportion caused by chin retrusion.",
+        "candidate": "Patients with normal dental occlusion seeking permanent skeletal projection of the lower profile.",
+        "consultationProcess": "Profile photographic measurement, dental bite check, and implant sizing relative to lip posture.",
+        "recovery": "Soft-diet guidance and external chin taping are typically maintained for 5 days, with swelling settling over 3 to 4 weeks.",
+        "risks": "Temporary lower-lip numbness, implant shifting, infection, or contour step-off.",
         "faq": [
-          { "q": "Where is the incision placed for a chin implant?", "a": "Either inside the mouth (intraoral) or in a discreet natural crease beneath the chin." }
+          { "q": "Where is the incision hidden?", "a": "Placement occurs either through a submental skin crease beneath the chin or inside the lower labial mucosa." }
         ]
       },
       {
@@ -88,14 +87,14 @@
         "slug": "cheek-implants-dubai",
         "title": "Cheek Implants & Malar Augmentation",
         "titleFr": "Implants Malaires & Pommettes",
-        "overview": "Structural augmentation of the zygomatic and malar region for patients requiring permanent skeletal cheek projection.",
-        "addresses": "Hypoplastic cheekbones, midface flattening, age-related bone resorption.",
-        "candidate": "Patients wanting defined cheek contours without recurrent dermal filler maintenance.",
-        "consultationProcess": "3D bony architecture examination, soft tissue drape review, and implant volume selection.",
-        "recovery": "Swelling for 7–14 days; oral hygiene protocols; return to routine within 10 days.",
-        "risks": "Migration, asymmetry, transient sensation changes in the infraorbital region.",
+        "overview": "Malar augmentation uses contoured solid implants positioned over the zygomatic bone to create durable midface skeletal projection. Unlike temporary fillers, cheek implants address flat bony structure directly in patients wanting lasting architectural support.",
+        "addresses": "Underdeveloped cheekbones, midfacial flattening, and age-related malar bone deflation.",
+        "candidate": "Individuals seeking permanent cheek bone definition rather than periodic injectable maintenance.",
+        "consultationProcess": "Three-dimensional assessment of zygomatic symmetry, soft-tissue thickness, and midface ratios.",
+        "recovery": "Facial swelling settles predominantly across 10 to 14 days while adhering to careful oral hygiene.",
+        "risks": "Implant displacement, asymmetry, transient infraorbital numbness, or intraoral incision irritation.",
         "faq": [
-          { "q": "How do cheek implants compare to fat grafting?", "a": "Implants provide permanent structural bone projection, whereas fat grafting restores soft tissue volume." }
+          { "q": "How do cheek implants differ from fat transfer?", "a": "Implants establish firm bony projection, whereas autologous fat replenishes softer overlying subcutaneous volume." }
         ]
       },
       {
@@ -103,14 +102,14 @@
         "slug": "jawline-fat-transfer-dubai",
         "title": "Jawline Definition Using Fat Transfer",
         "titleFr": "Définition de la Mâchoire par Transfert de Graisse",
-        "overview": "High-precision autologous fat grafting along the mandibular angle and masseteric area guided by real-time ultrasound, based on Dr. Stefanelli's published clinical technique (PRS Global Open 2024).",
-        "addresses": "Blunted jaw angles, weak mandibular borders, soft tissue hollowing.",
-        "candidate": "Patients seeking natural, permanent jawline sculpting using their own living tissue.",
-        "consultationProcess": "Ultrasound evaluation of the masseteric space and facial vessels, donor site selection.",
-        "recovery": "Mild tenderness and swelling for 5–7 days; final living graft integration evaluated at 3 months.",
-        "risks": "Partial resorption (planned for during grafting), mild bruising.",
+        "overview": "Autologous fat grafting along the mandibular border and masseteric region sharpens jawline definition using the patient's own processed adipose tissue. Drawing on Dr. Stefanelli's co-authored 2024 PRS Global Open study, real-time ultrasound visualization helps verify anatomical planes near facial vessels.",
+        "addresses": "Ill-defined mandibular angles, soft lower-face borders, and pre-jowl hollowing.",
+        "candidate": "Patients seeking structural jawline emphasis with autologous tissue rather than synthetic fillers or rigid implants.",
+        "consultationProcess": "Ultrasound assessment of masseteric thickness and arterial pathways alongside donor fat evaluation.",
+        "recovery": "Mild donor-site soreness and jawline swelling resolve within 5 to 7 days; graft integration stabilizes around 3 months.",
+        "risks": "Partial fat resorption, asymmetry, or temporary facial bruising.",
         "faq": [
-          { "q": "Why is ultrasound guidance important for jawline fat grafting?", "a": "Ultrasound provides real-time visualization of the facial artery and exact muscular compartments, maximizing graft survival and clinical safety." }
+          { "q": "Why use ultrasound during facial fat grafting?", "a": "Ultrasound imaging displays exact anatomical layer depth and nearby arterial vessels during injection." }
         ]
       }
     ]
@@ -120,99 +119,113 @@
     "slug": "non-surgical-facial",
     "name": "Non-Surgical Facial Treatments",
     "nameFr": "Traitements Faciaux Non Chirurgicaux",
-    "tagline": "Anatomy-driven facial harmonization and regenerative treatments with zero artificiality",
-    "description": "Advanced minimally invasive procedures performed with an anatomist's mastery of deep vascular planes, optimizing safety, symmetry, and youthful elegance.",
+    "tagline": "Anatomically guided injectables, thread vectors, and skin-quality therapies",
+    "description": "In-clinic aesthetic medical treatments addressing dynamic lines, localized volume depletion, and dermal texture with close respect for facial vascular anatomy.",
     "procedures": [
       {
         "id": "dermal-fillers",
         "slug": "dermal-fillers-dubai",
         "title": "Dermal Fillers & Volumization",
         "titleFr": "Comblement par Acide Hyaluronique",
-        "overview": "Targeted hyaluronic acid injections restoring structural volume to temples, tear troughs, cheeks, piriform fossa, and jawline.",
-        "addresses": "Volume loss, hollows, shadows, structural asymmetry.",
-        "candidate": "Individuals desiring refreshed facial contours with immediate recovery.",
-        "consultationProcess": "Dynamic facial muscle analysis and vascular mapping by an expert anatomist.",
-        "recovery": "Zero to minimal downtime; minor pinpoint redness clears in 24 hours.",
-        "risks": "Bruising, slight asymmetry, rare vascular occlusion (mitigated by anatomical knowledge & cannula usage).",
-        "faq": [{ "q": "How long do premium hyaluronic acid fillers last?", "a": "Typically 12 to 18 months depending on the anatomical compartment and formulation density." }]
+        "overview": "Targeted hyaluronic acid gels replenish deep structural compartments in the cheeks, temples, tear troughs, and jawline. Selecting appropriate gel cohesivity and placing micro-aliquots carefully with fine cannulas or needles restores balanced facial light reflection without bulky fullness.",
+        "addresses": "Under-eye shadows, midfacial flattening, nasolabial hollows, and age-related temple volume loss.",
+        "candidate": "Adults seeking subtle contour support or volume replacement without surgical downtime.",
+        "consultationProcess": "Mapping facial fat compartments, prior filler history, and arterial safety planes.",
+        "recovery": "Minor swelling or pinpoint bruising typically clears within 24 to 72 hours.",
+        "risks": "Bruising, swelling asymmetry, palpable nodules, or rare vascular compromise mitigated through anatomical training.",
+        "faq": [
+          { "q": "How long does hyaluronic acid usually persist?", "a": "Depending on crosslinking density and movement in the treated compartment, results commonly last 12 to 18 months." }
+        ]
       },
       {
         "id": "botox",
         "slug": "botox-dubai",
         "title": "Botox & Botulinum Toxin Treatments",
         "titleFr": "Toxine Botulique / Botox",
-        "overview": "Precision micro-injections modulating facial hyperdynamic lines while maintaining full natural expression.",
-        "addresses": "Forehead lines, glabellar frown lines, crow's feet, bunny lines, and masseter hypertrophy.",
-        "candidate": "Patients seeking prevention or softening of dynamic wrinkles.",
-        "consultationProcess": "Muscular vector analysis and balanced dosage calibration.",
-        "recovery": "Resume normal activities immediately; avoid vigorous exercise for 24 hours.",
-        "risks": "Transient headache, minor bruising, temporary lid heaviness if improperly placed.",
-        "faq": [{ "q": "Will I still look expressive?", "a": "Yes. Dr. Stefanelli's anatomical approach preserves natural emotional expressions while softening harsh lines." }]
+        "overview": "Measured neuromodulator micro-injections relax hyperactive muscles across the forehead, glabella, and lateral eyes while preserving natural emotional expression. Tailored dosing can also soften masseter tension along the lower jaw or vertical platysmal neck bands.",
+        "addresses": "Frown lines, horizontal forehead creases, crow's feet, bunny lines, and masseter clenching hypertrophy.",
+        "candidate": "Patients aiming to soften dynamic expression lines or reduce early crease etching in the skin.",
+        "consultationProcess": "Dynamic observation of muscle recruitment during brow elevation, frowning, and smiling.",
+        "recovery": "Immediate return to routine social activities, avoiding intense exercise or facial rubbing for 24 hours.",
+        "risks": "Mild headache, pinpoint bruising, or rare transient eyebrow or eyelid heaviness.",
+        "faq": [
+          { "q": "Will my facial expression look frozen?", "a": "Conservative unit placement softens forceful contraction lines while leaving natural brow and eye movement intact." }
+        ]
       },
       {
         "id": "pdo-threads",
         "slug": "pdo-threads-dubai",
         "title": "PDO Threads & Tissue Suspension",
         "titleFr": "Fils Tenseurs PDO & Suspension",
-        "overview": "Minimally invasive repositioning of mild facial laxity and stimulation of neocollagenesis using absorbable polydioxanone threads.",
-        "addresses": "Mild jowls, drooping midface, softening cheek contours.",
-        "candidate": "Patients with mild skin laxity seeking lift without surgery.",
-        "consultationProcess": "Skin elasticity assessment and vector planning.",
-        "recovery": "Mild soreness for 3–5 days; avoid wide yawning and dental appointments for 2 weeks.",
-        "risks": "Thread extrusion, temporary dimpling, asymmetry.",
-        "faq": [{ "q": "Are the threads permanent?", "a": "No, PDO threads fully dissolve safely within 6 to 9 months, leaving behind a matrix of new collagen." }]
+        "overview": "Absorbable polydioxanone (PDO) threads placed within the superficial subcutaneous plane provide mechanical soft-tissue support and gradually stimulate localized collagen along vector paths. Thread suspension suits mild tissue laxity where surgery is premature.",
+        "addresses": "Early jowl softening, mild midfacial descent, and early mandibular border laxity.",
+        "candidate": "Patients with good skin thickness and mild laxity wishing to defer surgical facelifting.",
+        "consultationProcess": "Evaluation of skin weight, subdermal mobility, and appropriate vector orientation.",
+        "recovery": "Mild tightness or dimpling settles over 3 to 7 days; wide chewing and dental visits are deferred briefly.",
+        "risks": "Temporary skin puckering, superficial thread palpability, bruising, or thread migration.",
+        "faq": [
+          { "q": "Do PDO threads remain permanently?", "a": "No; polydioxanone threads bio-resorb gradually over roughly 6 to 9 months." }
+        ]
       },
       {
         "id": "neckline-threads",
         "slug": "neckline-correction-pdo-threads-dubai",
         "title": "Neckline Correction Using PDO Threads",
         "titleFr": "Correction des Lignes du Cou par Fils PDO",
-        "overview": "Specialized technique based on Dr. Stefanelli's published clinical research (Skin Research & Tech 2024) utilizing absorbable braided polydioxanone threads to soften deep cervical creases.",
-        "addresses": "Horizontal 'necklace lines' and crepey cervical skin.",
-        "candidate": "Patients bothered by stubborn horizontal neck rings resistant to topical skincare.",
-        "consultationProcess": "Neck skin tension evaluation and linear vector layout.",
-        "recovery": "Minor bruising for 4–7 days; smooth integration over 4–6 weeks.",
-        "risks": "Bruising, temporary palpable thread segment.",
-        "faq": [{ "q": "Why are braided PDO threads preferred for necklines?", "a": "Braided PDO stimulates robust localized collagen synthesis right inside the crease line, filling the groove naturally." }]
+        "overview": "Absorbable braided polydioxanone threads placed directly along horizontal cervical creases help soften deep transverse neck lines while encouraging localized dermal remodeling. This focused approach reflects Dr. Stefanelli's co-authored clinical case series published in Skin Research and Technology in 2024.",
+        "addresses": "Transverse horizontal neck creases ('necklace lines') and thin cervical skin texture.",
+        "candidate": "Individuals bothered by persistent horizontal neck rings despite topical skincare.",
+        "consultationProcess": "Clinical grading of cervical crease depth, neck skin elasticity, and platysmal contribution.",
+        "recovery": "Mild redness or small bruises fade within 4 to 7 days as threads integrate beneath the dermis.",
+        "risks": "Temporary palpable thread contour, minor bruising, or localized tenderness.",
+        "faq": [
+          { "q": "Why use braided PDO along necklines?", "a": "Braided thread geometry lies smoothly along transverse grooves to support dermal thickening without stiff bulging." }
+        ]
       },
       {
         "id": "prp-treatments",
         "slug": "prp-treatments-dubai",
         "title": "PRP Treatments (Platelet-Rich Plasma)",
         "titleFr": "Traitements PRP & Facteurs de Croissance",
-        "overview": "Autologous platelet-rich plasma harnessing natural growth factors to accelerate dermal repair, collagen synthesis, and scalp hair follicle revitalization.",
-        "addresses": "Dull complexion, fine texture lines, post-inflammatory signs, and early hair thinning.",
-        "candidate": "Individuals seeking 100% biological, natural regenerative rejuvenation.",
-        "consultationProcess": "Assessment of skin biological health and scalp density.",
-        "recovery": "Mild redness resembling a gentle sunburn for 24 hours.",
-        "risks": "Minimal; autologous preparation eliminates allergic reaction risks.",
-        "faq": [{ "q": "How many sessions are recommended?", "a": "A typical protocol comprises 3 sessions spaced 4 weeks apart, followed by biannual maintenance." }]
+        "overview": "Platelet-rich plasma isolates concentrated autologous platelets from a small blood sample and delivers them into superficial dermal layers or scalp follicles. Growth factors released naturally by platelets support tissue repair, skin tone uniformity, and hair-follicle nourishment without synthetic agents.",
+        "addresses": "Dull skin texture, early fine lines, post-acne marks, under-eye crepiness, and early hair thinning.",
+        "candidate": "Patients preferring purely autologous regenerative stimulation over synthetic injectables.",
+        "consultationProcess": "Assessment of skin barrier quality or scalp density alongside relevant medical blood-count history.",
+        "recovery": "Mild erythema similar to brief sun exposure generally settles within 24 hours.",
+        "risks": "Pinpoint bruising or temporary swelling; allergic sensitivity is avoided because blood components are autologous.",
+        "faq": [
+          { "q": "How many PRP sessions are typically scheduled?", "a": "Plans often comprise two to three initial sessions spaced roughly four weeks apart." }
+        ]
       },
       {
         "id": "skin-quality",
         "slug": "skin-quality-treatments-dubai",
         "title": "Skin Quality Treatments & Bio-Remodeling",
         "titleFr": "Traitements de la Qualité de Peau",
-        "overview": "Deep dermal hydration and cellular bio-remodeling using non-crosslinked hyaluronic acid, polynucleotides, and essential amino acids.",
-        "addresses": "Dehydrated skin, fine surface wrinkles, loss of bounce and radiance.",
-        "candidate": "Anyone seeking radiant, lit-from-within dermal vitality.",
-        "consultationProcess": "Cutaneous hydration and elasticity analysis.",
-        "recovery": "Small papules settle within 12 to 24 hours.",
-        "risks": "Pinpoint bruising at injection sites.",
-        "faq": [{ "q": "Is this different from traditional dermal fillers?", "a": "Yes. Skin boosters hydrate and remodel the dermal layer without changing facial shape or adding volume." }]
+        "overview": "Skin-quality injectable protocols use non-crosslinked hyaluronic acid or biostimulatory complexes across superficial dermal micro-deposits to improve elasticity, hydration, and fine surface crepiness without altering underlying bone or lip proportions.",
+        "addresses": "Dry, crepey skin across face, neck, and décolletage, fine surface lines, and diminished skin bounce.",
+        "candidate": "Adults looking to strengthen cutaneous hydration and texture without adding facial volume.",
+        "consultationProcess": "Evaluation of sun-damage degree, hydration balance, and skin thickness across facial zones.",
+        "recovery": "Small surface papules normally flatten within 12 to 24 hours.",
+        "risks": "Temporary pinpoint redness, mild swelling, or minor bruising.",
+        "faq": [
+          { "q": "Do skin boosters enlarge facial volume?", "a": "No; non-crosslinked formulations disperse evenly within the dermis to hydrate skin rather than project features." }
+        ]
       },
       {
         "id": "lip-augmentation",
         "slug": "lip-augmentation-dubai",
         "title": "Lip Augmentation & Contour Refinement",
         "titleFr": "Augmentation & Sublimation des Lèvres",
-        "overview": "Artistic lip contouring and hydration respecting individual lip anatomy, vermilion border definition, and philtral column balance without over-projection.",
-        "addresses": "Thin lips, asymmetrical borders, perioral smoker's lines, loss of lip fullness.",
-        "candidate": "Patients seeking natural, plump, and elegantly proportioned lips.",
-        "consultationProcess": "Lip proportion analysis (Golden Ratio and profile projection assessment).",
-        "recovery": "Swelling for 48 hours; final result stabilized in 5–7 days.",
-        "risks": "Bruising, temporary swelling asymmetry.",
-        "faq": [{ "q": "Will my lips look 'ducky' or overfilled?", "a": "Never. Dr. Stefanelli's French Touch philosophy emphasizes crisp border definition and subtle hydration over excessive volume." }]
+        "overview": "Measured hyaluronic acid placement defines the vermilion border, supports philtral balance, and restores hydrated lip fullness in keeping with surrounding lower-face proportions. Conservative micro-droplet techniques avoid heavy upper-lip shelving or exaggerated forward projection.",
+        "addresses": "Volume loss in aging lips, indistinct lip borders, mild asymmetry, and dry vertical lip lines.",
+        "candidate": "Patients wishing to refine lip hydration or symmetry while maintaining natural profile proportions.",
+        "consultationProcess": "Assessment of upper-to-lower lip ratio, dental support, and dynamic smile movement.",
+        "recovery": "Localized lip swelling peaks across 24 to 48 hours and settles cleanly within 5 to 7 days.",
+        "risks": "Bruising, transient lumpiness, or rare vascular complications mitigated by anatomical precision.",
+        "faq": [
+          { "q": "Can lip treatment restore hydration without major size increase?", "a": "Yes; soft, low-cohesion hyaluronic gels refresh lip suppleness and border crispness subtly." }
+        ]
       }
     ]
   },
@@ -221,138 +234,158 @@
     "slug": "breast-surgery",
     "name": "Breast Surgery",
     "nameFr": "Chirurgie Mammaire",
-    "tagline": "Proportion, natural softness, and European surgical artistry in breast aesthetics and reconstruction",
-    "description": "Specialized aesthetic and reconstructive breast procedures performed with utmost care for tissue vitality, natural cleavage, and long-term stability.",
+    "tagline": "Aesthetic proportion, breast lifting, explant care, and thoracic surgery",
+    "description": "Surgical breast care covering implant augmentation, mastopexy lifting, reduction, cancer reconstruction, implant explantation with capsulectomy, and gynecomastia.",
     "procedures": [
       {
         "id": "breast-augmentation-implants",
         "slug": "breast-augmentation-implants-dubai",
         "title": "Breast Augmentation with Implants",
         "titleFr": "Augmentation Mammaire par Implants",
-        "overview": "Enhancement of breast volume, projection, and shape using premium cohesive silicone gel implants tailored to your thoracic dimensions.",
-        "addresses": "Micromastia, postpartum volume deflation, thoracic asymmetry.",
-        "candidate": "Healthy individuals desiring enhanced breast fullness and symmetry.",
-        "consultationProcess": "Base width measurements, pinch test, implant pocket selection (dual plane / subfascial), and sizer trial.",
-        "recovery": "Return to light office work in 5–7 days; recovery bra worn for 6 weeks; avoid strenuous workouts for 6 weeks.",
-        "risks": "Capsular contracture, implant displacement, hematoma, temporary sensory changes.",
-        "faq": [{ "q": "Which implant placement is most natural?", "a": "Dual-plane placement provides the most natural upper-pole transition by cushioning the implant beneath the pectoral muscle." }]
+        "overview": "Cohesive silicone breast implants restore upper-pole fullness, symmetry, and chest balance matched carefully to each patient's ribcage width and soft-tissue envelope. Dual-plane or subfascial pocket selection cushions implant edges cleanly beneath pectoral or fascial tissue.",
+        "addresses": "Naturally small breast volume, congenital asymmetry, and postpartum upper-pole deflation without severe droop.",
+        "candidate": "Healthy adult women seeking balanced breast volume proportional to their shoulder and hip frame.",
+        "consultationProcess": "Measurement of breast base diameter, sternal notch-to-nipple distance, and skin thickness pinch.",
+        "recovery": "Desk work resumes in roughly 5 to 7 days; a supportive post-operative bra is worn for 6 weeks.",
+        "risks": "Capsular contracture, implant malposition, seroma, hematoma, or nipple sensation shifts.",
+        "faq": [
+          { "q": "How is implant size selected safely?", "a": "Thoracic base width and natural tissue compliance determine safe dimensions rather than arbitrary cup labels." }
+        ]
       },
       {
         "id": "breast-lift",
         "slug": "breast-lift-mastopexy-dubai",
         "title": "Breast Lift / Mastopexy",
         "titleFr": "Lifting Mammaire / Mastopexie",
-        "overview": "Surgical elevation and reshaping of pendulous or drooping breasts, repositioning the nipple-areolar complex to a youthful apex.",
-        "addresses": "Ptosis (drooping), stretched skin, downward pointing nipples, loss of breast firmness.",
-        "candidate": "Women with sufficient native breast tissue seeking youthful elevation.",
-        "consultationProcess": "Assessment of sternal notch-to-nipple distance and skin elasticity.",
-        "recovery": "Surgical support bra for 6 weeks; return to routine within 10 days.",
-        "risks": "Scar maturation variability, temporary nipple sensation alterations.",
-        "faq": [{ "q": "Can I breastfeed after a breast lift?", "a": "Techniques preserving the glandular pedicle and ductal integrity generally allow future breastfeeding." }]
+        "overview": "Mastopexy raises descended breast parenchyma, tightens stretched skin envelopes, and repositions the nipple-areolar complex higher on the chest wall without requiring an implant. Glandular reshaping restores firmer upper curvature using existing breast volume.",
+        "addresses": "Breast ptosis following pregnancy, nursing, or weight loss, plus downward-pointing areolae.",
+        "candidate": "Women pleased with their overall breast volume who wish to correct sagging and skin laxity.",
+        "consultationProcess": "Evaluation of ptosis grade, areolar diameter, skin elasticity, and scar pattern options.",
+        "recovery": "Light activities typically resume within 7 to 10 days alongside a surgical support bra for 6 weeks.",
+        "risks": "Visible periareolar or vertical scarring, wound tension, or altered nipple sensitivity.",
+        "faq": [
+          { "q": "Does a breast lift affect future breastfeeding?", "a": "Pedicle-preserving surgical techniques retain glandular connections so lactation often remains possible." }
+        ]
       },
       {
         "id": "augmentation-mastopexy",
         "slug": "augmentation-mastopexy-dubai",
         "title": "Breast Augmentation with Lift / Augmentation-Mastopexy",
         "titleFr": "Augmentation avec Lifting Mammaire",
-        "overview": "Simultaneous restoration of both volume and youthful breast elevation in a unified surgical procedure.",
-        "addresses": "Post-pregnancy or weight loss deflation accompanied by skin laxity.",
-        "candidate": "Patients needing both upper-pole fullness and repositioning of drooping tissue.",
-        "consultationProcess": "Careful two-dimensional planning balancing skin resection with implant footprint.",
-        "recovery": "10 to 14 days of relative rest; support bra for 6 weeks.",
-        "risks": "Higher complexity requiring careful vascular pedicle preservation.",
-        "faq": [{ "q": "Is it safe to combine a lift and implants in one surgery?", "a": "Yes, when performed by an experienced board-certified plastic surgeon using strict vascular preservation principles." }]
+        "overview": "Combined augmentation-mastopexy places a supportive implant while simultaneously tightening redundant breast skin and elevating the nipple complex. Balancing opposing forces—adding volume while reducing skin—demands staged or meticulous vascular pedicle planning.",
+        "addresses": "Simultaneous breast volume depletion and glandular descent after childbirth or weight reduction.",
+        "candidate": "Patients whose breasts both sit low on the chest wall and lack upper-pole fullness.",
+        "consultationProcess": "Careful evaluation of skin envelope tightness, parenchymal perfusion, and implant weight constraints.",
+        "recovery": "About 10 to 14 days of moderated rest, followed by structured chest support for 6 weeks.",
+        "risks": "Higher revision rate than single procedures, scar widening, or vascular pedicle stress.",
+        "faq": [
+          { "q": "When is combining both safer in one versus two stages?", "a": "Combined surgery works well for moderate ptosis; severe laxity or very heavy implants may favor staging." }
+        ]
       },
       {
         "id": "breast-reduction",
         "slug": "breast-reduction-dubai",
         "title": "Breast Reduction",
         "titleFr": "Réduction Mammaire",
-        "overview": "Excision of excess glandular, fatty, and cutaneous tissue to relieve physical discomfort and achieve a harmonious bustline.",
-        "addresses": "Macromastia, chronic back, neck, and shoulder pain, bra strap grooving, skin irritation.",
-        "candidate": "Women suffering physical symptoms from overly heavy breasts.",
-        "consultationProcess": "Symptom documentation, glandular evaluation, and personalized pedicle selection.",
-        "recovery": "Return to desk work in 10–14 days; significant immediate relief from back pain.",
-        "risks": "Scarring, delayed wound healing at T-junction, sensation variations.",
-        "faq": [{ "q": "Will insurance cover breast reduction in Dubai?", "a": "If significant physical impairment is documented, partial health insurance pre-authorization may apply." }]
+        "overview": "Reduction mammoplasty removes excess breast gland, fat, and stretched skin to create lighter, higher-positioned breasts proportional to the torso. Relieving excessive anterior weight frequently eases chronic upper-back, shoulder, and cervical muscle fatigue.",
+        "addresses": "Symptomatic macromastia, deep bra strap indentations, inframammary skin irritation, and postural discomfort.",
+        "candidate": "Women experiencing physical symptoms or disproportionate torso silhouette from overly large breasts.",
+        "consultationProcess": "Documentation of physical symptoms, glandular symmetry, and pedicle vascular design.",
+        "recovery": "Return to non-strenuous work generally occurs within 10 to 14 days, avoiding heavy lifting for 6 weeks.",
+        "risks": "Delayed healing at T-junction scars, fat necrosis, asymmetry, or altered lactation capacity.",
+        "faq": [
+          { "q": "How does breast reduction improve daily comfort?", "a": "Reducing breast weight lessens continuous downward traction across the neck, shoulders, and thoracic spine." }
+        ]
       },
       {
         "id": "breast-reconstruction",
         "slug": "breast-reconstruction-dubai",
         "title": "Breast Reconstruction",
         "titleFr": "Reconstruction Mammaire",
-        "overview": "Restoration of the breast mound following mastectomy or lumpectomy utilizing implants, acellular dermal matrices, or autologous flap transfers.",
-        "addresses": "Post-mastectomy tissue deficit, chest wall asymmetry, restoration of female self-image.",
-        "candidate": "Breast cancer survivors ready for immediate or delayed reconstruction.",
-        "consultationProcess": "Multidisciplinary oncology coordination, skin envelope assessment, contralateral symmetry plan.",
-        "recovery": "2 to 3 weeks initial recovery depending on reconstructive modality.",
-        "risks": "Seroma, flap compromise, implant complication.",
-        "faq": [{ "q": "When is the best time for reconstruction?", "a": "Can be performed immediately during mastectomy or delayed after adjuvant radiation/chemotherapy." }]
+        "overview": "Post-oncologic breast reconstruction rebuilds breast mound symmetry after partial lumpectomy or total mastectomy using tissue expanders, implants, acellular matrices, or autologous tissue transfers. Timing is coordinated closely alongside breast oncology and radiotherapy teams.",
+        "addresses": "Partial or complete breast contour defects and bilateral asymmetry following breast cancer surgery.",
+        "candidate": "Patients preparing for mastectomy or pursuing delayed secondary breast restoration.",
+        "consultationProcess": "Multidisciplinary review of pathology margins, planned radiation, and contralateral breast balancing.",
+        "recovery": "Typically 2 to 4 weeks for primary healing depending on prosthetic versus autologous flap method.",
+        "risks": "Seroma, wound delay (especially post-radiation), capsular tightness, or staged revisions.",
+        "faq": [
+          { "q": "Can reconstruction happen at the same time as mastectomy?", "a": "Immediate single-stage or expander reconstruction is frequently feasible depending on oncologic clearance." }
+        ]
       },
       {
         "id": "explant-surgery",
         "slug": "breast-implant-removal-explant-dubai",
         "title": "Breast Implant Removal / Explant Surgery",
         "titleFr": "Retrait d'Implants Mammaires / Explantation",
-        "overview": "Comprehensive implant extraction for patients choosing to transition away from implants, restoring native breast tissue health.",
-        "addresses": "Capsular contracture, implant rupture, breast implant illness symptoms, personal transition.",
-        "candidate": "Women seeking implant removal with or without simultaneous tissue restructuring.",
-        "consultationProcess": "Evaluation of tissue envelope, discussion of natural tissue recovery.",
-        "recovery": "7 to 10 days of rest; support bra for 4 weeks.",
-        "risks": "Changes in breast projection, temporary bruising.",
-        "faq": [{ "q": "What happens to the skin after explant?", "a": "Depending on skin recoil, native tissue may contract or benefit from a simultaneous lift." }]
+        "overview": "Explant surgery safely extracts existing breast implants for patients opting to transition back to natural breast tissue or address device aging. Depending on tissue elasticity and breast volume, native skin may retract naturally or benefit from reshaping.",
+        "addresses": "Desire to live implant-free, implant aging, localized discomfort, or aesthetic preference changes.",
+        "candidate": "Women with intact or aged breast implants wishing permanent removal.",
+        "consultationProcess": "Ultrasound or MRI implant status review and realistic estimation of post-explant breast contour.",
+        "recovery": "Light routine generally resumes in 5 to 10 days alongside a compressive surgical bra for 4 weeks.",
+        "risks": "Reduced breast projection, skin redundancy if a lift is declined, seroma, or hematoma.",
+        "faq": [
+          { "q": "How does the breast adapt after removal?", "a": "Smaller implants with firm skin often recoil gradually, while stretched envelopes may require lift reshaping." }
+        ]
       },
       {
         "id": "capsulectomy",
         "slug": "capsulectomy-dubai",
         "title": "Capsulectomy (En-Bloc & Total)",
         "titleFr": "Capsulectomie Totale & En-Bloc",
-        "overview": "Complete excision of the fibrous scar capsule surrounding a breast implant to eliminate pain, contracture, or chronic inflammation.",
-        "addresses": "Baker Grade III/IV capsular contracture, calcification, silicone leakage.",
-        "candidate": "Patients with symptomatic hardened capsules or ruptured silicone implants.",
-        "consultationProcess": "High-resolution ultrasound / MRI evaluation of capsule thickness.",
-        "recovery": "Drains typically managed for 2–4 days; light activity in 10 days.",
-        "risks": "Chest wall contour changes, seroma, hematoma.",
-        "faq": [{ "q": "What is total en-bloc capsulectomy?", "a": "Removal of the implant together with the entire surrounding fibrous capsule as a single intact envelope." }]
+        "overview": "Capsulectomy surgically removes the internal fibrous scar capsule that forms around breast implants when hardening, calcification, or intracapsular silicone gel rupture occurs. When tissue anatomy permits safely along the chest wall, total or en-bloc removal extracts implant and capsule together.",
+        "addresses": "Baker Grade III–IV painful capsular contracture, calcified scar shells, or suspected silicone leakage.",
+        "candidate": "Patients requiring formal surgical excision of thickened or symptomatic periprosthetic capsules.",
+        "consultationProcess": "Pre-operative ultrasound or MRI imaging evaluating capsule thickness and pectoral plane adherence.",
+        "recovery": "Temporary surgical drains may remain 2 to 4 days; light work resumes around 10 days.",
+        "risks": "Bleeding, seroma, chest wall thinness, or pneumothorax risk when posterior capsule adheres to ribs.",
+        "faq": [
+          { "q": "Is en-bloc capsulectomy always advisable?", "a": "Posterior capsules tightly fused to intercostal ribs may safely require partial preservation rather than forceful stripping." }
+        ]
       },
       {
         "id": "explant-with-lift",
         "slug": "explant-with-breast-lift-dubai",
         "title": "Explant with Breast Lift",
         "titleFr": "Explantation avec Lifting Mammaire",
-        "overview": "Simultaneous removal of breast implants combined with an architectural mastopexy to reshape and elevate native breast tissue in one surgery.",
-        "addresses": "Loss of upper-pole fullness and sagging skin following implant removal.",
-        "candidate": "Women removing implants who desire perky, beautifully shaped natural breasts.",
-        "consultationProcess": "Native parenchymal volume evaluation and customized mastopexy pattern design.",
-        "recovery": "10 to 14 days light recovery; support garment for 6 weeks.",
-        "risks": "Scar maturation variability, temporary sensory adjustments.",
-        "faq": [{ "q": "Can autologous fat grafting be added?", "a": "Yes, autologous fat transfer can be added to restore cleavage and upper-pole fullness naturally." }]
+        "overview": "Combining implant extraction with immediate mastopexy removes stretched empty skin and reshapes residual native breast parenchyma into a higher, firmer mound during a single anesthesia session. Selected cases may also incorporate subtle autologous fat transfer for upper-pole softness.",
+        "addresses": "Hollow, ptotic skin envelopes left after removing larger or long-standing breast implants.",
+        "candidate": "Women seeking a natural, lifted non-implant chest contour upon explantation.",
+        "consultationProcess": "Measuring residual native gland thickness and planning pedicle safety post-capsulectomy.",
+        "recovery": "About 10 to 14 days off strenuous physical effort with supportive bra compression for 6 weeks.",
+        "risks": "Mastopexy scars, temporary nipple numbness, seroma, or minor contour rippling.",
+        "faq": [
+          { "q": "Can fat grafting soften cleavage after explant?", "a": "Yes, small-volume autologous fat transfer can restore smooth medial and upper contour once pockets settle." }
+        ]
       },
       {
         "id": "inverted-nipple",
         "slug": "inverted-nipple-correction-dubai",
         "title": "Inverted Nipple Correction",
         "titleFr": "Correction des Mamelons Ombiliqués",
-        "overview": "Outpatient surgical release of shortened lactiferous ducts to allow natural projection of the nipple.",
-        "addresses": "Congenital or acquired inverted nipples, hygiene irritation, aesthetic concern.",
-        "candidate": "Individuals with Grade I, II, or III inverted nipples.",
-        "consultationProcess": "Grading inversion degree and evaluating preservation of lactation potential.",
-        "recovery": "Local anesthesia procedure; return to work next day; protective dressing for 1 week.",
-        "risks": "Partial recurrence, altered sensation.",
-        "faq": [{ "q": "Is the surgery painful?", "a": "No, it is comfortably performed in the clinic under local anesthesia with minimal discomfort." }]
+        "overview": "A delicate outpatient procedure under local anesthesia divides tight fibrotic tethering bands beneath an inverted nipple and places internal supportive sutures to restore natural outward projection while minimizing disruption to surrounding sensation.",
+        "addresses": "Congenital or acquired Grades I–III nipple retraction and recurrent hygiene irritation.",
+        "candidate": "Women or men seeking outward nipple projection for comfort or aesthetic symmetry.",
+        "consultationProcess": "Clinical grading of inversion reversibility and discussion of potential breastfeeding implications.",
+        "recovery": "Protective cushioned dressings worn for roughly one week with return to desk work within 24–48 hours.",
+        "risks": "Partial recurrence of retraction, altered ductal function, or temporary sensory change.",
+        "faq": [
+          { "q": "Can inverted nipple surgery be done under local anesthesia?", "a": "Yes, it is typically performed comfortably in an outpatient setting with minimal downtime." }
+        ]
       },
       {
         "id": "gynecomastia",
         "slug": "gynecomastia-surgery-dubai",
         "title": "Gynecomastia Surgery",
         "titleFr": "Chirurgie de la Gynécomastie",
-        "overview": "Surgical flattening and masculine sculpting of the male chest through liposuction and direct glandular excision.",
-        "addresses": "Excess male breast tissue, fatty deposits, enlarged periareolar fullness.",
-        "candidate": "Men seeking a firm, athletic chest contour.",
-        "consultationProcess": "Endocrine history review, physical exam distinguishing gland vs fat, masculine contour design.",
-        "recovery": "Male compression vest worn for 4 weeks; light exercise resumed in 2–3 weeks.",
-        "risks": "Minor contour irregularity, temporary nipple numbness, hematoma.",
-        "faq": [{ "q": "Can gynecomastia return after surgery?", "a": "Glandular excision is permanent; maintaining stable weight prevents fatty recurrence." }]
+        "overview": "Male chest contouring corrects prominent subareolar glandular tissue and excess chest fat using targeted liposuction combined with small periareolar glandular excision when fibrous tissue is present. The objective is a flatter, cleanly defined masculine chest transition.",
+        "addresses": "Adolescent or adult glandular gynecomastia, fatty pseudogynecomastia, and chest asymmetry.",
+        "candidate": "Men with persistent chest fullness unresponsive to weight loss after endocrine causes are excluded.",
+        "consultationProcess": "Palpation separating dense gland from fat, medication review, and chest wall assessment.",
+        "recovery": "A compression vest is worn for roughly 4 weeks; upper-body workouts resume gradually around week 3–4.",
+        "risks": "Contour depressions, seroma, hematoma, or temporary nipple sensation changes.",
+        "faq": [
+          { "q": "Does removed chest gland grow back?", "a": "Excised subareolar glandular tissue does not regenerate, provided endocrine balance and weight remain steady." }
+        ]
       }
     ]
   },
@@ -361,99 +394,113 @@
     "slug": "buttock-surgery",
     "name": "Buttock Surgery",
     "nameFr": "Chirurgie Fessière",
-    "tagline": "Pioneering safety protocols and the signature French Butt Reshaping technique",
-    "description": "State-of-the-art gluteal aesthetics governed by international safety benchmarks, including Dr. Stefanelli's co-authored GRAFT Score (PRS 2026).",
+    "tagline": "Proportionate gluteal reshaping governed by strict subcutaneous safety planes",
+    "description": "Gluteal contouring options including #FrenchButtReshaping, ultrasound-guided fat transfer, gluteal implants, surgical lift, and volume reduction.",
     "procedures": [
       {
         "id": "bbl",
         "slug": "brazilian-butt-lift-bbl-dubai",
         "title": "Brazilian Butt Lift / BBL",
         "titleFr": "Lifting Fessier Brésilien (BBL)",
-        "overview": "Autologous fat grafting to the buttocks combined with circumferential liposculpture, performed with rigorous adherence to international safety guidelines.",
-        "addresses": "Gluteal flatness, volume deficit, lack of projection, silhouette harmonization.",
-        "candidate": "Patients with adequate donor fat seeking autologous volume enhancement.",
-        "consultationProcess": "Safety stratification under GRAFT Score criteria and dynamic anatomical mapping.",
-        "recovery": "BBL sitting pillow for 2–3 weeks; return to routine at 2 weeks; sports at 6 weeks.",
-        "risks": "Fat reabsorption (20–30% expected), asymmetry. Strictly subcutaneous injection eliminates deep vascular risks.",
-        "faq": [{ "q": "What is the GRAFT Score?", "a": "The Global Risk Assessment for Fat Transfer co-authored by Dr. Stefanelli (PRS 2026), standardizing patient safety worldwide." }]
+        "overview": "A Brazilian Butt Lift harvests excess subcutaneous fat from adjacent body regions such as waist and flanks and transfers purified fat strictly into superficial gluteal fat planes. Emphasizing safety stratification under the 2026 GRAFT Score framework protects deep gluteal muscles and vessels.",
+        "addresses": "Flat posterior projection, rectangular waist-to-hip transition, and mild gluteal asymmetry.",
+        "candidate": "Healthy adults with adequate harvestable donor fat seeking autologous volume restoration.",
+        "consultationProcess": "Evaluation of donor fat reserves, ultrasound subcutaneous thickness, and GRAFT Score risk screening.",
+        "recovery": "Pressure-offloading gluteal pillows are used for 2 to 3 weeks alongside compression garments on liposuctioned areas.",
+        "risks": "Partial fat resorption (20–30%), oil cysts, contour asymmetry, or rare deep vascular embolism avoided by strictly subcutaneous delivery.",
+        "faq": [
+          { "q": "Why must fat only enter the subcutaneous layer?", "a": "Keeping cannulas strictly above the deep gluteal fascia prevents accidental deep muscular vascular injury." }
+        ]
       },
       {
         "id": "buttock-fat-transfer",
         "slug": "buttock-fat-transfer-dubai",
         "title": "Buttock Fat Transfer",
         "titleFr": "Transfert de Graisse Fessier",
-        "overview": "Subcutaneous micro-fat grafting to targeted gluteal zones to sculpt curves, correct hollows, and improve tissue texture.",
-        "addresses": "Localized hollows, lateral hip dips, asymmetry.",
-        "candidate": "Patients seeking natural enhancement using their own living tissue.",
-        "consultationProcess": "Donor harvest planning and volumetric calculation.",
-        "recovery": "Compression garment for 4 weeks; offloading seating for 2 weeks.",
-        "risks": "Fat reabsorption, minor bruising.",
-        "faq": [{ "q": "Is the fat transfer permanent?", "a": "Surviving fat cells establish permanent blood supply and remain permanently." }]
+        "overview": "Targeted micro-fat grafting restores localized gluteal depressions, upper-pole flattening, or subtle asymmetry without pursuing dramatic volume expansion. Using patient-derived adipose cells preserves natural tissue softness and responsive contours.",
+        "addresses": "Localized gluteal hollows, upper-buttock flatness, and minor congenital or post-traumatic asymmetry.",
+        "candidate": "Patients wanting understated curve correction with natural living tissue.",
+        "consultationProcess": "Targeted donor-site mapping and realistic volume-retention counseling.",
+        "recovery": "Gentle return to daily routines within 10 to 14 days while protecting grafted zones from direct sitting pressure.",
+        "risks": "Variable fat take rate, localized firmness, or minor bruising.",
+        "faq": [
+          { "q": "Are surviving fat grafts durable?", "a": "Yes; revascularized adipose cells remain permanently, changing naturally with overall weight shifts." }
+        ]
       },
       {
         "id": "intramuscular-buttock-implants",
         "slug": "intramuscular-buttock-implants-dubai",
         "title": "Intramuscular Buttock Implants",
         "titleFr": "Implants Fessiers Intramusculaires",
-        "overview": "Surgical placement of cohesive silicone gluteal implants within the gluteus maximus muscle for patients with minimal donor fat.",
-        "addresses": "Severe gluteal flatness, athletic lean patients with insufficient body fat for BBL.",
-        "candidate": "Slender patients desiring reliable, projected volume.",
-        "consultationProcess": "Muscle thickness ultrasound evaluation and precise implant footprint planning.",
-        "recovery": "Prone positioning for 10 days; compression garment for 6 weeks; avoid strenuous squats for 8 weeks.",
-        "risks": "Wound separation, implant displacement, prolonged discomfort.",
-        "faq": [{ "q": "Why intramuscular placement?", "a": "Placing the implant within the muscle prevents implant visibility, palpability, and nerve compression." }]
+        "overview": "For slender patients lacking donor fat for lipoinjection, solid cohesive silicone gluteal implants placed deep within the gluteus maximus muscle add reliable projection. Intramuscular coverage helps shield implant edges and keeps the device away from the sciatic nerve.",
+        "addresses": "Marked gluteal flatness in lean or athletic physiques lacking harvestable fat deposits.",
+        "candidate": "Slender patients seeking predictable projection without donor-site liposuction.",
+        "consultationProcess": "Ultrasound measurement of gluteus maximus muscle thickness and intergluteal crease incision planning.",
+        "recovery": "Prone sleeping for 10 to 14 days, careful sitting hygiene, and deferring lower-body gym loads for 6 to 8 weeks.",
+        "risks": "Incision separation in the gluteal cleft, seroma, implant displacement, or sciatic irritation.",
+        "faq": [
+          { "q": "Why place gluteal implants inside the muscle?", "a": "Thick gluteus maximus coverage disguises implant margins and stabilizes position compared with superficial pockets." }
+        ]
       },
       {
         "id": "biconvex-buttock-implants",
         "slug": "biconvex-buttock-implants-dubai",
         "title": "Biconvex Buttock Implants",
         "titleFr": "Implants Fessiers Biconvexes",
-        "overview": "Anatomically engineered biconvex silicone prostheses designed to mimic natural gluteal curve and maximal projection.",
-        "addresses": "Structural lack of posterior projection in slender candidates.",
-        "candidate": "Patients seeking high-definition muscular projection.",
-        "consultationProcess": "Anatomical dimension matching and pocket calculation.",
-        "recovery": "Tailored recovery timeline avoiding direct pressure for 3 weeks.",
-        "risks": "Seroma, implant rotation.",
-        "faq": [{ "q": "How do biconvex implants feel?", "a": "When placed intramuscularly, they feel natural and firm, well-integrated with the muscular structure." }]
+        "overview": "Biconvex silicone gluteal implants feature a dual-curved profile designed to augment both central gluteal fullness and upper muscular slope within an intramuscular pocket. Dimensions are tailored strictly to sacral and pelvic bony width.",
+        "addresses": "Pronounced upper- and mid-gluteal flatness requiring concentrated central projection.",
+        "candidate": "Lean individuals seeking structured muscular gluteal fullness unsuitable for fat grafting.",
+        "consultationProcess": "Pelvic width measurement, muscle plane imaging, and anatomical footprint matching.",
+        "recovery": "Structured compression and pressure offloading across the first 3 weeks of healing.",
+        "risks": "Seroma, incision healing strain, implant rotation, or capsule tightness.",
+        "faq": [
+          { "q": "How do biconvex shapes differ from oval implants?", "a": "Biconvex contours build central anterior-posterior projection while tapering at peripheral edges." }
+        ]
       },
       {
         "id": "buttock-lift",
         "slug": "buttock-lift-dubai",
         "title": "Buttock Lift",
         "titleFr": "Lifting Fessier Chirurgical",
-        "overview": "Direct excision of redundant gluteal skin and reshaping for post-bariatric or aging patients with severe tissue laxity.",
-        "addresses": "Sagging gluteal skin, deflated post-weight-loss buttocks, infragluteal fold descent.",
-        "candidate": "Post-massive-weight-loss patients or those with severe cutaneous laxity.",
-        "consultationProcess": "Assessment of skin excursion and positioning of the scar along the swimsuit line.",
-        "recovery": "2 to 3 weeks restricted movement; tailored compression garment.",
-        "risks": "Wound healing delays at tension points, scar stretching.",
-        "faq": [{ "q": "Where is the scar located?", "a": "Positioned along the upper buttock edge or within the infragluteal crease to remain concealed under swimwear." }]
+        "overview": "Surgical gluteal lifting removes redundant hanging skin along the upper gluteal border or lower infragluteal fold—common following massive weight loss or bariatric surgery. Rather than simply adding volume, excisional lifting elevates descended folds and tightens lax tissue.",
+        "addresses": "Severe buttock skin laxity, deflated gluteal folds, and ptotic lower creases post-weight loss.",
+        "candidate": "Patients with stable weight whose primary issue is excess loose skin rather than lack of volume.",
+        "consultationProcess": "Pinch assessment of skin laxity and positioning of incisions to conceal beneath swimwear.",
+        "recovery": "About 2 to 3 weeks of careful sitting and walking moderation alongside fitted support garments.",
+        "risks": "Extended linear scarring, wound edge tension, or seroma.",
+        "faq": [
+          { "q": "Where is a buttock lift scar positioned?", "a": "Incisions are tucked along the upper waist-bikini line or deep within the lower gluteal fold." }
+        ]
       },
       {
         "id": "buttock-reduction",
         "slug": "buttock-reduction-dubai",
         "title": "Buttock Reduction",
         "titleFr": "Réduction Fessière",
-        "overview": "Strategic liposuction and tissue debulking to reduce excessive gluteal projection and restore bodily harmony.",
-        "addresses": "Excessive gluteal volume, clothing fit discomfort, postural imbalance.",
-        "candidate": "Individuals seeking smaller, proportionate gluteal contours.",
-        "consultationProcess": "Tissue composition assessment (fat vs muscle).",
-        "recovery": "Compression garment for 4 weeks; light activity in 1 week.",
-        "risks": "Skin laxity if elasticity is reduced.",
-        "faq": [{ "q": "Will skin sag after reduction?", "a": "Dr. Stefanelli assesses skin recoil and may combine reduction with skin-tightening technology." }]
+        "overview": "Buttock reduction uses measured liposuction and, when skin excess is significant, discrete fold excision to decrease disproportionate gluteal volume. Improving balance with the waist and thighs relieves clothing difficulty and lower-body heaviness.",
+        "addresses": "Excess localized gluteal fat, heavy lower-fold fullness, or disproportionate posterior projection.",
+        "candidate": "Men and women seeking smaller, better-proportioned gluteal contours.",
+        "consultationProcess": "Assessment of skin retraction capacity to verify whether liposuction alone suffices.",
+        "recovery": "Compression garments worn for roughly 4 weeks; desk work typically resumes after 7 days.",
+        "risks": "Residual skin looseness if skin elasticity is limited, bruising, or temporary contour irregularity.",
+        "faq": [
+          { "q": "Will reducing volume cause skin sagging?", "a": "Skin tone is checked carefully beforehand so excisional adjustment is planned when recoil is low." }
+        ]
       },
       {
         "id": "french-butt-reshaping",
         "slug": "french-butt-reshaping-dubai",
         "title": "French Butt Reshaping",
         "titleFr": "French Butt Reshaping Signature",
-        "overview": "Dr. Stefanelli's signature gluteal reshaping technique focusing on elegant waist-to-hip proportions, upper lateral projection, and natural curves rather than extreme, exaggerated volume.",
-        "addresses": "Square or flat gluteal contours, hip-dip depressions, loss of projection, waistline definition.",
-        "candidate": "Patients who desire a sophisticated, athletic, European gluteal contour that fits their frame naturally.",
-        "consultationProcess": "360-degree biometric contouring assessment, waist-to-hip ratio calculation, donor fat availability check.",
-        "recovery": "Specialized offloading pillow for sitting during first 2 weeks; compression garment for 6 weeks.",
-        "risks": "Standard fat transfer risks strictly mitigated via subcutaneous-only ultrasound-guided protocols.",
-        "faq": [{ "q": "How does French Butt Reshaping differ from standard BBL?", "a": "It focuses on refined, natural anatomical proportions and pelvic balance rather than oversized projection." }]
+        "overview": "Dr. Stefanelli's #FrenchButtReshaping protocol prioritizes balanced waist-to-hip architecture, smooth lateral transitions, and upper gluteal shaping rather than heavy lower-pole overfilling. Combining 360-degree liposculpture with ultrasound-guided subcutaneous fat transfer honors European aesthetic proportion and strict vessel safety.",
+        "addresses": "Boxy waistlines, lateral hip indentations, gluteal asymmetry, and desire for refined natural curves.",
+        "candidate": "Patients wishing subtle, athletic gluteal balance harmonized with their natural pelvic frame.",
+        "consultationProcess": "Detailed torso-to-pelvis ratio analysis, ultrasound plane mapping, and donor-fat evaluation.",
+        "recovery": "Specialized seated offloading for 2 weeks and supportive compression garments for 4 to 6 weeks.",
+        "risks": "Expected partial fat resorption and bruising; deep vascular risk strictly mitigated via superficial placement.",
+        "faq": [
+          { "q": "What sets French Butt Reshaping apart?", "a": "It avoids exaggerated oversized volume, sculpting waist definition and graceful upper-lateral contours instead." }
+        ]
       }
     ]
   },
@@ -462,177 +509,203 @@
     "slug": "body-contouring",
     "name": "Body Contouring",
     "nameFr": "Remodelage Corporel",
-    "tagline": "Total Definer dynamic liposculpture, athletic muscle etching, and post-weight-loss contouring",
-    "description": "World-class body contouring integrating Dr. Stefanelli's published clinical expertise in Dynamic Definition Liposculpture (Parts I, II, III, ASJ Open Forum 2023–2025).",
+    "tagline": "Dynamic liposculpture, abdominal repair, and post-weight-loss lifting",
+    "description": "Surgical body procedures spanning VASER and high-definition liposculpture, abdominoplasty, Mommy Makeover protocols, and excisional lifts for torso and limbs.",
     "procedures": [
       {
         "id": "liposuction",
         "slug": "liposuction-dubai",
         "title": "Liposuction & VASER Contouring",
         "titleFr": "Liposuccion & Remodelage VASER",
-        "overview": "Advanced ultrasonic and power-assisted removal of localized stubborn fat deposits across abdomen, flanks, thighs, and back.",
-        "addresses": "Diet-resistant fat pockets, silhouette disproportion.",
-        "candidate": "Individuals with localized fat deposits and good skin tone.",
-        "consultationProcess": "Pinch thickness testing and multi-angle photographic planning.",
-        "recovery": "Compression garment for 4 weeks; return to work in 5–7 days.",
-        "risks": "Bruising, temporary numbness, fluid retention.",
-        "faq": [{ "q": "Is liposuction a weight loss tool?", "a": "No, it is a contouring procedure designed to sculpt specific areas rather than reduce overall body weight." }]
+        "overview": "Ultrasonic VASER and power-assisted liposuction emulsify and remove localized fat pockets resistant to nutrition and exercise across flanks, abdomen, back, and thighs while respecting dermal blood supply.",
+        "addresses": "Stubborn localized fat deposits, flank fullness, and regional silhouette disproportion.",
+        "candidate": "Weight-stable adults with localized adipose fullness and firm skin elasticity.",
+        "consultationProcess": "Pinch-test fat thickness mapping and skin recoil evaluation across treated zones.",
+        "recovery": "Compression garments worn for 4 weeks; light desk work commonly resumes in 5 to 7 days.",
+        "risks": "Bruising, transient numbness, seroma, or minor contour irregularity.",
+        "faq": [
+          { "q": "Is liposuction meant for general weight loss?", "a": "No; it contours localized proportions rather than replacing nutrition or metabolic weight management." }
+        ]
       },
       {
         "id": "hd-liposculpture",
         "slug": "high-definition-liposculpture-dubai",
         "title": "High-Definition Liposculpture",
         "titleFr": "Liposculpture Haute Définition",
-        "overview": "Advanced 3D/4D anatomical body sculpting selectively carving negative and positive spaces to reveal underlying muscular anatomy in both men and women.",
-        "addresses": "Stubborn abdominal fat, undefined waistline, hidden abdominal etchings, lateral rolls.",
-        "candidate": "Men and women near their ideal body weight seeking athletic muscle definition.",
-        "consultationProcess": "Kinetic muscle testing in active flexion, skin recoil assessment, and customized shadowing plan.",
-        "recovery": "Foam pads and compression vest for 4–6 weeks; lymphatic drainage massages beginning at day 3.",
-        "risks": "Seroma, skin irregularity, hyperpigmentation. Prevented with hypochlorous acid wash & strict protocol.",
-        "faq": [{ "q": "What is Total Definer?", "a": "An internationally acclaimed dynamic definition system pioneered by Dr. Alfredo Hoyos and co-researched by Dr. Stefanelli." }]
+        "overview": "Dynamic high-definition liposculpture (Total Definer methodology) selectively thins fat along anatomical muscle grooves while leaving natural fullness over muscle bellies to reveal crisp torso definition without harsh artificial lines.",
+        "addresses": "Blurred midline abdominal contours, oblique flanks, and soft muscular transitions.",
+        "candidate": "Fit, weight-stable men and women with good skin tone seeking clearer athletic muscle shadowing.",
+        "consultationProcess": "Kinetic muscle assessment in flexion and extension paired with ultrasound thickness evaluation.",
+        "recovery": "Fitted foam boards and compression vests for 4 to 6 weeks alongside specialized lymphatic therapy.",
+        "risks": "Seroma, temporary induration, skin hyperpigmentation, or fibrosis mitigated by strict asepsis and aftercare.",
+        "faq": [
+          { "q": "How is Total Definer performed safely?", "a": "Dr. Stefanelli co-authored peer-reviewed studies on dynamic fat grafting safety and stabilized hypochlorous acid prophylaxis." }
+        ]
       },
       {
         "id": "male-body-contouring",
         "slug": "male-body-contouring-dubai",
         "title": "Male Body Contouring",
         "titleFr": "Contour Corporel Masculin",
-        "overview": "Targeted masculine sculpting carving the rectus abdominis, serratus, obliques, and pectoral borders with autologous fat transfer for chest definition.",
-        "addresses": "Stubborn love handles, lack of abdominal muscle visibility, soft pectoral contours.",
-        "candidate": "Active men desiring a sharp athletic V-taper physique.",
-        "consultationProcess": "Anatomical tendon line mapping and pectoral volume assessment.",
-        "recovery": "Light gym workouts at 4 weeks; full heavy lifting at 6 weeks.",
-        "risks": "Fluid accumulation, temporary bruising.",
-        "faq": [{ "q": "Are the results permanent?", "a": "Fat cells removed do not return; maintaining regular exercise preserves sharp muscular shadows." }]
+        "overview": "Male torso sculpting addresses stubborn flank love handles, defines lateral rectus borders and serratus lines, and restores upper-chest balance when combined with targeted pectoral fat grafting.",
+        "addresses": "Resistant lower-back and flank fat, blunted V-taper lines, and soft pectoral contours.",
+        "candidate": "Active men near target weight seeking clearer abdominal and upper-torso framing.",
+        "consultationProcess": "Mapping tendinous intersections, ribcage angle, and chest tissue proportions.",
+        "recovery": "Desk work within 1 week; graded return to gym training from week 4 onward.",
+        "risks": "Localized swelling, bruising, or temporary skin numbness.",
+        "faq": [
+          { "q": "Do removed fat cells return?", "a": "Aspirated adipocytes do not regenerate, though steady weight maintains sharp contours." }
+        ]
       },
       {
         "id": "female-body-contouring",
         "slug": "female-body-contouring-dubai",
         "title": "Female Body Contouring",
         "titleFr": "Contour Corporel Féminin",
-        "overview": "Hourglass waist narrowing, subtle midline abdominal illumination, and graceful hip-line transitions respecting female curves.",
-        "addresses": "Flank fullness, rectangular waist profile, upper abdominal fat.",
-        "candidate": "Women seeking an elegant, curvier waist-to-hip ratio.",
-        "consultationProcess": "Biometric ratio assessment and donor fat utilization plan.",
-        "recovery": "Compression faja for 6 weeks; resumption of social activities in 1 week.",
-        "risks": "Temporary edema, bruising.",
-        "faq": [{ "q": "Will I look overly muscular?", "a": "No, female contouring focuses on soft athletic shadowing and feminine curves rather than harsh muscle etching." }]
+        "overview": "Female athletic sculpting creates soft midline linea alba shading, tapers the lower waist above the iliac crest, and preserves feminine upper-hip curves rather than stark angular six-pack etching.",
+        "addresses": "Flank bulges, square waist proportions, and localized lower-abdominal fullness.",
+        "candidate": "Women wanting smoother waist-to-hip definition paired with soft athletic tone.",
+        "consultationProcess": "Evaluating abdominal wall diastasis, flank fat distribution, and pelvic framing.",
+        "recovery": "Compression garments worn 4 to 6 weeks with social activity resuming around 7 to 10 days.",
+        "risks": "Temporary edema, contour sensitivity, or seroma.",
+        "faq": [
+          { "q": "Will results appear overly muscular?", "a": "Shading intensity is calibrated cleanly to emphasize soft feminine waist curves rather than boxy muscle blocks." }
+        ]
       },
       {
         "id": "muscle-definition-fat-grafting",
         "slug": "muscle-definition-fat-grafting-dubai",
         "title": "Muscle-Definition Fat Grafting",
         "titleFr": "Greffe de Graisse pour Définition Musculaire",
-        "overview": "Intramuscular and subcutaneous autologous fat grafting designed to accentuate muscular volume in pectorals, deltoids, calves, and rectus muscle bellies.",
-        "addresses": "Underdeveloped muscle groups resistant to resistance training.",
-        "candidate": "Fitness-focused patients seeking targeted anatomical volume enhancement.",
-        "consultationProcess": "Muscle ultrasound assessment and volumetric planning.",
-        "recovery": "Avoid heavy contraction of grafted muscles for 3 weeks.",
-        "risks": "Fat absorption variability.",
-        "faq": [{ "q": "Does grafted fat flex with the muscle?", "a": "Yes, living fat cells integrate into the tissue bed and move naturally during muscular contraction." }]
+        "overview": "Ultrasound-assisted autologous fat transfer augments flat muscle contours across pectorals, deltoids, calves, or dorsal muscles using anatomical plane protocols documented in Dr. Stefanelli's 2023–2025 clinical literature.",
+        "addresses": "Flat deltoid curves, asymmetric pectorals, or underdeveloped calf contours.",
+        "candidate": "Fitness-oriented patients wanting subtle muscular volume matching adjacent sculpted zones.",
+        "consultationProcess": "Ultrasound measurement of muscle compartments and donor fat quality assessment.",
+        "recovery": "Direct resistance loading of grafted muscles is paused for approximately 3 weeks during early vascular take.",
+        "risks": "Partial fat resorption, asymmetry, or donor-site bruising.",
+        "faq": [
+          { "q": "Does grafted tissue integrate smoothly with muscle?", "a": "Controlled micro-aliquot grafting follows anatomical tissue planes to feel natural at rest and in motion." }
+        ]
       },
       {
         "id": "back-contouring",
         "slug": "back-contouring-dubai",
         "title": "Back Contouring",
         "titleFr": "Sculpture du Dos",
-        "overview": "Athletic sculpting of the posterior torso, latissimus dorsi, and paraspinous muscles, drawing upon Dr. Stefanelli's published clinical trial (ASJ Open Forum 2025).",
-        "addresses": "Bra fat rolls, posterior flank bulges, lack of V-taper definition.",
-        "candidate": "Men and women desiring a streamlined, muscular posterior silhouette.",
-        "consultationProcess": "Examination of dorsal fat pads and muscular borders.",
-        "recovery": "Dorsal foam pad with compression vest for 4 weeks.",
-        "risks": "Temporary tenderness when lying on back.",
-        "faq": [{ "q": "Can bra rolls be completely eliminated?", "a": "Targeted liposculpture effectively debulks and smooths the subscapular and mid-back areas." }]
+        "overview": "Posterior trunk sculpting removes stubborn bra-line and mid-back fat rolls while defining paraspinal and latissimus borders, informed by Dr. Stefanelli's 2025 ASJ Open Forum study on back contour definition.",
+        "addresses": "Subscapular bra rolls, lumbar flank bulges, and undefined posterior torso contours.",
+        "candidate": "Men and women bothered by back folds beneath fitted clothing or swimwear.",
+        "consultationProcess": "Standing pinch evaluation of dorsal fat pockets and underlying latissimus contour.",
+        "recovery": "Custom back foam padding and compression vests worn across 4 weeks.",
+        "risks": "Temporary stiffness when sleeping supine, bruising, or seroma.",
+        "faq": [
+          { "q": "Can posterior bra rolls be smoothed effectively?", "a": "Targeted ultrasonic liposuction breaks up fibrous dorsal fat smoothly." }
+        ]
       },
       {
         "id": "arm-contouring",
         "slug": "arm-contouring-dubai",
         "title": "Arm Contouring",
         "titleFr": "Remodelage des Bras",
-        "overview": "3D circumferential sculpting of the deltoid, biceps, and triceps grooves based on Dr. Stefanelli's Part III Dynamic Definition paper (PRS Global Open 2023).",
-        "addresses": "Upper arm fullness, lack of shoulder separation, soft triceps area.",
-        "candidate": "Patients with good arm skin tone seeking defined upper extremity contours.",
-        "consultationProcess": "Assessment of arm circumference and muscular vectors.",
-        "recovery": "Arm compression sleeves for 3–4 weeks.",
-        "risks": "Mild distal hand swelling for 48 hours.",
-        "faq": [{ "q": "How does dynamic arm contouring work?", "a": "It highlights the natural anatomical grooves between the deltoid, biceps, and triceps muscles." }]
+        "overview": "Upper-arm liposculpture reduces posterior arm heaviness and refines transitions around the deltoid, biceps, and triceps grooves—drawing upon Dr. Stefanelli's Part III Dynamic Definition paper in PRS Global Open (2023).",
+        "addresses": "Localized upper-arm fullness and lack of deltoid-to-triceps contour separation.",
+        "candidate": "Patients with good upper-arm skin elasticity who do not require full skin excision.",
+        "consultationProcess": "Testing skin recoil along the medial arm to distinguish liposculpture from brachioplasty need.",
+        "recovery": "Elastic arm sleeves are worn for 3 to 4 weeks; light desk activities resume quickly.",
+        "risks": "Mild forearm swelling for 48–72 hours, bruising, or residual mild skin looseness if elasticity is borderline.",
+        "faq": [
+          { "q": "When is liposculpture enough without an arm lift?", "a": "When skin recoil remains resilient without hanging skin folds." }
+        ]
       },
       {
         "id": "leg-contouring",
         "slug": "leg-contouring-dubai",
         "title": "Leg Contouring",
         "titleFr": "Sculpture des Jambes & Mollets",
-        "overview": "Sculpting of thighs, knees, and calves based on Dr. Stefanelli's Part II Lower Limb Dynamic Definition paper (PRS Global Open 2023).",
-        "addresses": "Inner knee fat deposits, lack of calf muscle shape, heavy lower extremities.",
-        "candidate": "Individuals seeking proportionate, athletic leg contours.",
-        "consultationProcess": "Assessment of lower limb circulation and muscular boundaries.",
-        "recovery": "Graduated compression stockings for 4 weeks.",
-        "risks": "Dependent edema, bruising.",
-        "faq": [{ "q": "Can calves be shaped with fat transfer?", "a": "Yes, autologous fat grafting into the gastrocnemius muscle restores athletic calf curves." }]
+        "overview": "Circumferential lower-limb sculpting addresses inner-knee and medial-thigh pockets alongside targeted gastrocnemius contouring based on Part II of the 2023 Dynamic Definition Liposculpture series.",
+        "addresses": "Heavy inner knees, localized saddlebags, and slender calf-to-thigh disproportion.",
+        "candidate": "Patients seeking cleaner lower-extremity lines with preserved circulation and skin tone.",
+        "consultationProcess": "Evaluation of lower-limb venous health, skin laxity, and calf muscle symmetry.",
+        "recovery": "Graduated leg compression wear for 4 weeks and early gentle walking.",
+        "risks": "Dependent ankle swelling, prolonged mild bruising, or fluid retention.",
+        "faq": [
+          { "q": "Can thin calves be balanced safely?", "a": "Autologous fat transfer over targeted gastrocnemius compartments can enhance lower-leg symmetry." }
+        ]
       },
       {
         "id": "tummy-tuck",
         "slug": "tummy-tuck-abdominoplasty-dubai",
         "title": "Tummy Tuck / Abdominoplasty",
         "titleFr": "Abdominoplastie",
-        "overview": "Surgical excision of apron skin, plication of separated rectus muscles (diastasis recti repair), and umbilical reconstruction.",
-        "addresses": "Loose overhanging abdominal skin, abdominal wall laxity after childbearing or massive weight loss.",
-        "candidate": "Patients with significant skin laxity and abdominal wall separation.",
-        "consultationProcess": "Ultrasound verification of diastasis width, skin laxity grading, low bikini-line scar placement.",
-        "recovery": "2 weeks off work; abdominal binder for 6 weeks; avoid heavy lifting for 6 weeks.",
-        "risks": "Seroma, delayed wound healing, scar thickening.",
-        "faq": [{ "q": "Does abdominoplasty repair separated abdominal muscles?", "a": "Yes, internal rectus plication restores a flat, solid core wall." }]
+        "overview": "Abdominoplasty excises overhanging lower abdominal skin, repairs separated rectus abdominis muscles (diastasis recti), and repositions the umbilicus along a low bikini-line scar to restore a flatter core wall.",
+        "addresses": "Loose abdominal apron skin, postpartum muscle separation, and stretch-marked lower skin.",
+        "candidate": "Adults at stable weight who have completed planned pregnancies and have abdominal skin overhang.",
+        "consultationProcess": "Physical and ultrasound measurement of diastasis width alongside prior scar review.",
+        "recovery": "Two weeks away from desk duties; supportive abdominal binder worn for 6 weeks.",
+        "risks": "Seroma, delayed scar healing, temporary suprapubic numbness, or venous thromboembolism prophylaxis needs.",
+        "faq": [
+          { "q": "Does tummy tuck surgery fix separated abdominal muscles?", "a": "Yes; internal midline plication brings separated rectus borders back together." }
+        ]
       },
       {
         "id": "mommy-makeover",
         "slug": "mommy-makeover-dubai",
         "title": "Mommy Makeover",
         "titleFr": "Mommy Makeover Sur Mesure",
-        "overview": "Harmonized combination surgery tailored for mothers, typically combining breast rejuvenation (lift/implants), tummy tuck, and targeted liposculpture.",
-        "addresses": "Simultaneous postpartum changes across breasts, abdomen, hips, and waist.",
-        "candidate": "Mothers who have completed childbearing and breastfeeding (ideally 6+ months post-weaning).",
-        "consultationProcess": "Comprehensive physical and nutritional health review, staged planning if needed for safety.",
-        "recovery": "Dedicated home assistance for 10–14 days; full recovery over 6–8 weeks.",
-        "risks": "Combined procedure requires experienced multidisciplinary surgical and anesthesia care.",
-        "faq": [{ "q": "How long after having a baby should I wait?", "a": "At least 6 months after childbirth and after concluding breastfeeding to ensure hormonal and weight stability." }]
+        "overview": "A tailored multi-area protocol addressing postpartum abdominal and breast changes together—commonly pairing abdominoplasty and liposculpture with breast lift, augmentation, or reduction within safe operative time limits.",
+        "addresses": "Concurrent postpartum breast deflation, abdominal skin laxity, diastasis recti, and flank fullness.",
+        "candidate": "Mothers at least 6 months post-childbirth and post-weaning in strong baseline health.",
+        "consultationProcess": "Hemoglobin screening, safe anesthesia duration planning, and deciding single versus staged sessions.",
+        "recovery": "Dedicated home support for 10 to 14 days and gradual return to exercise over 6 to 8 weeks.",
+        "risks": "Combined surgical procedures carry broader fluid shifts and demand strict patient selection.",
+        "faq": [
+          { "q": "Why wait six months after nursing stops?", "a": "Glandular tissue, hormone levels, and skin elasticity stabilize substantially several months after weaning." }
+        ]
       },
       {
         "id": "body-lift",
         "slug": "body-lift-dubai",
         "title": "Body Lift (Circumferential Abdominoplasty)",
         "titleFr": "Body Lift Circonférentiel",
-        "overview": "360-degree surgical excision of circumferential skin excess across abdomen, outer thighs, and lower back for massive weight loss patients.",
-        "addresses": "Extensive skin folds, circumferential laxity, buttocks descent after bariatric surgery.",
-        "candidate": "Post-bariatric patients with stable weight for at least 6 months.",
-        "consultationProcess": "Nutritional panel, hemoglobin optimization, 360-degree skin resection mapping.",
-        "recovery": "3 weeks off work; compression body suit for 8 weeks.",
-        "risks": "Wound tension, seroma, prolonged recovery.",
-        "faq": [{ "q": "When is a body lift needed instead of a standard tummy tuck?", "a": "When skin laxity extends circumferentially around the flanks, hips, and buttocks as well as the front abdomen." }]
+        "overview": "A 360-degree lower body lift removes redundant circumferential skin folds across the abdomen, flanks, outer thighs, and lower back simultaneously—repositioning descended gluteal tissue after massive weight loss.",
+        "addresses": "Extensive circumferential skin aprons, flank folds, and outer-thigh laxity post-bariatric surgery.",
+        "candidate": "Post-weight-loss patients maintaining stable weight for at least 6 to 12 months.",
+        "consultationProcess": "Comprehensive nutritional panel (protein, iron, vitamins) and circumferential skin-pinch markings.",
+        "recovery": "Three weeks away from office work and specialized torso compression for roughly 6 to 8 weeks.",
+        "risks": "Long circumferential scar, wound separation at tension points, seroma, or anemia recovery.",
+        "faq": [
+          { "q": "How does a body lift differ from a standard tummy tuck?", "a": "It extends excision 360 degrees around the flanks and back to lift sagging outer thighs and buttocks." }
+        ]
       },
       {
         "id": "arm-lift",
         "slug": "arm-lift-brachioplasty-dubai",
         "title": "Arm Lift",
         "titleFr": "Lifting des Bras (Brachioplastie)",
-        "overview": "Surgical removal of loose underarm skin and targeted liposculpture.",
-        "addresses": "'Bat wings', sagging skin under the upper arms, loss of deltoid-triceps definition.",
-        "candidate": "Patients with upper arm skin laxity desiring toned, streamlined arms.",
-        "consultationProcess": "Evaluation of pinch test and positioning of scar along the inner medial arm axis.",
-        "recovery": "Compression arm sleeves for 4 weeks; light activity in 10 days.",
-        "risks": "Medial scar visibility, minor lymphedema, wound tension.",
-        "faq": [{ "q": "Can liposuction alone tighten my arms?", "a": "In young patients with firm skin, HD liposculpture alone works; if lax skin overhangs, an arm lift is required." }]
+        "overview": "Brachioplasty removes loose, hanging underarm skin along the inner medial arm groove, frequently paired with subtle liposuction to taper bulky tissues cleanly from axilla toward elbow.",
+        "addresses": "Pronounced underarm skin hanging ('bat wings') following significant weight loss or aging.",
+        "candidate": "Patients whose excess upper-arm skin cannot retract through liposuction alone.",
+        "consultationProcess": "Medial arm skin-pinch test balancing improved silhouette against visible scar length.",
+        "recovery": "Compression arm garments for 4 weeks and gentle motion avoiding heavy overhead reaching initially.",
+        "risks": "Visible medial scar widening, mild hand swelling, or localized suture irritation.",
+        "faq": [
+          { "q": "Where is the arm lift scar positioned?", "a": "The incision runs along the inner medial crease facing the torso so it remains less noticeable from front and back." }
+        ]
       },
       {
         "id": "thigh-lift",
         "slug": "thigh-lift-cruroplasty-dubai",
         "title": "Thigh Lift",
         "titleFr": "Lifting des Cuisses (Cruroplastie)",
-        "overview": "Excision of sagging skin and fat along the inner thigh, restoring sleek leg contours.",
-        "addresses": "Chafing, loose inner thigh skin, sagging upper leg contours.",
-        "candidate": "Patients post-weight-loss or with age-related inner thigh tissue laxity.",
-        "consultationProcess": "Groin crease mapping and assessment of circumferential leg proportions.",
-        "recovery": "Restricted stride for 2 weeks; compression stockings for 4–6 weeks.",
-        "risks": "Groin scar descent, delayed healing, seroma.",
-        "faq": [{ "q": "Will walking be painful after a thigh lift?", "a": "Mild soreness is expected during the first few days, managed well with prescribed analgesia." }]
+        "overview": "Medial thighplasty tightens loose inner-thigh skin that causes friction during walking, using concealed groin-crease or vertical inner-thigh incisions tailored to the severity of tissue descent.",
+        "addresses": "Inner-thigh skin chafing, tissue redundancy after major weight loss, and crepey upper-leg folds.",
+        "candidate": "Weight-stable individuals bothered by inner-thigh laxity and cutaneous irritation.",
+        "consultationProcess": "Assessing horizontal groin versus vertical excision vectors and lymphatic integrity.",
+        "recovery": "Moderated walking stride for 2 weeks and graduated thigh compression for 4 to 6 weeks.",
+        "risks": "Scar migration downward from the groin crease, delayed wound healing, or seroma.",
+        "faq": [
+          { "q": "Do all thigh lifts require a vertical inner-thigh scar?", "a": "Mild upper-thigh laxity may qualify for a shorter groin incision, while extensive weight-loss skin requires vertical tightening." }
+        ]
       }
     ]
   },
@@ -641,47 +714,53 @@
     "slug": "body-fillers-contouring",
     "name": "Body Fillers and Contouring",
     "nameFr": "Comblement & Remodelage Corporel",
-    "tagline": "Precision volumetric restoration for hips, silhouette, and body depressions",
-    "description": "Targeted volume enhancement utilizing autologous fat and premium body-specific hyaluronic acid dermal fillers to smooth contours and fill depressions.",
+    "tagline": "Focused autologous and injectable correction for hip dips and soft-tissue hollows",
+    "description": "Targeted volume restoration using patient-derived fat grafting or biocompatible body fillers to smooth lateral hip dips and localized surface indentations.",
     "procedures": [
       {
         "id": "hip-dip-fat-transfer",
         "slug": "hip-dip-correction-fat-transfer-dubai",
         "title": "Hip-Dip Correction Using Fat Transfer",
         "titleFr": "Correction des Hip Dips par Transfert de Graisse",
-        "overview": "Harvesting autologous fat via gentle micro-cannula liposuction and artistically grafting it into trochanteric depressions for a permanent, smooth hip line.",
-        "addresses": "Trochanteric hip indentations, lateral gluteal hollowing, violin silhouette.",
-        "candidate": "Individuals with sufficient donor fat seeking permanent autologous hip curve correction.",
-        "consultationProcess": "Pelvic symmetry evaluation, fat harvest site selection, volume calculations.",
-        "recovery": "Avoid sleeping directly on hips for 2 weeks; compression garment for 4 weeks.",
-        "risks": "Partial fat reabsorption, minor asymmetry.",
-        "faq": [{ "q": "Is the result permanent?", "a": "Yes, surviving transplanted fat cells remain permanently as living tissue." }]
+        "overview": "Micro-cannula liposuction harvests small reserves of donor fat and deposits purified adipocytes cleanly across trochanteric lateral hip depressions, blending the iliac crest into the outer thigh using permanent living tissue.",
+        "addresses": "Trochanteric hip-dip indentations ('violin' hip profile) and minor pelvic contour asymmetry.",
+        "candidate": "Patients with adequate abdominal or thigh donor fat seeking durable natural filling.",
+        "consultationProcess": "Evaluating skeletal hip-to-femur gap and confirming sufficient harvestable fat volume.",
+        "recovery": "Avoid sleeping directly on lateral hips for 2 weeks alongside gentle compression over donor areas.",
+        "risks": "Partial fat resorption, donor bruising, or mild surface asymmetry.",
+        "faq": [
+          { "q": "Is fat transfer for hip dips durable?", "a": "Yes; surviving fat cells gain blood supply and remain permanently in the lateral hip plane." }
+        ]
       },
       {
         "id": "hip-dip-fillers",
         "slug": "hip-dip-correction-fillers-dubai",
         "title": "Hip-Dip Correction Using Fillers",
         "titleFr": "Correction des Hip Dips par Acide Hyaluronique",
-        "overview": "Non-surgical filling of hip dips using high-cohesion, biocompatible body hyaluronic acid fillers for patients without sufficient harvestable donor fat.",
-        "addresses": "Mild to moderate hip indentations in lean or athletic patients.",
-        "candidate": "Slender patients with little body fat seeking instant hip rounding without surgery.",
-        "consultationProcess": "In-clinic measurement of volumetric requirement and structural skin tension.",
-        "recovery": "Immediate resumption of daily life; avoid vigorous gym workouts for 48 hours.",
-        "risks": "Temporary tenderness, filler integration firmness.",
-        "faq": [{ "q": "How long do body fillers last?", "a": "Typically 18 to 24 months, with gradual natural bio-resorption." }]
+        "overview": "Cohesive, biodegradable body hyaluronic acid fillers offer a non-surgical option for filling lateral hip dips in athletic or very lean patients who lack sufficient fat reserves for autologous transfer.",
+        "addresses": "Mild to moderate lateral hip hollowing in slender frames without surgical downtime.",
+        "candidate": "Lean patients seeking gradual, clinic-based hip rounding without liposuction.",
+        "consultationProcess": "Estimating hyaluronic gel volume needs against skin tension and financial maintenance expectations.",
+        "recovery": "Minimal disruption to work; vigorous lower-body exercise is paused for 48–72 hours.",
+        "risks": "Temporary soreness, product migration if compressed early, or cost of periodic top-ups.",
+        "faq": [
+          { "q": "How long do hyaluronic body fillers remain?", "a": "Biodegradable body gels typically resorb gradually across 18 to 24 months." }
+        ]
       },
       {
         "id": "body-fillers",
         "slug": "body-fillers-dubai",
         "title": "Body Fillers",
         "titleFr": "Comblement Corporel par Fillers",
-        "overview": "Volumetric dermal matrix injections designed for non-surgical contour smoothing, post-trauma defect correction, and targeted silhouette harmonization.",
-        "addresses": "Tissue depressions, scar indentations, localized volume deficiencies.",
-        "candidate": "Patients desiring targeted localized filling without surgical downtime.",
-        "consultationProcess": "Tissue bed ultrasound examination and dosage prescription.",
-        "recovery": "Virtually zero downtime; return to routine within 24 hours.",
-        "risks": "Mild localized swelling, temporary sensitivity.",
-        "faq": [{ "q": "Are body fillers safe?", "a": "When performed by a board-certified plastic surgeon using certified medical-grade formulations, body fillers have a high safety profile." }]
+        "overview": "Subcutaneous hyaluronic acid or biostimulatory body fillers address focal contour irregularities—such as old liposuction divots, traumatic scar tethering, or mild volume asymmetry—without entering an operating theater.",
+        "addresses": "Post-traumatic soft-tissue dents, localized scar depressions, and small contour asymmetries.",
+        "candidate": "Patients desiring conservative, office-based smoothing of small body hollows.",
+        "consultationProcess": "Ultrasound thickness verification and exclusion of dense subdermal scar tethering requiring release.",
+        "recovery": "Most patients resume daily routines within 24 hours with minor localized tenderness.",
+        "risks": "Localized swelling, bruising, or temporary firmness during integration.",
+        "faq": [
+          { "q": "Are body fillers suitable for every scar depression?", "a": "Deeply tethered scars often require minor subcision release alongside or prior to filler placement." }
+        ]
       }
     ]
   },
@@ -690,86 +769,98 @@
     "slug": "female-intimate-surgery",
     "name": "Female Intimate Surgery",
     "nameFr": "Chirurgie Intime Féminine",
-    "tagline": "Compassionate, discrete functional and aesthetic care led by the Secretary of ISGAPS",
-    "description": "Sensitive, confidential functional and aesthetic procedures for female intimate anatomy, overseen by Dr. Stefanelli in his capacity as Secretary of the International Society of Genital Aesthetic Plastic Surgery (ISGAPS).",
+    "tagline": "Respectful functional and aesthetic care guided by ISGAPS clinical standards",
+    "description": "Confidential female genital surgery and restorative medicine addressing labiaplasty, clitoral hood symmetry, tissue atrophy, and post-obstetric scar repair.",
     "procedures": [
       {
         "id": "labiaplasty",
         "slug": "labiaplasty-dubai",
         "title": "Labiaplasty",
         "titleFr": "Nymphoplastie / Labiaplastie",
-        "overview": "Delicate anatomical reduction and reshaping of elongated or asymmetrical labia minora for functional comfort and aesthetic confidence.",
-        "addresses": "Chafing during exercise, discomfort in swimwear or tight clothing, irritation, aesthetic self-consciousness.",
-        "candidate": "Women experiencing functional physical irritation or aesthetic distress.",
-        "consultationProcess": "Confidential, respectful clinical examination discussing edge trim vs wedge resection techniques.",
-        "recovery": "Soreness for 3–5 days; return to desk work in 3–5 days; abstain from intercourse and strenuous workouts for 6 weeks.",
-        "risks": "Wound dehiscence, minor asymmetry, transient hypersensitivity.",
-        "faq": [{ "q": "Does labiaplasty affect sexual sensation?", "a": "No. When performed by a qualified genital surgeon, clitoral innervation is meticulously protected." }]
+        "overview": "Labiaplasty shapes elongated or asymmetric labia minora using wedge or tailored edge-contouring techniques to relieve mechanical tugging during cycling, fitness, and tight clothing while safeguarding natural margins and sensory nerve endings.",
+        "addresses": "Hypertrophic labia minora, exercise chafing, discomfort in swimwear, and functional asymmetry.",
+        "candidate": "Adult women experiencing persistent physical irritation or aesthetic concern.",
+        "consultationProcess": "Private, calm anatomical assessment matching edge-versus-wedge design to tissue pigmentation.",
+        "recovery": "Desk work typically resumes in 3 to 5 days; friction exercise and intercourse wait 6 weeks.",
+        "risks": "Wound edge separation, temporary swelling, stitch irritation, or slight scar asymmetry.",
+        "faq": [
+          { "q": "Does labiaplasty impair clitoral sensitivity?", "a": "Proper surgical planes remain strictly within excess labial tissue without disturbing clitoral dorsal nerves." }
+        ]
       },
       {
         "id": "labia-reduction",
         "slug": "labia-reduction-dubai",
         "title": "Labia Reduction",
         "titleFr": "Réduction des Lèvres",
-        "overview": "Targeted reduction of hypertrophic or asymmetrical labial tissue to achieve symmetrical, protected anatomical contours.",
-        "addresses": "Tissue pulling during sports, repetitive irritation, chronic discomfort.",
-        "candidate": "Women with enlarged or protruding labia minora or majora.",
-        "consultationProcess": "Individual functional assessment and surgical technique customization.",
-        "recovery": "Restricted vigorous activity for 4 weeks; comfortable walking within days.",
-        "risks": "Stitch sensitivity, temporary swelling.",
-        "faq": [{ "q": "What surgical technique is used?", "a": "Dr. Stefanelli tailors between wedge resection and de-epithelialization to preserve natural pigmentation and borders." }]
+        "overview": "Targeted labial reduction removes redundant mucosal or cutaneous tissue when prominent labia minora or lax labia majora cause twisting, soreness during athletics, or recurrent hygiene irritation.",
+        "addresses": "Chronic tissue chafing, twisting during sport, and prominent labial protrusion.",
+        "candidate": "Women seeking comfortable anatomical fit with preserved protective function.",
+        "consultationProcess": "Individual assessment distinguishing minora resection from majora skin adjustment.",
+        "recovery": "Swelling subsides predominantly over 10 to 14 days while observing gentle hygiene protocols.",
+        "risks": "Dissolvable suture sensitivity, bruising, or mild residual asymmetry.",
+        "faq": [
+          { "q": "How does Dr. Stefanelli choose between techniques?", "a": "Selection depends on labial length, edge thickness, and whether preserving natural border pigmentation is desired." }
+        ]
       },
       {
         "id": "clitoral-hood-reduction",
         "slug": "clitoral-hood-reduction-dubai",
         "title": "Clitoral Hood Reduction",
         "titleFr": "Réduction du Capuchon Clitoridien",
-        "overview": "Careful unhooding of excess lateral prepuce tissue in harmony with labiaplasty, preserving sensory anatomy.",
-        "addresses": "Bulging prepuce tissue, aesthetic imbalance with reduced labia minora.",
-        "candidate": "Patients undergoing labiaplasty who also have prominent prepuce tissue.",
-        "consultationProcess": "Detailed micro-anatomical evaluation.",
-        "recovery": "Heals concurrently with labiaplasty; cold packs applied for 48 hours.",
-        "risks": "Transient swelling, stitch sensitivity.",
-        "faq": [{ "q": "Is sensation preserved?", "a": "Yes. Only lateral redundant skin is removed; the dorsal sensory nerves are strictly avoided." }]
+        "overview": "Lateral prepuce trimming reduces heavy folding skin beside the clitoral hood so the area blends naturally following labia minora contouring without exposing delicate glans tissue unduly or risking sensory trunks.",
+        "addresses": "Excess lateral prepuce fullness or disproportionate hood prominence after labiaplasty.",
+        "candidate": "Patients undergoing labiaplasty who also exhibit redundant lateral hood folds.",
+        "consultationProcess": "Detailed anatomical inspection verifying symmetrical lateral fold lines.",
+        "recovery": "Heals over the same 4 to 6 week timeframe as concurrent labiaplasty.",
+        "risks": "Temporary edema, over-exposure discomfort if aggressively trimmed, or fine scar tenderness.",
+        "faq": [
+          { "q": "Are sensory nerves protected during hood refinement?", "a": "Yes; incisions trim lateral superficial folds well away from midline neurovascular anatomy." }
+        ]
       },
       {
         "id": "female-genital-aesthetic-medicine",
         "slug": "female-genital-aesthetic-medicine-and-surgery-dubai",
         "title": "Female Genital Aesthetic Medicine and Surgery",
         "titleFr": "Médecine & Chirurgie Esthétique Génitale Féminine",
-        "overview": "Comprehensive holistic protocols combining PRP biostimulation, radiofrequency tightening, and micro-surgical contouring for optimal tissue health.",
-        "addresses": "Postpartum laxity, dryness, atrophy, scar sensitivity.",
-        "candidate": "Women seeking restorative functional and aesthetic rejuvenation.",
-        "consultationProcess": "Detailed confidential assessment of physical symptoms and goals.",
-        "recovery": "Protocol-dependent: zero downtime for non-surgical; 2 weeks for minor surgical steps.",
-        "risks": "Transient tenderness, mild edema.",
-        "faq": [{ "q": "What is the role of ISGAPS?", "a": "The International Society of Genital Aesthetic Plastic Surgery sets global standards in surgical training and patient ethics." }]
+        "overview": "Comprehensive intimate protocols combine autologous PRP, tissue-firming energy options, and subtle micro-surgical contour refinement overseen by Dr. Stefanelli in his capacity as Secretary of ISGAPS.",
+        "addresses": "Postpartum laxity, mucosal dryness, minor aesthetic disharmony, and painful scar tension.",
+        "candidate": "Women exploring tailored non-surgical or surgical intimate restoration.",
+        "consultationProcess": "Confidential symptom evaluation reviewing hormonal status, childbirth history, and functional priorities.",
+        "recovery": "In-clinic PRP involves minimal downtime, whereas surgical repairs require 3 to 6 weeks protected healing.",
+        "risks": "Temporary localized tenderness or bruising depending on treatment modality.",
+        "faq": [
+          { "q": "What is ISGAPS?", "a": "The International Society of Genital Aesthetic Plastic Surgery promotes scientific standards and anatomy education in genital surgery." }
+        ]
       },
       {
         "id": "genital-rejuvenation",
         "slug": "genital-rejuvenation-dubai",
         "title": "Genital Rejuvenation",
         "titleFr": "Rajeunissement Génital",
-        "overview": "Restoration of labia majora volume and dermal elasticity utilizing specialized hyaluronic acid or autologous micro-fat grafting.",
-        "addresses": "Deflation, wrinkling, loss of protective cushioning of the labia majora.",
-        "candidate": "Women experiencing age-related or postpartum loss of intimate tissue volume.",
-        "consultationProcess": "Tissue tone assessment and volume mapping.",
-        "recovery": "Minimal downtime; avoid cycling and sauna for 1 week.",
-        "risks": "Minor bruising, temporary fullness.",
-        "faq": [{ "q": "How long does labia majora filler last?", "a": "Typically 12 to 18 months, with gradual biological breakdown." }]
+        "overview": "Volume replenishment of deflated labia majora using specialized hyaluronic acid gels or autologous micro-fat transfer softens wrinkling and restores protective outer soft-tissue cushioning.",
+        "addresses": "Age-related or postpartum deflation, skin crepiness, and reduced padding of the labia majora.",
+        "candidate": "Women bothered by outer labial hollowing or exposed inner structures.",
+        "consultationProcess": "Assessment of donor fat versus injectable hyaluronic gel suitability.",
+        "recovery": "Light activity resumes quickly; cycling and hot saunas wait roughly 7 to 10 days.",
+        "risks": "Temporary swelling, mild firmness, or partial fat resorption.",
+        "faq": [
+          { "q": "How long does hyaluronic volumization last in this area?", "a": "Injectable gels usually maintain effect for roughly 12 to 18 months before gradual resorption." }
+        ]
       },
       {
         "id": "genital-reconstruction",
         "slug": "genital-reconstruction-dubai",
         "title": "Genital Reconstruction",
         "titleFr": "Reconstruction Génitale Féminine",
-        "overview": "Reconstructive plastic surgery repairing obstetric tears, episiotomy sequelae, traumatic injuries, or congenital malformations.",
-        "addresses": "Painful scars, structural defects, functional impairment.",
-        "candidate": "Women requiring anatomical reconstruction of the perineum and vulva.",
-        "consultationProcess": "Multidisciplinary functional evaluation and reconstructive planning.",
-        "recovery": "3 to 4 weeks of gentle recovery; personalized wound care.",
-        "risks": "Scar remodeling variability.",
-        "faq": [{ "q": "Can painful episiotomy scars be improved?", "a": "Yes, surgical scar revision and tissue release effectively relieve chronic tenderness." }]
+        "overview": "Reconstructive plastic surgery repairs painful episiotomy scars, obstetric perineal tears, healed traumatic defects, or structural distortion—focusing primarily on relieving pain and restoring comfortable anatomical function.",
+        "addresses": "Symptomatic episiotomy scars, perineal laxity, post-traumatic distortion, and functional tears.",
+        "candidate": "Women experiencing pain or functional impairment following childbirth or prior trauma.",
+        "consultationProcess": "Discreet functional exam checking scar tethering, pelvic muscle support, and mucosal health.",
+        "recovery": "Protected pelvic rest for roughly 3 to 4 weeks alongside tailored wound care instructions.",
+        "risks": "Delayed mucosal healing or recurrent scar firmness requiring staged care.",
+        "faq": [
+          { "q": "Can painful childbirth scars be corrected years later?", "a": "Yes; surgical release of tethered scar tissue often improves comfort even long after delivery." }
+        ]
       }
     ]
   },
@@ -778,21 +869,23 @@
     "slug": "male-intimate-surgery",
     "name": "Male Intimate Surgery",
     "nameFr": "Chirurgie Intime Masculine",
-    "tagline": "Confidential, discrete surgical consultations for male intimate anatomy",
-    "description": "Strictly confidential medical and aesthetic consultations focusing on scrotoplasty, aesthetic corrections, and girth enhancement protocols.",
+    "tagline": "Confidential anatomical consultations for male genital contour and comfort",
+    "description": "Strictly private consultations addressing scrotal laxity, penoscrotal webbing, and medically supervised non-surgical intimate girth protocols.",
     "procedures": [
       {
         "id": "male-genital-aesthetic-procedures",
         "slug": "male-genital-aesthetic-procedures-dubai",
         "title": "Male Genital Aesthetic Procedures",
         "titleFr": "Procédures Esthétiques Génitales Masculines",
-        "overview": "Confidential surgical and medical consultations including scrotal lifting (scrotoplasty), release of penoscrotal webbing, and non-surgical girth enhancement protocols.",
-        "addresses": "Scrotal sagging, functional chafing during sports, aesthetic concerns, penoscrotal webbing.",
-        "candidate": "Men seeking confidential medical advice from a board-certified European specialist.",
-        "consultationProcess": "Private clinical consultation with comprehensive medical assessment.",
-        "recovery": "Supportive undergarments for 2 weeks; abstinence from vigorous activity for 4 weeks.",
-        "risks": "Bruising, localized edema, wound tension.",
-        "faq": [{ "q": "Is confidentiality guaranteed?", "a": "Complete medical privacy and discretion are standard for all consultations." }]
+        "overview": "Confidential surgical and medical consultations evaluate scrotal lifting (scrotoplasty), release of tight penoscrotal webbing that limits comfort, and medical options for non-surgical girth support. Every assessment balances anatomy, realistic functional boundaries, and strict clinical privacy.",
+        "addresses": "Excess scrotal descent, exercise chafing, penoscrotal skin webbing, and selected contour inquiries.",
+        "candidate": "Adult men seeking private evaluation from a European board-certified plastic surgeon.",
+        "consultationProcess": "Confidential physical exam reviewing skin elasticity, cord anatomy, and realistic risk limits.",
+        "recovery": "Supportive garments worn roughly 2 weeks; strenuous athletics and sexual activity wait 4 weeks after surgery.",
+        "risks": "Localized swelling, bruising, wound edge strain, or temporary sensory alteration.",
+        "faq": [
+          { "q": "Are male intimate consultations kept strictly private?", "a": "Yes; all appointments and records are handled discreetly under UAE medical confidentiality law." }
+        ]
       }
     ]
   },
@@ -801,73 +894,83 @@
     "slug": "energy-based-treatments",
     "name": "Energy-Based Treatments",
     "nameFr": "Traitements à Base d'Énergie",
-    "tagline": "Advanced radiofrequency, ultrasound, and electromagnetic muscle stimulation",
-    "description": "Cutting-edge non-invasive technologies delivering deep subdermal tightening, skin resurfacing, and athletic muscular conditioning.",
+    "tagline": "Medical lasers, Virtue RF microneedling, focused ultrasound, and Teslaformer",
+    "description": "Non-surgical aesthetic technologies targeting dermal collagen remodeling, uneven pigmentation, mild skin laxity, and targeted muscle toning.",
     "procedures": [
       {
         "id": "laser-treatments",
         "slug": "laser-treatments-dubai",
         "title": "Laser Treatments & Skin Resurfacing",
         "titleFr": "Traitements Lasers Médicaux",
-        "overview": "Medical fractional and ablative lasers targeting dyschromia, sun damage, surgical scar remodeling, and dermal collagen synthesis.",
-        "addresses": "Uneven skin tone, pigmentation, acne scars, fine lines.",
-        "candidate": "Individuals seeking improved skin texture and tone.",
-        "consultationProcess": "Skin photo-type assessment and wavelength selection.",
-        "recovery": "2 to 4 days of mild redness and bronzing.",
-        "risks": "Transient hyperpigmentation if unprotected from sun.",
-        "faq": [{ "q": "Can lasers be used on tanned skin?", "a": "Specific fractional non-ablative wavelengths are safe for darker and tanned skin tones." }]
+        "overview": "Targeted medical laser wavelengths treat superficial sun pigmentation, uneven epidermal texture, redness, and surgical scars by stimulating controlled dermal renewal matched carefully to each skin phototype.",
+        "addresses": "Sun spots, uneven complexion, fine surface lines, and maturing surgical or acne scars.",
+        "candidate": "Patients wishing clearer skin tone who can follow strict post-treatment sun protection.",
+        "consultationProcess": "Skin phototype grading and safe wavelength selection for Dubai UV conditions.",
+        "recovery": "Redness and mild bronzing typically fade across 2 to 5 days depending on laser intensity.",
+        "risks": "Post-inflammatory pigmentation if exposed prematurely to direct sunlight.",
+        "faq": [
+          { "q": "Are medical lasers safe for darker skin tones?", "a": "Specific non-ablative wavelengths and conservative fluence settings protect melanin-rich skin." }
+        ]
       },
       {
         "id": "radiofrequency-treatments",
         "slug": "radiofrequency-treatments-dubai",
         "title": "Radiofrequency Treatments",
         "titleFr": "Traitements par Radiofréquence",
-        "overview": "Deep thermal collagen contraction stimulating long-term neocollagenesis and skin tightening for face and body.",
-        "addresses": "Skin laxity on neck, jowls, abdomen, and knees.",
-        "candidate": "Patients with mild skin laxity seeking non-surgical firming.",
-        "consultationProcess": "Dermal thickness mapping.",
-        "recovery": "Zero downtime; immediate return to daily routine.",
-        "risks": "Mild temporary erythema.",
-        "faq": [{ "q": "How many sessions are recommended?", "a": "A series of 4 to 6 sessions produces progressive, cumulative collagen tightening." }]
+        "overview": "Non-invasive thermal radiofrequency warms deep dermal collagen fibers gently to encourage gradual skin firming across the lower face, neck, abdomen, or knees without surface downtime.",
+        "addresses": "Early mild skin laxity and gentle loss of dermal firmness.",
+        "candidate": "Patients with mild tissue laxity preferring gradual, zero-downtime maintenance.",
+        "consultationProcess": "Assessing skin thickness and setting realistic expectations versus surgical lifting.",
+        "recovery": "Mild warmth and pinkness resolve within hours, allowing immediate return to daily tasks.",
+        "risks": "Transient erythema or mild swelling.",
+        "faq": [
+          { "q": "How many radiofrequency sessions are usually needed?", "a": "Protocols typically involve four to six progressive treatments spaced weekly or biweekly." }
+        ]
       },
       {
         "id": "virtue-rf",
         "slug": "virtue-rf-dubai",
         "title": "Virtue RF",
         "titleFr": "Virtue RF Microneedling Robotisé",
-        "overview": "Precision robotic microneedling combined with radiofrequency energy targeting collagen remodeling in the dermis with minimal epidermal trauma.",
-        "addresses": "Skin laxity, enlarged pores, acne scars, fine lines, crepey skin texture.",
-        "candidate": "Suitable for all skin types seeking firming and textural improvement.",
-        "consultationProcess": "Skin depth assessment and personalized energy calibration.",
-        "recovery": "Mild redness for 24 hours; makeup allowed after 24 hours.",
-        "risks": "Temporary erythema, mild dryness for 2–3 days.",
-        "faq": [{ "q": "Is Virtue RF painful?", "a": "Topical anesthetic cream ensures comfort throughout the treatment." }]
+        "overview": "Virtue RF combines insulated micro-needles with controlled radiofrequency pulses delivered accurately into targeted dermal depths, stimulating collagen and elastin while sparing the outer epidermis to suit varied skin tones.",
+        "addresses": "Enlarged pores, acne scarring, crepey under-eye or neck texture, and mild jawline laxity.",
+        "candidate": "Men and women across diverse skin types wanting textural tightening without surgical scars.",
+        "consultationProcess": "Depth calibration across different facial zones and topical comfort planning.",
+        "recovery": "Mild erythema typically resolves within 24 hours; soothing skincare starts immediately.",
+        "risks": "Temporary dryness, pinpoint redness, or brief swelling.",
+        "faq": [
+          { "q": "Is Virtue RF uncomfortable?", "a": "Prescription numbing cream applied prior to the session keeps treatment well tolerated." }
+        ]
       },
       {
         "id": "ultrasound-based-treatments",
         "slug": "ultrasound-based-treatments-dubai",
         "title": "Ultrasound-Based Treatments (HIFU)",
         "titleFr": "Traitements par Ultrasons Focalisés (HIFU)",
-        "overview": "High-intensity focused ultrasound bypassing surface skin to deliver focal thermal coagulation points directly at the SMAS layer.",
-        "addresses": "Submental sagging, brow ptosis, jawline softening.",
-        "candidate": "Patients seeking deep SMAS contraction without surgery.",
-        "consultationProcess": "Ultrasound visualization of the SMAS depth.",
-        "recovery": "Zero downtime; slight deep muscular tenderness for a few days.",
-        "risks": "Temporary numbness, mild aching.",
-        "faq": [{ "q": "How does HIFU reach the SMAS layer?", "a": "Focused ultrasound waves converge at precise depths (3.0mm and 4.5mm) without heating the surface skin." }]
+        "overview": "High-intensity focused ultrasound (HIFU) delivers pinpoint acoustic thermal zones directly to deep SMAS and subdermal layers without disturbing the skin surface, supporting gradual subtle brow or submental tightening.",
+        "addresses": "Early submental softening, mild brow descent, and subtle lower-face laxity.",
+        "candidate": "Individuals with mild laxity who prefer zero surface downtime over thread or surgical lifting.",
+        "consultationProcess": "Evaluating tissue thickness and realistic subtle lifting margins.",
+        "recovery": "Zero skin peeling; mild deep ache when pressing the jawline settles within days.",
+        "risks": "Transient aching, rare temporary nerve tingling.",
+        "faq": [
+          { "q": "When do ultrasound tightening changes appear?", "a": "Collagen contraction and neocollagenesis develop gradually across 2 to 3 months." }
+        ]
       },
       {
         "id": "teslaformer",
         "slug": "teslaformer-muscle-stimulation-dubai",
         "title": "Teslaformer Muscle Stimulation",
         "titleFr": "Stimulation Musculaire Teslaformer",
-        "overview": "High-intensity Functional Magnetic Stimulation generating supramaximal muscle contractions to build core strength, tone gluteal muscles, and sculpt contours.",
-        "addresses": "Core laxity, gluteal tone deficit, postpartum pelvic floor weakness.",
-        "candidate": "Individuals wanting intensified muscular tone alongside their workout regimen.",
-        "consultationProcess": "Target muscle mapping and program prescription.",
-        "recovery": "Zero downtime; pleasant muscle fatigue comparable to a workout.",
-        "risks": "None; non-invasive electromagnetic field.",
-        "faq": [{ "q": "How many sessions are in a protocol?", "a": "Typically 6 to 8 sessions scheduled twice weekly deliver visible muscle tone." }]
+        "overview": "Functional magnetic stimulation induces deep involuntary muscle contractions across abdominal core, gluteal, or pelvic floor groups, complementing exercise routines and supporting localized muscle tone without physical strain.",
+        "addresses": "Core muscle deconditioning, gentle gluteal toning goals, and postpartum pelvic floor support.",
+        "candidate": "Healthy individuals looking to reinforce muscular conditioning alongside active fitness.",
+        "consultationProcess": "Screening out metallic implants and prescribing targeted muscle frequency protocols.",
+        "recovery": "Zero downtime; sensation resembles post-workout muscle fatigue.",
+        "risks": "Mild temporary muscle soreness.",
+        "faq": [
+          { "q": "Can Teslaformer replace regular exercise?", "a": "It complements active strength training and healthy nutrition rather than replacing cardiovascular fitness." }
+        ]
       }
     ]
   },
@@ -876,99 +979,113 @@
     "slug": "reconstructive-surgery",
     "name": "Reconstructive Surgery",
     "nameFr": "Chirurgie Reconstructrice",
-    "tagline": "Pioneering flap innovations restoring anatomical form and function after trauma or cancer",
-    "description": "Complex reconstructive surgery founded on Dr. Stefanelli's landmark international publications, including the MNT flap and PHAT flap for facial reconstruction.",
+    "tagline": "Original MNT & PHAT reconstructive flaps, oncology repair, and hand surgery",
+    "description": "Reconstructive procedures restoring anatomical integrity and function after skin cancer excision, mastectomy, trauma, or hand injuries.",
     "procedures": [
       {
         "id": "reconstructive-breast",
         "slug": "reconstructive-breast-surgery-dubai",
         "title": "Breast Reconstruction",
         "titleFr": "Reconstruction Mammaire Complexe",
-        "overview": "Oncologic and traumatic breast mound reconstruction using implants, tissue expanders, dermal matrices, or autologous tissue flaps.",
-        "addresses": "Tissue loss following mastectomy or breast-conserving cancer surgery.",
-        "candidate": "Breast cancer survivors seeking complete structural and aesthetic restoration.",
-        "consultationProcess": "Oncology team coordination and staged reconstructive plan.",
-        "recovery": "2 to 4 weeks depending on autologous vs prosthetic modality.",
-        "risks": "Seroma, delayed healing.",
-        "faq": [{ "q": "Can reconstruction be completed in one stage?", "a": "In qualifying patients with adequate skin, direct-to-implant single-stage reconstruction is achievable." }]
+        "overview": "Oncologic and post-traumatic breast reconstruction restores breast shape after lumpectomy or mastectomy using expanders, implants, or autologous flaps, coordinated closely with breast surgical oncologists.",
+        "addresses": "Partial or complete mastectomy defects and post-cancer thoracic asymmetry.",
+        "candidate": "Breast cancer patients planning immediate repair or delayed secondary reconstruction.",
+        "consultationProcess": "Evaluating chest skin integrity, prior radiotherapy, and contralateral symmetry goals.",
+        "recovery": "Two to four weeks initial recovery depending on single-stage implant versus flap approach.",
+        "risks": "Seroma, wound delay post-radiation, or planned secondary symmetry balancing.",
+        "faq": [
+          { "q": "Can both breasts be balanced during reconstruction?", "a": "Yes; symmetry balancing on the opposite breast can be coordinated during reconstructive staging." }
+        ]
       },
       {
         "id": "skin-cancer-nose-reconstruction",
         "slug": "skin-cancer-related-nose-reconstruction-dubai",
         "title": "Skin-Cancer-Related Nose Reconstruction",
         "titleFr": "Reconstruction Nasale Post-Cancer de la Peau",
-        "overview": "Subunit reconstruction of the nasal dorsum, sidewall, alar rim, and tip following Mohs skin cancer excision, preserving natural breathing and aesthetics.",
-        "addresses": "Tissue defects after basal cell carcinoma (BCC) or squamous cell carcinoma (SCC) excision.",
-        "candidate": "Patients with nasal defects requiring precise cosmetic closure.",
-        "consultationProcess": "Subunit defect analysis and functional airway evaluation.",
-        "recovery": "Splint and dressings for 7 days; scar maturation over 6 months.",
-        "risks": "Cartilage contour irregularity, minor asymmetry.",
-        "faq": [{ "q": "Will nasal breathing be preserved?", "a": "Yes. Cartilage grafting is used whenever structural stability is needed to prevent alar collapse." }]
+        "overview": "Nasal subunit reconstruction repairs basal cell or squamous cell carcinoma defects on the nasal dorsum, ala, and tip while preserving nasal airway patency and natural sebaceous skin matching.",
+        "addresses": "Post-Mohs or oncology excision defects across nasal tip, sidewall, and alar rim subunits.",
+        "candidate": "Patients requiring functional and cosmetic closure after confirmed tumor clearance.",
+        "consultationProcess": "Inspecting defect depth, cartilage support loss, and clear pathology margins.",
+        "recovery": "External dressings and sutures stay roughly 7 days while flap contours soften across months.",
+        "risks": "Nasal valve narrowing, flap congestion, or secondary contour thinning.",
+        "faq": [
+          { "q": "Will nasal breathing remain unobstructed?", "a": "Structural cartilage grafts are incorporated whenever needed to stabilize the airway against collapse." }
+        ]
       },
       {
         "id": "skin-cancer-ear-reconstruction",
         "slug": "skin-cancer-related-ear-reconstruction-dubai",
         "title": "Skin-Cancer-Related Ear Reconstruction",
         "titleFr": "Reconstruction Auriculaire Post-Cancer",
-        "overview": "Reconstruction of complex helical rim, antihelix, and conchal ear defects utilizing local cartilage and cutaneous turnover flaps.",
-        "addresses": "Chondro-cutaneous ear defects following tumor excision.",
-        "candidate": "Patients with partial ear loss requiring anatomical restoration.",
-        "consultationProcess": "Contralateral ear comparison and cartilage template mapping.",
-        "recovery": "Ear protection cup for 10 days.",
-        "risks": "Cartilage resorption, stitch extrusion.",
-        "faq": [{ "q": "Can the ear look completely normal again?", "a": "By using aesthetic subunit restoration principles, the reconstructed ear blends seamlessly into natural head contours." }]
+        "overview": "Auricular reconstruction restores antihelix, scapha, and helical rim contours after cutaneous tumor excision using carefully designed postauricular flaps and cartilage grafts where missing support is needed.",
+        "addresses": "Full- or partial-thickness ear defects along the helix, antihelix, and conchal bowl.",
+        "candidate": "Patients recovering from ear skin cancers wishing to preserve symmetric ear contour.",
+        "consultationProcess": "Comparing defect geometry with the opposite ear and planning concealed posterior donor flaps.",
+        "recovery": "A light protective ear dressing shields healing tissue across 7 to 10 days.",
+        "risks": "Minor contour thickening, cartilage graft visibility, or suture irritation.",
+        "faq": [
+          { "q": "Can eyeglasses rest normally after ear surgery?", "a": "Reconstructive planning prioritizes preserving the upper helical sulcus once healing completes." }
+        ]
       },
       {
         "id": "mnt-flap",
         "slug": "mnt-flap-reconstruction-dubai",
         "title": "MNT Flap Reconstruction",
         "titleFr": "Reconstruction par Lambeau MNT",
-        "overview": "Pioneered by Dr. Stefanelli (Annals of Plastic Surgery 2015), the MNT flap provides single-stage anatomical coverage of complex nasal tip defects without requiring a distant forehead flap.",
-        "addresses": "Nasal tip defects following skin cancer excision (Mohs surgery) or traumatic loss.",
-        "candidate": "Patients with partial nasal defects desiring optimal cosmetic and structural reconstruction.",
-        "consultationProcess": "Defect dimension analysis, cartilaginous framework inspection, and flap arc design.",
-        "recovery": "Dressing for 7 days; sutures removed at day 7; vascular maturation over 6 months.",
-        "risks": "Flap edge congestion, scar refinement requirement.",
-        "faq": [{ "q": "Why is the MNT flap an innovation?", "a": "It avoids bulky two-stage forehead surgery, preserving pristine surrounding nasal aesthetic subunits." }]
+        "overview": "Published by Dr. Stefanelli in Annals of Plastic Surgery (2015, PMID: 24025673), the midline-based nasolabial transposition (MNT) flap reconstructs complex nasal tip defects in a single surgical stage, avoiding a bulky two-stage forehead flap.",
+        "addresses": "Moderate to complex distal nasal tip cutaneous defects following oncologic resection or trauma.",
+        "candidate": "Patients with clean distal nasal defects suited to local transposition coverage.",
+        "consultationProcess": "Measuring nasal tip defect borders and local nasolabial tissue laxity.",
+        "recovery": "Fine nasal sutures come out around day 7; vascular flap maturation refines over several months.",
+        "risks": "Transient tip swelling, venous congestion, or minor alar asymmetry.",
+        "faq": [
+          { "q": "What advantage offers a single-stage nasal flap?", "a": "Completed in one operation without maintaining a forehead bridge pedicle between surgeries." }
+        ]
       },
       {
         "id": "phat-flap",
         "slug": "phat-flap-reconstruction-dubai",
         "title": "PHAT Flap Reconstruction",
         "titleFr": "Reconstruction par Lambeau PHAT",
-        "overview": "Perforator-based Hypodermal-pedicle Turnover (PHAT) Flap, created and published by Dr. Stefanelli (Annals of Plastic Surgery 2016), designed for complex ear and facial subunit defect repair.",
-        "addresses": "Chondro-cutaneous ear defects, helical rim loss, preauricular defects.",
-        "candidate": "Individuals requiring reconstructive ear and facial coverage.",
-        "consultationProcess": "Perforator Doppler assessment and surgical vector planning.",
-        "recovery": "Protective ear cup dressing for 10 days; suture removal at 8–10 days.",
-        "risks": "Venous congestion, minor contour touch-up.",
-        "faq": [{ "q": "What makes the PHAT flap unique?", "a": "It uses reliable perforator hypodermal turnover to supply robust blood flow while keeping the donor scar invisible behind the ear." }]
+        "overview": "Described by Dr. Stefanelli in Annals of Plastic Surgery (2016, PMID: 25003418), the Postauricular Helix-based Adipodermal-pedicle Turnover (PHAT) flap enables single-stage repair of antihelix and scapha ear defects with donor scars hidden behind the ear.",
+        "addresses": "Anterior auricular skin-and-perichondrial defects involving the antihelix or scapha.",
+        "candidate": "Patients with posterior-auricular donor skin suited to single-stage ear subunit coverage.",
+        "consultationProcess": "Mapping defect breadth relative to retroauricular skin laxity and vascular turnover pedicle.",
+        "recovery": "Protective dressings remain roughly 7 to 10 days alongside suture removal.",
+        "risks": "Localized transient swelling or mild flap thickness requiring time to settle.",
+        "faq": [
+          { "q": "Why place the donor incision behind the ear?", "a": "Using retroauricular tissue brings well-vascularized skin forward while concealing the donor scar posteriorly." }
+        ]
       },
       {
         "id": "hand-surgery",
         "slug": "hand-surgery-reconstruction-dubai",
         "title": "Hand Surgery",
         "titleFr": "Chirurgie de la Main & des Extrémités",
-        "overview": "Specialized reconstruction of complex finger skin defects, scaphoid injuries, and soft tissue trauma drawing on Dr. Stefanelli's foundational hand surgery training in France (Chir Main 2005, Ann Chir Plast Esthet 2008).",
-        "addresses": "Digital skin loss, scaphoid non-union, tendon sequelae, nerve compression.",
-        "candidate": "Patients with functional or traumatic hand impairments.",
-        "consultationProcess": "High-resolution radiography, functional range of motion testing, and sensory mapping.",
-        "recovery": "Dedicated hand therapy and rehabilitation initiated rapidly post-surgery.",
-        "risks": "Stiffness, scar contracture.",
-        "faq": [{ "q": "How soon does hand rehabilitation begin?", "a": "Early protected mobilization often starts within days under specialized physical therapy supervision." }]
+        "overview": "Hand reconstruction restores protective skin coverage over exposed tendons or joints, repairs traumatic soft-tissue loss, and addresses selected extremity sequelae—informed by Dr. Stefanelli's published French research in Chirurgie de la Main (2005) and Annales de Chirurgie Plastique Esthétique (2008).",
+        "addresses": "Dorsal digital skin defects, traumatic soft-tissue wounds, scar contractures, and post-injury dysfunction.",
+        "candidate": "Patients with acute or chronic soft-tissue hand defects needing skilled plastic surgical repair.",
+        "consultationProcess": "Checking radiographic bone alignment, tendon glide, and digital nerve sensation.",
+        "recovery": "Coordinated hand physiotherapy starts promptly to protect joint range of motion.",
+        "risks": "Joint stiffness, scar tightness, or delayed healing requiring structured therapy.",
+        "faq": [
+          { "q": "Is physiotherapy needed after hand reconstruction?", "a": "Early guided mobilization is critical for preserving tendon glide and supple finger motion." }
+        ]
       },
       {
         "id": "genital-reconstruction-surgery",
         "slug": "genital-reconstruction-reconstructive-dubai",
         "title": "Genital Reconstruction",
         "titleFr": "Reconstruction Génitale Chirurgicale",
-        "overview": "Complex surgical reconstruction of functional and anatomical intimate structures following trauma, obstetric lacerations, or oncologic resection.",
-        "addresses": "Perineal tissue deficits, painful scar tethering, structural distortion.",
-        "candidate": "Patients needing advanced reconstructive restoration of intimate anatomy.",
-        "consultationProcess": "Sensitive, confidential anatomical mapping and functional consultation.",
-        "recovery": "3 to 4 weeks protected recovery; specialized hygiene and wound management.",
-        "risks": "Delayed wound healing, scar contracture.",
-        "faq": [{ "q": "Is the reconstructive consultation confidential?", "a": "Strict confidentiality and patient privacy are maintained at every stage." }]
+        "overview": "Complex perineal and genital reconstruction restores anatomical form and everyday comfort following severe obstetric tears, traumatic injury, burn contractures, or tumor resection, guided by micro-anatomical sensitivity.",
+        "addresses": "Painful perineal scar tethering, anatomical tissue deficits, and functional defects after trauma or surgery.",
+        "candidate": "Patients requiring functional restoration beyond routine cosmetic contouring.",
+        "consultationProcess": "Discreet evaluation of local vascularized tissue flaps, nerve preservation, and staged healing.",
+        "recovery": "Careful pelvic rest across 3 to 4 weeks with close follow-up wound checks.",
+        "risks": "Wound tension, localized scar remodeling variability.",
+        "faq": [
+          { "q": "Are reconstructive genital records handled privately?", "a": "Yes; strict clinical confidentiality applies to all examinations, notes, and follow-up visits." }
+        ]
       }
     ]
   }

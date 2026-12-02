@@ -4,141 +4,108 @@ import Image from 'next/image'
 import { Metadata } from 'next'
 import { ChevronRight, ArrowRight } from 'lucide-react'
 import { TREATMENT_CATEGORY_IMAGES } from '@/lib/images'
+import { SITE_URL } from '@/lib/seo'
+import treatmentsData from '@/data/treatments.json'
 
 export const metadata: Metadata = {
-  title: 'Treatments & Procedures | Dr. Matt Stefanelli | Dubai',
+  title: 'Treatments & Procedures | Dr. Matt Stefanelli, MD, FEBOPRAS',
   description:
-    'Explore the complete aesthetic, plastic and reconstructive treatment repertoire of Dr. Matt Stefanelli, French & European Board-Certified Plastic Surgeon in Dubai.',
+    'Aesthetic, plastic, and reconstructive treatments in Dubai by Dr. Matt Stefanelli: face, breast, buttocks, body contouring, and reconstructive care.',
+  alternates: {
+    canonical: `${SITE_URL}/treatments`,
+    languages: {
+      'en-AE': `${SITE_URL}/treatments`,
+      'fr-FR': `${SITE_URL}/treatments?lang=fr`,
+    },
+  },
 }
 
-const TREATMENT_CATEGORIES = [
-  {
-    slug: 'face-surgery',
+const CATEGORY_DISPLAY_NAMES: Record<string, { title: string; summary: string }> = {
+  'face-surgery': {
     title: 'Face',
-    titleFr: 'Chirurgie du Visage',
     summary:
-      'Surgical facial rejuvenation and structural refinement grounded in French aesthetic harmony and deep anatomical mastery.',
-    image: TREATMENT_CATEGORY_IMAGES['face-surgery'],
-    count: 7,
+      'Surgical lifting, eyelid refinement, otoplasty, facial implants, and ultrasound-guided jawline fat transfer designed around retaining-ligament anatomy.',
   },
-  {
-    slug: 'non-surgical-facial',
+  'non-surgical-facial': {
     title: 'Non-Surgical Face',
-    titleFr: 'Médecine Esthétique du Visage',
     summary:
-      'Ultrasound-guided injectables, advanced thread lifting, and precision biostimulation for natural facial enhancement.',
-    image: TREATMENT_CATEGORY_IMAGES['non-surgical-facial'],
-    count: 7,
+      'Dermal fillers, neuromodulators, polydioxanone threads, autologous PRP, and skin-quality treatments guided by vascular facial mapping.',
   },
-  {
-    slug: 'breast-surgery',
+  'breast-surgery': {
     title: 'Breast',
-    titleFr: 'Chirurgie Mammaire',
     summary:
-      'Aesthetic and reconstructive breast surgery designed for natural proportions, tissue preservation, and balance.',
-    image: TREATMENT_CATEGORY_IMAGES['breast-surgery'],
-    count: 10,
+      'Implant augmentation, mastopexy lifting, reduction, breast reconstruction, explant with capsulectomy, and male gynecomastia correction.',
   },
-  {
-    slug: 'buttock-surgery',
+  'buttock-surgery': {
     title: 'Buttocks',
-    titleFr: 'Remodelage des Fesses',
     summary:
-      'Pioneering #FrenchButtReshaping and ultrasound-guided gluteal contouring with world-renowned safety protocols.',
-    image: TREATMENT_CATEGORY_IMAGES['buttock-surgery'],
-    count: 10,
+      'French Butt Reshaping, subcutaneous fat transfer, intramuscular gluteal implants, and surgical lift governed by strict safety planes.',
   },
-  {
-    slug: 'body-contouring',
+  'body-contouring': {
     title: 'Body Contouring',
-    titleFr: 'Remodelage Corporel',
     summary:
-      'High-definition liposculpture, dynamic athletic contouring, and abdominoplasty respecting natural muscular anatomy.',
-    image: TREATMENT_CATEGORY_IMAGES['body-contouring'],
-    count: 13,
+      'VASER and high-definition liposculpture, abdominoplasty, Mommy Makeover, circumferential body lift, and arm or thigh tightening.',
   },
-  {
-    slug: 'body-fillers-contouring',
+  'body-fillers-contouring': {
     title: 'Body Fillers',
-    titleFr: 'Injections Corporelles',
     summary:
-      'Non-surgical silhouette enhancement using targeted biostimulators and hyaluronic acid body volumizers.',
-    image: TREATMENT_CATEGORY_IMAGES['body-fillers-contouring'],
-    count: 3,
+      'Autologous fat grafting and biodegradable body hyaluronic acid fillers for lateral hip dips and focal soft-tissue depressions.',
   },
-  {
-    slug: 'female-intimate-surgery',
+  'female-intimate-surgery': {
     title: 'Female Intimate',
-    titleFr: 'Chirurgie Intime Féminine',
     summary:
-      'Functional and aesthetic intimate rejuvenation performed with European surgical discretion and anatomical precision.',
-    image: TREATMENT_CATEGORY_IMAGES['female-intimate-surgery'],
-    count: 4,
+      'Functional and aesthetic vulvar procedures including labiaplasty, hood refinement, rejuvenation, and obstetric scar reconstruction.',
   },
-  {
-    slug: 'male-intimate-surgery',
+  'male-intimate-surgery': {
     title: 'Male Intimate',
-    titleFr: 'Chirurgie Intime Masculine',
     summary:
-      'Specialized male intimate aesthetic procedures and corrective treatments conducted with strict confidentiality.',
-    image: TREATMENT_CATEGORY_IMAGES['male-intimate-surgery'],
-    count: 3,
+      'Confidential consultations for scrotoplasty, penoscrotal webbing release, and medically supervised intimate contour options.',
   },
-  {
-    slug: 'energy-based-treatments',
+  'energy-based-treatments': {
     title: 'Energy-Based Treatments',
-    titleFr: 'Traitements à Base d\'Énergie',
     summary:
-      'Advanced radiofrequency and tissue tightening technologies for non-invasive skin rejuvenation and remodeling.',
-    image: TREATMENT_CATEGORY_IMAGES['energy-based-treatments'],
-    count: 3,
+      'Medical lasers, radiofrequency, Virtue RF microneedling, focused ultrasound (HIFU), and Teslaformer electromagnetic stimulation.',
   },
-  {
-    slug: 'reconstructive-surgery',
+  'reconstructive-surgery': {
     title: 'Reconstructive Surgery',
-    titleFr: 'Chirurgie Reconstructrice',
     summary:
-      'Original flap reconstruction protocols, skin cancer repair, and trauma reconstruction developed through clinical research.',
-    image: TREATMENT_CATEGORY_IMAGES['reconstructive-surgery'],
-    count: 7,
+      'Skin-cancer nasal and ear reconstruction including original MNT and PHAT flaps, post-oncologic breast care, and hand surgery.',
   },
-]
+}
 
 export default function TreatmentsPage() {
   return (
     <div className="w-full flex flex-col bg-[#F4F0E8] text-[#222522]">
-      {/* 1. EDITORIAL HEADER */}
       <section className="bg-[#F4F0E8] text-[#222522] py-16 md:py-24 border-b border-[#D9D0C3]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          <div className="flex items-center gap-2 text-xs text-[#77766F]">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#77766F]">
             <Link href="/" className="hover:text-[#A58C6A] transition-colors">
               Home
             </Link>
             <ChevronRight size={12} />
             <span className="text-[#222522] font-semibold">Treatments</span>
-          </div>
+          </nav>
 
           <div className="space-y-3 max-w-3xl">
             <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#A58C6A] font-semibold">
-              Specialized Repertoire &bull; Dubai
+              Clinical Directory &bull; Dubai &amp; Paris
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-normal text-[#222522] tracking-tight">
-              Aesthetic &amp; Surgical Treatments
+              Aesthetic, Plastic &amp; Reconstructive Treatments
             </h1>
             <p className="text-sm sm:text-base text-[#77766F] leading-relaxed font-light">
-              A comprehensive showcase of aesthetic and reconstructive disciplines performed by
-              Dr. Matt Stefanelli. Every procedure is guided by European surgical excellence,
-              deep anatomical precision, and understated French aesthetic elegance.
+              Select a clinical category below to read anatomical context, procedural overviews, and practical considerations for surgical and non-surgical treatments offered by Dr. Matt Stefanelli.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 2. IMAGE-LED CATEGORIES GRID */}
       <section className="py-16 md:py-24 bg-white border-b border-[#D9D0C3]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-            {TREATMENT_CATEGORIES.map((category) => {
+            {treatmentsData.map((category) => {
+              const display = CATEGORY_DISPLAY_NAMES[category.slug]
+              const image = TREATMENT_CATEGORY_IMAGES[category.slug] || TREATMENT_CATEGORY_IMAGES['face-surgery']
               const categoryHref = `/treatments/${category.slug}`
 
               return (
@@ -147,34 +114,33 @@ export default function TreatmentsPage() {
                   href={categoryHref}
                   className="group block bg-[#F4F0E8] border border-[#D9D0C3] rounded-sm overflow-hidden hover:border-[#A58C6A] transition-all shadow-subtle flex flex-col justify-between"
                 >
-                  {/* Category Image */}
                   <div className="relative aspect-[16/10] overflow-hidden bg-[#FAF8F5]">
                     <Image
-                      src={category.image.src}
-                      alt={category.image.alt}
+                      src={image.src}
+                      alt={image.alt}
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, 600px"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#222522]/60 via-transparent to-transparent opacity-40 group-hover:opacity-20 transition-opacity" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#222522]/60 via-transparent to-transparent opacity-35 group-hover:opacity-20 transition-opacity" />
                     <div className="absolute top-3 right-3">
                       <span className="text-[10px] font-mono uppercase tracking-wider font-semibold px-2.5 py-1 rounded-sm bg-white/95 text-[#222522] border border-[#D9D0C3] shadow-sm backdrop-blur-sm">
-                        {category.count} Treatments
+                        {category.procedures.length}{' '}
+                        {category.procedures.length === 1 ? 'Procedure' : 'Procedures'}
                       </span>
                     </div>
                   </div>
 
-                  {/* Category Details */}
                   <div className="p-6 sm:p-8 space-y-3 flex-1 flex flex-col justify-between">
                     <div className="space-y-1.5">
                       <p className="text-[10px] font-mono uppercase tracking-wider text-[#A58C6A] font-semibold">
-                        {category.titleFr}
+                        {category.nameFr}
                       </p>
                       <h2 className="text-2xl sm:text-3xl font-serif font-normal text-[#222522] group-hover:text-[#A58C6A] transition-colors">
-                        {category.title}
+                        {display ? display.title : category.name}
                       </h2>
                       <p className="text-xs sm:text-sm text-[#77766F] leading-relaxed font-light">
-                        {category.summary}
+                        {display ? display.summary : category.description}
                       </p>
                     </div>
 
@@ -195,19 +161,17 @@ export default function TreatmentsPage() {
         </div>
       </section>
 
-      {/* 3. OPTIONAL CONSULTATION CTA AT END OF OVERVIEW */}
       <section className="py-16 md:py-20 bg-[#F4F0E8]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <div className="space-y-2">
             <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#A58C6A] font-semibold">
-              Private Practice &bull; Dubai
+              FMC Medical Center &bull; Dubai
             </span>
             <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#222522]">
-              Personalised Consultations with Dr. Matt Stefanelli
+              Individual Surgical &amp; Medical Evaluation
             </h2>
             <p className="text-xs sm:text-sm text-[#77766F] max-w-xl mx-auto leading-relaxed font-light">
-              In-person and international consultations are hosted at FMC Medical Center in Dubai.
-              Every treatment plan is customized according to individual facial and bodily anatomy.
+              Procedural suitability cannot be determined from general website descriptions alone. In-person consultations in Dubai and virtual assessments for international patients review your individual anatomy and medical history directly with Dr. Matt Stefanelli.
             </p>
           </div>
 
@@ -216,7 +180,7 @@ export default function TreatmentsPage() {
               href="/book-consultation"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-sm bg-[#222522] hover:bg-[#A58C6A] text-[#F4F0E8] text-xs font-semibold uppercase tracking-wider font-mono transition-colors shadow-subtle"
             >
-              <span>Schedule a Consultation</span>
+              <span>Request a Consultation</span>
               <ArrowRight size={14} />
             </Link>
           </div>

@@ -1,32 +1,21 @@
+'use client'
+
 import React from 'react'
 import Link from 'next/link'
-import {
-  MapPin,
-  Phone,
-  Mail,
-  Clock,
-  Shield,
-  FileText,
-  ExternalLink,
-  Award,
-  BookOpen,
-  ArrowRight,
-  GraduationCap,
-  Sparkles,
-  ShieldCheck,
-} from 'lucide-react'
+import { MapPin, Phone, Clock } from 'lucide-react'
 import { buildWhatsAppUrl } from '@/lib/whatsapp'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
+import { useLanguage } from '@/components/providers/LanguageProvider'
+import dictionary from '@/data/dictionary.json'
 
 export const Footer: React.FC = () => {
+  const { lang } = useLanguage()
+  const t = dictionary[lang] || dictionary.en
+
   return (
     <footer className="bg-[#222522] text-[#F4F0E8] pt-20 pb-12 relative overflow-hidden select-none border-t border-[#A58C6A]/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-        
-        {/* Main Footer Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-[#333733]">
-          
-          {/* Col 1: Identity & Credentials (4 cols) */}
           <div className="lg:col-span-4 space-y-5">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-sm bg-[#F4F0E8] text-[#222522] flex items-center justify-center shrink-0 shadow-sm border border-[#D9D0C3]">
@@ -43,8 +32,9 @@ export const Footer: React.FC = () => {
             </div>
 
             <p className="text-xs sm:text-sm text-[#D9D0C3] leading-relaxed font-normal max-w-sm">
-              French and European Board-Certified Plastic, Reconstructive &amp; Aesthetic Surgeon and
-              Anatomist. Scientific Director of iClass Anatomy, practicing at FMC Medical Center, Dubai, UAE.
+              {lang === 'fr'
+                ? 'Chirurgien plasticien, reconstructeur et esthétique certifié CFCPRE (France) et EBOPRAS (Europe), anatomiste et directeur scientifique d’iClass Anatomy, exerçant à Dubaï et Paris.'
+                : 'French and European board-certified plastic, reconstructive, and aesthetic surgeon and clinical anatomist. Scientific Director of iClass Anatomy, consulting in Dubai and Paris.'}
             </p>
 
             <div className="pt-2 text-xs text-[#D9D0C3] space-y-2.5 font-normal">
@@ -58,7 +48,7 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex items-center gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#A58C6A] shrink-0"></span>
-                <span>Paris Medical Council (CDOM 75 / RPPS)</span>
+                <span>Paris Medical Council (CDOM 75)</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#A58C6A] shrink-0"></span>
@@ -67,69 +57,62 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Col 2: Surgical Specializations (3 cols) */}
           <div className="lg:col-span-3 space-y-3.5">
             <h4 className="text-xs font-semibold text-white uppercase tracking-[0.2em] border-b border-[#333733] pb-2.5">
-              Anatomical Specializations
+              {t.footer.specializations}
             </h4>
             <ul className="text-xs space-y-2.5 text-[#D9D0C3]">
               <li>
                 <Link href="/treatments/face-surgery" className="text-[#D9D0C3] hover:text-[#A58C6A] transition-colors block">
-                  &bull; Face Surgery (Deep Plane &amp; SMAS)
-                </Link>
-              </li>
-              <li>
-                <Link href="/treatments/breast-surgery" className="text-[#D9D0C3] hover:text-[#A58C6A] transition-colors block">
-                  &bull; Breast Surgery (Augmentation &amp; Explant)
-                </Link>
-              </li>
-              <li>
-                <Link href="/treatments/buttock-surgery" className="text-[#D9D0C3] hover:text-[#A58C6A] transition-colors block">
-                  &bull; #FrenchButtReshaping (Ultrasound BBL)
-                </Link>
-              </li>
-              <li>
-                <Link href="/treatments/body-contouring" className="text-[#D9D0C3] hover:text-[#A58C6A] transition-colors block">
-                  &bull; Body Contouring (Total Definer Liposculpture)
-                </Link>
-              </li>
-              <li>
-                <Link href="/treatments/female-intimate-surgery" className="text-[#D9D0C3] hover:text-[#A58C6A] transition-colors block">
-                  &bull; Intimate Aesthetic Surgery (ISGAPS)
+                  &bull; {lang === 'fr' ? 'Chirurgie du Visage' : 'Face Surgery'}
                 </Link>
               </li>
               <li>
                 <Link href="/treatments/non-surgical-facial" className="text-[#D9D0C3] hover:text-[#A58C6A] transition-colors block">
-                  &bull; Non-Surgical Aesthetics (Ultrasound Fillers)
+                  &bull; {lang === 'fr' ? 'Médecine Esthétique du Visage' : 'Non-Surgical Face Treatments'}
+                </Link>
+              </li>
+              <li>
+                <Link href="/treatments/breast-surgery" className="text-[#D9D0C3] hover:text-[#A58C6A] transition-colors block">
+                  &bull; {lang === 'fr' ? 'Chirurgie Mammaire' : 'Breast Surgery'}
+                </Link>
+              </li>
+              <li>
+                <Link href="/treatments/buttock-surgery" className="text-[#D9D0C3] hover:text-[#A58C6A] transition-colors block">
+                  &bull; {lang === 'fr' ? 'Remodelage des Fesses' : 'Buttock Reshaping'}
+                </Link>
+              </li>
+              <li>
+                <Link href="/treatments/body-contouring" className="text-[#D9D0C3] hover:text-[#A58C6A] transition-colors block">
+                  &bull; {lang === 'fr' ? 'Remodelage Corporel' : 'Body Contouring'}
+                </Link>
+              </li>
+              <li>
+                <Link href="/treatments/female-intimate-surgery" className="text-[#D9D0C3] hover:text-[#A58C6A] transition-colors block">
+                  &bull; {lang === 'fr' ? 'Chirurgie Intime (ISGAPS)' : 'Intimate Procedures (ISGAPS)'}
                 </Link>
               </li>
               <li>
                 <Link href="/treatments/reconstructive-surgery" className="text-[#D9D0C3] hover:text-[#A58C6A] transition-colors block">
-                  &bull; Reconstructive Surgery (MNT &amp; PHAT Flaps)
+                  &bull; {lang === 'fr' ? 'Chirurgie Reconstructrice (MNT & PHAT)' : 'Reconstructive Surgery (MNT & PHAT)'}
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Academic & Education (2 cols) */}
           <div className="lg:col-span-2 space-y-3.5">
             <h4 className="text-xs font-semibold text-white uppercase tracking-[0.2em] border-b border-[#333733] pb-2.5">
-              Academic &amp; Research
+              {t.footer.academic}
             </h4>
             <ul className="text-xs space-y-2.5 text-[#D9D0C3]">
               <li>
                 <Link href="/research-publications" className="text-[#D9D0C3] hover:text-[#A58C6A] transition-colors block">
-                  &bull; 14 PubMed Papers
+                  &bull; {lang === 'fr' ? '14 Publications Scientifiques' : '14 PubMed Publications'}
                 </Link>
               </li>
               <li>
                 <Link href="/education" className="text-[#D9D0C3] hover:text-[#A58C6A] transition-colors block">
-                  &bull; iClass Anatomy
-                </Link>
-              </li>
-              <li>
-                <Link href="/education" className="text-[#D9D0C3] hover:text-[#A58C6A] transition-colors block">
-                  &bull; IDISSECT Dubai
+                  &bull; iClass Anatomy &amp; IDISSECT
                 </Link>
               </li>
               <li>
@@ -139,21 +122,25 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link href="/patient-stories" className="text-[#D9D0C3] hover:text-[#A58C6A] transition-colors block">
-                  &bull; Patient Stories
+                  &bull; {t.nav.stories}
+                </Link>
+              </li>
+              <li>
+                <Link href="/book-consultation" className="text-[#D9D0C3] hover:text-[#A58C6A] transition-colors block">
+                  &bull; {t.nav.book}
                 </Link>
               </li>
               <li>
                 <Link href="/consent" className="text-[#D9D0C3] hover:text-[#A58C6A] transition-colors block">
-                  &bull; Consent Protocol
+                  &bull; {t.footer.consent}
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Col 4: Dubai Practice Location (3 cols) */}
           <div className="lg:col-span-3 space-y-3.5">
             <h4 className="text-xs font-semibold text-white uppercase tracking-[0.2em] border-b border-[#333733] pb-2.5">
-              Dubai Consultation Suite
+              {t.footer.suite}
             </h4>
             <div className="text-xs space-y-3 text-[#D9D0C3]">
               <div className="flex items-start gap-2.5">
@@ -168,44 +155,47 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex items-center gap-2.5">
                 <Clock size={15} className="text-[#A58C6A] shrink-0" />
-                <span>Saturday &ndash; Thursday: 10:00 &ndash; 20:00</span>
+                <span>{t.footer.hours}</span>
               </div>
             </div>
 
             <div className="pt-2">
               <a
-                href={buildWhatsAppUrl()}
+                href={buildWhatsAppUrl({ language: lang })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-[#A58C6A] hover:bg-[#8E7757] text-white text-xs font-semibold tracking-wide uppercase transition-colors shadow-subtle border border-[#A58C6A]"
               >
                 <WhatsAppIcon size={16} color="#FFFFFF" />
-                <span>WhatsApp Concierge</span>
+                <span>{t.footer.concierge}</span>
               </a>
             </div>
           </div>
-
         </div>
 
-        {/* Legal & Regulatory Sub-footer */}
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-[#77766F] font-normal">
-          <p>
-            &copy; {new Date().getFullYear()} Dr. Matt Stefanelli, MD, MBA, FEBOPRAS. All rights reserved.
+        <div className="space-y-4">
+          <p className="text-[11px] text-[#77766F] leading-relaxed border-b border-[#333733] pb-4">
+            {t.common.disclaimer}
           </p>
 
-          <div className="flex items-center space-x-6 text-xs text-[#77766F]">
-            <Link href="/privacy-policy" className="hover:text-[#D9D0C3] transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="hover:text-[#D9D0C3] transition-colors">
-              Terms of Service
-            </Link>
-            <Link href="/consent" className="hover:text-[#D9D0C3] transition-colors">
-              Patient Consent
-            </Link>
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-[#77766F] font-normal">
+            <p>
+              &copy; {new Date().getFullYear()} Dr. Matt Stefanelli, MD, MBA, FEBOPRAS. {t.footer.rights}
+            </p>
+
+            <div className="flex items-center space-x-6 text-xs text-[#77766F]">
+              <Link href="/privacy-policy" className="hover:text-[#D9D0C3] transition-colors">
+                {t.footer.privacy}
+              </Link>
+              <Link href="/terms" className="hover:text-[#D9D0C3] transition-colors">
+                {t.footer.terms}
+              </Link>
+              <Link href="/consent" className="hover:text-[#D9D0C3] transition-colors">
+                {t.footer.consent}
+              </Link>
+            </div>
           </div>
         </div>
-
       </div>
     </footer>
   )

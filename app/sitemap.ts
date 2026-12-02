@@ -1,6 +1,5 @@
 import { MetadataRoute } from 'next'
 import treatmentsData from '@/data/treatments.json'
-import publicationsData from '@/data/publications.json'
 
 const BASE_URL = 'https://drmattstefanelli.com'
 
@@ -40,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${BASE_URL}/patient-stories`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
-      priority: 0.8,
+      priority: 0.7,
     },
     {
       url: `${BASE_URL}/contact`,
@@ -74,13 +73,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]
 
-  // Add all 10 treatment categories to sitemap
+  // Include all 10 category routes and all individual procedure routes
   treatmentsData.forEach((cat) => {
     routes.push({
-      url: `${BASE_URL}/treatments#${cat.slug}`,
+      url: `${BASE_URL}/treatments/${cat.slug}`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
-      priority: 0.8,
+      priority: 0.85,
+    })
+
+    cat.procedures.forEach((proc) => {
+      routes.push({
+        url: `${BASE_URL}/treatments/${cat.slug}/${proc.slug}`,
+        lastModified: new Date(),
+        changeFrequency: 'monthly',
+        priority: 0.75,
+      })
     })
   })
 

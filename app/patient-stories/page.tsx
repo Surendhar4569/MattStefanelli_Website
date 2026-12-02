@@ -1,59 +1,64 @@
 import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import {
-  AlertCircle,
-  CheckCircle2,
-  ChevronRight,
-  FileCheck,
-  Heart,
-  Lock,
-  ShieldCheck,
-  Star,
-  UserCheck,
-  ArrowRight,
-} from 'lucide-react'
+import { Metadata } from 'next'
+import { CheckCircle2, ChevronRight, Lock, ExternalLink, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
-import { buildWhatsAppUrl } from '@/lib/whatsapp'
 import { SITE_IMAGES } from '@/lib/images'
+import { SITE_URL, generateBreadcrumbSchema } from '@/lib/seo'
 
-export const metadata = {
-  title: 'Patient Stories & Verified Testimonials | Dr. Matt Stefanelli',
+export const metadata: Metadata = {
+  title: 'Patient Stories, Consent Standards & Reviews | Dr. Matt Stefanelli',
   description:
-    'Read verified patient testimonials and understand the strict UAE PDPL photo consent standards upheld by Dr. Matt Stefanelli in Dubai.',
+    'Patient confidentiality policy, third-party verified platforms (Clinics on Call, Doctify), and written consent standards for Dr. Matt Stefanelli in Dubai.',
+  alternates: {
+    canonical: `${SITE_URL}/patient-stories`,
+    languages: {
+      'en-AE': `${SITE_URL}/patient-stories`,
+      'fr-FR': `${SITE_URL}/patient-stories?lang=fr`,
+    },
+  },
 }
 
 export default function PatientStoriesPage() {
+  const breadcrumbJsonLd = generateBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Patient Stories', url: '/patient-stories' },
+  ])
+
   return (
     <div className="w-full flex flex-col bg-[#F4F0E8]">
-      {/* Editorial Page Hero — Warm Ivory Canvas with Patient Care Photo */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+
       <section className="bg-[#F4F0E8] text-[#222522] py-16 md:py-20 border-b border-[#D9D0C3]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            
             <div className="lg:col-span-7 space-y-5">
-              <div className="flex items-center gap-2 text-xs text-[#77766F] font-medium font-sans">
-                <Link href="/" className="hover:text-[#A58C6A] transition-colors">Home</Link>
+              <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#77766F] font-medium font-sans">
+                <Link href="/" className="hover:text-[#A58C6A] transition-colors">
+                  Home
+                </Link>
                 <ChevronRight size={12} className="text-[#A58C6A]" />
-                <span className="text-[#222522] font-semibold">Patient Stories</span>
-              </div>
+                <span className="text-[#222522] font-semibold">Patient Stories &amp; Privacy</span>
+              </nav>
 
               <div className="space-y-3">
-                <Badge variant="accent">Patient Care &amp; Clinical Outcomes</Badge>
+                <Badge variant="accent">Medical Ethics &amp; Patient Discretion</Badge>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-normal text-[#222522] tracking-tight leading-[1.08]">
-                  Patient Stories &amp; Verified Reviews
+                  Patient Stories &amp; Verified Platforms
                 </h1>
                 <p className="text-sm sm:text-base text-[#222522] max-w-2xl leading-relaxed font-light">
-                  Every patient journey is unique. In strict accordance with Dubai Health Authority (DHA)
-                  regulations and UAE Federal Decree-Law No. 45 of 2021 (PDPL), all testimonials and
-                  clinical cases presented below are independently verified or documented with written
-                  consent.
+                  In accordance with Dubai Health Authority (DHA) medical advertising guidelines and UAE Federal
+                  Decree-Law No. 45 of 2021 (PDPL), direct patient testimonials and clinical photographs are published
+                  only after formal written patient authorization and clinician approval.
                 </p>
               </div>
             </div>
 
-            {/* Patient Care Photography */}
             <div className="lg:col-span-5 relative">
               <div className="relative aspect-[4/3] rounded-sm overflow-hidden border border-[#D9D0C3] shadow-subtle group">
                 <Image
@@ -67,124 +72,97 @@ export default function PatientStoriesPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#222522]/85 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 text-white">
                   <span className="text-[10px] font-mono uppercase tracking-widest text-[#F4F0E8] bg-[#222522]/90 px-2.5 py-1 rounded-sm border border-[#D9D0C3]/30">
-                    Clinical Care &bull; FMC Dubai
+                    Confidential Care
                   </span>
                   <p className="text-base font-serif font-normal mt-1.5 text-white">
-                    Attentive Recovery &amp; Personalized Follow-Up
+                    Private Consultation &amp; Attentive Follow-Up
                   </p>
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* Verified Reviews Section (Clinics on Call) — Pure White Background */}
+      {/* THIRD-PARTY VERIFIED PLATFORMS STATUS */}
       <section className="py-20 lg:py-24 bg-white border-b border-[#D9D0C3]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <Badge variant="accent">Third-Party Verified Ratings</Badge>
+            <Badge variant="accent">Independent Healthcare Directories</Badge>
             <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#222522]">
-              Published International Patient Reviews
+              Third-Party Patient Review Platforms
             </h2>
             <div className="w-16 h-0.5 bg-[#A58C6A] mx-auto" />
-            <p className="text-xs sm:text-sm text-[#77766F]">
-              Documented on Clinics on Call (4.5 / 5 aggregate verified rating).
+            <p className="text-xs sm:text-sm text-[#77766F] leading-relaxed">
+              We do not publish synthetic quotes or unapproved testimonials on this website. Below is the verified status of Dr. Matt Stefanelli&apos;s third-party healthcare profiles.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {/* Sarah M. */}
-            <div className="bg-[#FAF8F5] border border-[#D9D0C3] p-8 sm:p-9 rounded-sm space-y-4 shadow-subtle hover:border-[#A58C6A] transition-colors">
-              <div className="flex items-center justify-between">
-                <div className="flex text-[#A58C6A] gap-1">
-                  {[...Array(4)].map((_, i) => (
-                    <Star key={i} size={15} fill="currentColor" />
-                  ))}
-                  <Star size={15} fill="none" stroke="currentColor" />
-                </div>
-                <span className="text-[11px] font-mono font-semibold text-[#222522] bg-white px-2.5 py-1 rounded-sm border border-[#D9D0C3]">
-                  Verified Patient
-                </span>
-              </div>
-
-              <p className="text-sm text-[#222522] leading-relaxed italic font-serif">
-                &ldquo;Traveled from Canada specifically to see Dr. Matt Stefanelli in Dubai. His
-                anatomical explanation before surgery put all my anxieties at ease. The waist-to-hip
-                contouring looks so natural and European.&rdquo;
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-[#FAF8F5] border border-[#D9D0C3] p-8 rounded-sm space-y-4 shadow-subtle">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#A58C6A]">
+                Clinics on Call Directory
+              </span>
+              <h3 className="text-2xl font-serif font-normal text-[#222522]">
+                Verified Third-Party Entries
+              </h3>
+              <p className="text-xs sm:text-sm text-[#77766F] leading-relaxed font-light">
+                Dr. Stefanelli&apos;s profile on Clinics on Call records two 5-star patient entries from early 2024
+                (Sarah, Canada, February 2024 regarding buttock reshaping; Fatimah, United Arab Emirates, January 2024
+                regarding facial fillers). Exact review text remains hosted on the independent platform pending formal
+                domain republication approval.
               </p>
-
-              <div className="pt-4 border-t border-[#D9D0C3]/60 flex justify-between items-center text-xs text-[#77766F]">
-                <div>
-                  <p className="font-semibold text-[#222522]">Sarah M.</p>
-                  <p className="text-xs">Canada &bull; Buttock Reshaping</p>
-                </div>
-                <p className="font-mono text-[11px]">February 2024</p>
-              </div>
+              <a
+                href="https://clinicsoncall.com/en/doctors/matt-stefanelli/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#222522] hover:text-[#A58C6A]"
+              >
+                <span>View Clinics on Call Profile</span>
+                <ExternalLink size={12} />
+              </a>
             </div>
 
-            {/* Fatimah A. */}
-            <div className="bg-[#FAF8F5] border border-[#D9D0C3] p-8 sm:p-9 rounded-sm space-y-4 shadow-subtle hover:border-[#A58C6A] transition-colors">
-              <div className="flex items-center justify-between">
-                <div className="flex text-[#A58C6A] gap-1">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={15} fill="currentColor" />
-                  ))}
-                </div>
-                <span className="text-[11px] font-mono font-semibold text-[#222522] bg-white px-2.5 py-1 rounded-sm border border-[#D9D0C3]">
-                  Verified Patient
-                </span>
-              </div>
-
-              <p className="text-sm text-[#222522] leading-relaxed italic font-serif">
-                &ldquo;Dr. Matt has an incredible aesthetic eye. He explained where my facial fat had
-                shifted and restored my cheeks and jawline without me looking overdone. True French
-                Touch in Dubai.&rdquo;
+            <div className="bg-[#FAF8F5] border border-[#D9D0C3] p-8 rounded-sm space-y-4 shadow-subtle">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#A58C6A]">
+                Doctify UAE &amp; Approved Cases
+              </span>
+              <h3 className="text-2xl font-serif font-normal text-[#222522]">
+                Awaiting Consented Domain Stories
+              </h3>
+              <p className="text-xs sm:text-sm text-[#77766F] leading-relaxed font-light">
+                Dr. Stefanelli&apos;s public Doctify UAE physician listing is active and currently awaiting initial
+                verified patient submissions. First-party patient narratives and clinical photographs will appear on this
+                page only once signed UAE PDPL release forms are archived with clinic management.
               </p>
-
-              <div className="pt-4 border-t border-[#D9D0C3]/60 flex justify-between items-center text-xs text-[#77766F]">
-                <div>
-                  <p className="font-semibold text-[#222522]">Fatimah A.</p>
-                  <p className="text-xs">United Arab Emirates &bull; Facial Harmonization</p>
-                </div>
-                <p className="font-mono text-[11px]">January 2024</p>
-              </div>
+              <span className="inline-block text-[11px] font-mono text-[#77766F]">
+                Status: Placeholder Pending Written Patient &amp; Physician Approval
+              </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Strict Consent & Before/After Compliance Section — Warm Ivory Background */}
-      <section className="py-20 lg:py-24 bg-[#F4F0E8] border-b border-[#D9D0C3]">
+      {/* BEFORE/AFTER PRIVACY PROTOCOL */}
+      <section className="py-20 lg:py-24 bg-[#F4F0E8]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="text-center space-y-3">
-            <Badge variant="accent">Ethical Medical Standards</Badge>
-            <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#222522]">
-              Patient Photography &amp; Before/After Privacy Protocol
-            </h2>
-            <div className="w-16 h-0.5 bg-[#A58C6A] mx-auto" />
-          </div>
-
           <div className="bg-white border border-[#D9D0C3] p-8 sm:p-10 rounded-sm space-y-6 shadow-subtle">
             <div className="flex items-start gap-4">
               <div className="w-10 h-10 rounded-full bg-[#FAF8F5] border border-[#D9D0C3] flex items-center justify-center text-[#A58C6A] shrink-0 mt-1">
                 <Lock size={18} />
               </div>
               <div className="space-y-2">
-                <h3 className="font-serif font-normal text-[#222522] text-xl">
-                  Why We Do Not Display Public Before/After Galleries
-                </h3>
+                <h2 className="font-serif font-normal text-[#222522] text-2xl">
+                  Why Clinical Before-and-After Galleries Are Reviewed in Clinic Only
+                </h2>
                 <p className="text-xs sm:text-sm text-[#222522] leading-relaxed font-light">
-                  Under <strong className="font-semibold text-[#222522]">Dubai Health Authority (DHA)</strong> medical advertising
-                  guidelines and the <strong className="font-semibold text-[#222522]">UAE Personal Data Protection Law (PDPL)</strong>,
-                  publishing identifiable clinical images online for commercial attraction is
-                  strictly regulated.
+                  Under Dubai Health Authority (DHA) advertising standards and UAE Personal Data Protection Law (PDPL),
+                  displaying public patient images or unconsented visual outcomes requires strict authorization and risks
+                  misrepresenting individual surgical variability.
                 </p>
                 <p className="text-xs sm:text-sm text-[#77766F] leading-relaxed font-light">
-                  Clinical case results, patient progression records, and anatomical before-and-after
-                  photographs are maintained in private, encrypted clinical archives and are reviewed
-                  exclusively during confidential, one-on-one consultations.
+                  Consented reference documentation is therefore reviewed exclusively during confidential, one-on-one
+                  medical consultations alongside discussion of realistic anatomical limitations.
                 </p>
               </div>
             </div>
@@ -195,21 +173,21 @@ export default function PatientStoriesPage() {
                   <CheckCircle2 size={13} className="text-[#A58C6A]" />
                   Written Consent
                 </p>
-                <p className="text-[#77766F] font-light">Every case documentation requires formal written agreement.</p>
+                <p className="text-[#77766F] font-light">Explicit separate authorization is required for any case sharing.</p>
               </div>
               <div className="space-y-1">
                 <p className="font-semibold text-[#222522] flex items-center gap-1.5 font-mono">
                   <CheckCircle2 size={13} className="text-[#A58C6A]" />
-                  Strict Anonymity
+                  No Fictional Cases
                 </p>
-                <p className="text-[#77766F] font-light">Identifying facial traits and personal markers are masked.</p>
+                <p className="text-[#77766F] font-light">Stock photographs are never presented as surgical outcomes.</p>
               </div>
               <div className="space-y-1">
                 <p className="font-semibold text-[#222522] flex items-center gap-1.5 font-mono">
                   <CheckCircle2 size={13} className="text-[#A58C6A]" />
-                  Revocable Consent
+                  Revocable Rights
                 </p>
-                <p className="text-[#77766F] font-light">Patients may withdraw consent at any time without restriction.</p>
+                <p className="text-[#77766F] font-light">Patients may withdraw sharing permission at any time.</p>
               </div>
             </div>
 

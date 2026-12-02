@@ -2,13 +2,30 @@ const { PrismaClient } = require('@prisma/client')
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
 const assert = require('assert')
+const fs = require('fs')
+const path = require('path')
+
+// Load .env.local cleanly without exposing secret values
+const envLocalPath = path.join(__dirname, '..', '.env.local')
+if (fs.existsSync(envLocalPath)) {
+  for (const line of fs.readFileSync(envLocalPath, 'utf8').split(/\r?\n/)) {
+    const t = line.trim()
+    if (!t || t.startsWith('#')) continue
+    const eq = t.indexOf('=')
+    if (eq > 0) {
+      const k = t.slice(0, eq).trim()
+      const v = t.slice(eq + 1).trim().replace(/^['"]|['"]$/g, '')
+      if (!process.env[k]) process.env[k] = v
+    }
+  }
+}
 
 const prisma = new PrismaClient()
-const JWT_SECRET = process.env.JWT_SECRET || 'stefanelli-medical-secure-key-2026-dubai'
+const JWT_SECRET = process.env.JWT_SECRET
 
 async function runTestSuite() {
   console.log('====================================================')
-  console.log('DR. MATT STEFANELLI WEBSITE — AUTOMATED TEST SUITE')
+  console.log('DR. MATT STEFANELLI WEBSITE — CORE TEST SUITE')
   console.log('====================================================\n')
 
   let passed = 0
@@ -26,15 +43,13 @@ async function runTestSuite() {
     }
   }
 
-  // 1. Database Connection & Schema Verification
-  await test('1. Database connectivity & admin account verification', async () => {
-    const admin = await prisma.adminUser.findUnique({
-      where: { email: 'admin@drstefanelli.com' },
-    })
-    assert(admin, 'Admin account must exist')
-    assert.strictEqual(admin.role, 'SUPER_ADMIN')
-    const isValid = await bcrypt.compare('Stefanelli2026!#', admin.passwordHash)
-    assert(isValid, 'Admin password hash must verify correctly')
+  // 1. Database Connection & RBAC Schema Verification
+  await test('1. Database connectivity, admin user & RBAC roles verification', async () => {
+    assert(JWT_SECRET && JWT_SECRET.length >= 16, 'JWT_SECRET must be set in environment')
+    const admins = await prisma.adminUser.findMany({ take: 5 })
+    assert(admins.length >= 1, 'At least one staff account must exist')
+    const roles = await prisma.role.findMany({ include: { permissions: true } })
+    assert.strictEqual(roles.length, 3, 'SUPER_ADMIN, COORDINATOR, and DOCTOR roles must exist')
   })
 
   // 2. All 14 Research Publications Verification

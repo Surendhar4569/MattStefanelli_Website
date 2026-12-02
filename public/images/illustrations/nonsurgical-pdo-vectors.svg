@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Subdermal Thread Vector Architecture">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="55%" stop-color="#F4F0E8"/>
+      <stop offset="100%" stop-color="#EAE4DC"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#D9D0C3" stroke-width="0.6" opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <rect x="28" y="28" width="744" height="544" fill="none" stroke="#D9D0C3" stroke-width="1.2"/>
+  <rect x="36" y="36" width="728" height="528" fill="none" stroke="#A58C6A" stroke-width="0.6" stroke-opacity="0.4"/>
+  <g transform="translate(0, 10)">
+    
+      <path d="M 300 130 C 280 230 295 340 375 395 C 455 340 470 230 450 130" fill="none" stroke="#222522" stroke-width="2.2"/>
+      <line x1="330" y1="275" x2="435" y2="195" stroke="#A58C6A" stroke-width="2.2" stroke-dasharray="6 3"/>
+      <line x1="338" y1="305" x2="442" y2="225" stroke="#A58C6A" stroke-width="2.2" stroke-dasharray="6 3"/>
+      <line x1="348" y1="335" x2="446" y2="258" stroke="#A58C6A" stroke-width="2.2" stroke-dasharray="6 3"/>
+      <polygon points="435,195 422,197 430,208" fill="#A58C6A"/>
+      <polygon points="442,225 429,227 437,238" fill="#A58C6A"/>
+      <text x="462" y="228" fill="#A58C6A" font-family="monospace" font-size="11">Suspension Vectors</text>
+    
+  </g>
+  <rect x="52" y="52" width="230" height="26" rx="2" fill="#222522"/>
+  <text x="64" y="69" fill="#F4F0E8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5">NON-SURGICAL • PDO</text>
+  <text x="54" y="518" fill="#222522" font-family="Georgia, serif" font-size="23" font-weight="500">Subdermal Thread Vector Architecture</text>
+  <text x="54" y="544" fill="#77766F" font-family="system-ui, sans-serif" font-size="13">Absorbable polydioxanone suspension across midface and jawline</text>
+  <line x1="54" y1="490" x2="220" y2="490" stroke="#A58C6A" stroke-width="1.5"/>
+</svg>
