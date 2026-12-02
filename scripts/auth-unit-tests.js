@@ -22,6 +22,51 @@ if (fs.existsSync(envLocalPath)) {
   }
 }
 
+const ts = require('typescript')
+const Module = require('module')
+
+const tsModuleCache = new Map()
+function loadTsModule(relPath) {
+  const absPath = path.join(__dirname, '..', relPath)
+  if (tsModuleCache.has(absPath)) return tsModuleCache.get(absPath).exports
+
+  const source = fs.readFileSync(absPath, 'utf8')
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2020,
+      esModuleInterop: true,
+    },
+    fileName: absPath,
+  })
+
+  const mod = { exports: {} }
+  tsModuleCache.set(absPath, mod)
+
+  const localRequire = (specifier) => {
+    if (specifier === 'next/headers') {
+      return { cookies: () => ({ get: () => undefined }) }
+    }
+    if (specifier === './prisma' || specifier === '@/lib/prisma') {
+      return { prisma: {} }
+    }
+    if (specifier.startsWith('./') || specifier.startsWith('../') || specifier.startsWith('@/')) {
+      const targetRel = specifier.startsWith('@/')
+        ? specifier.slice(2)
+        : path.relative(path.join(__dirname, '..'), path.resolve(path.dirname(absPath), specifier))
+      const tsCandidate = targetRel.endsWith('.ts') ? targetRel : `${targetRel}.ts`
+      if (fs.existsSync(path.join(__dirname, '..', tsCandidate))) {
+        return loadTsModule(tsCandidate)
+      }
+    }
+    return Module.createRequire(absPath)(specifier)
+  }
+
+  const fn = new Function('require', 'module', 'exports', '__filename', '__dirname', outputText)
+  fn(localRequire, mod, mod.exports, absPath, path.dirname(absPath))
+  return mod.exports
+}
+
 let passed = 0
 let failed = 0
 
@@ -132,6 +177,196 @@ async function run() {
     assert(!conSrc.includes('tel:') && !conSrc.includes('Call Patient'))
     assert(!msgSrc.includes('tel:') && !msgSrc.includes('>Call<'))
     assert(conSrc.includes('mailto:') && msgSrc.includes('mailto:'))
+  })
+
+  await check('9. Encryption at rest enforces strict 32-byte keys, rejects placeholders, and fails closed in production', () => {
+    const cryptoMod = loadTsModule('lib/crypto.ts')
+    const savedKey = process.env.ENQUIRY_ENCRYPTION_KEY
+    const savedEnv = process.env.NODE_ENV
+    const savedAllow = process.env.ALLOW_DEV_PLAINTEXT_ENQUIRIES
+    try {
+      // Valid 64-char hex key
+      process.env.NODE_ENV = 'production'
+      process.env.ENQUIRY_ENCRYPTION_KEY = crypto.randomBytes(32).toString('hex')
+      const encHex = cryptoMod.encryptSensitiveText('Patient clinical details #1')
+      assert.strictEqual(encHex.isEncrypted, true)
+      assert(encHex.ciphertext.startsWith('enc:v1:'))
+      assert.strictEqual(cryptoMod.decryptSensitiveText(encHex.ciphertext, true), 'Patient clinical details #1')
+
+      // Valid 32-byte base64 key
+      process.env.ENQUIRY_ENCRYPTION_KEY = crypto.randomBytes(32).toString('base64')
+      const encB64 = cryptoMod.encryptSensitiveText('Patient clinical details #2')
+      assert.strictEqual(encB64.isEncrypted, true)
+      assert.strictEqual(cryptoMod.decryptSensitiveText(encB64.ciphertext, true), 'Patient clinical details #2')
+
+      // Reject missing key in production even if dev flag set
+      process.env.ENQUIRY_ENCRYPTION_KEY = ''
+      process.env.ALLOW_DEV_PLAINTEXT_ENQUIRIES = 'true'
+      assert.throws(() => cryptoMod.encryptSensitiveText('Must fail closed'), /required in production/i)
+
+      // Reject placeholder and weak/malformed keys in both production and development
+      for (const envMode of ['production', 'development']) {
+        process.env.NODE_ENV = envMode
+        for (const bad of [
+          'replace-with-64-char-hex-key-for-aes256',
+          'changeme-secret-value',
+          'short-arbitrary-string',
+          '0'.repeat(64),
+        ]) {
+          process.env.ENQUIRY_ENCRYPTION_KEY = bad
+          assert.throws(() => cryptoMod.encryptSensitiveText('Must reject bad key'))
+        }
+      }
+
+      // Development fails unless explicit opt-in flag is set
+      process.env.NODE_ENV = 'development'
+      process.env.ENQUIRY_ENCRYPTION_KEY = ''
+      process.env.ALLOW_DEV_PLAINTEXT_ENQUIRIES = 'false'
+      assert.throws(() => cryptoMod.encryptSensitiveText('Must fail without key in dev'))
+      process.env.ALLOW_DEV_PLAINTEXT_ENQUIRIES = 'true'
+      const devPlain = cryptoMod.encryptSensitiveText('Explicit dev plaintext')
+      assert.strictEqual(devPlain.isEncrypted, false)
+      assert.strictEqual(devPlain.ciphertext, 'Explicit dev plaintext')
+    } finally {
+      process.env.ENQUIRY_ENCRYPTION_KEY = savedKey
+      process.env.NODE_ENV = savedEnv
+      if (savedAllow === undefined) delete process.env.ALLOW_DEV_PLAINTEXT_ENQUIRIES
+      else process.env.ALLOW_DEV_PLAINTEXT_ENQUIRIES = savedAllow
+    }
+  })
+
+  await check('10. CSRF validator rejects missing Origin+Referer, cross-origin Origin/Referer, and non-JSON Content-Type', () => {
+    const securityMod = loadTsModule('lib/security.ts')
+    const mkReq = (hdrs) => ({ headers: new Headers(hdrs) })
+
+    // Same-origin Origin passes
+    assert.strictEqual(
+      securityMod.verifySameOriginRequest(mkReq({ host: 'localhost:3000', origin: 'http://localhost:3000' })),
+      true
+    )
+    // Missing Origin + same-origin Referer passes
+    assert.strictEqual(
+      securityMod.verifySameOriginRequest(
+        mkReq({ host: 'localhost:3000', referer: 'http://localhost:3000/admin/login' })
+      ),
+      true
+    )
+    // Missing Origin + missing Referer rejected
+    assert.strictEqual(securityMod.verifySameOriginRequest(mkReq({ host: 'localhost:3000' })), false)
+    // Missing Origin + invalid/cross-origin Referer rejected
+    assert.strictEqual(
+      securityMod.verifySameOriginRequest(
+        mkReq({ host: 'localhost:3000', referer: 'https://evil.example/csrf.html' })
+      ),
+      false
+    )
+    assert.strictEqual(
+      securityMod.verifySameOriginRequest(mkReq({ host: 'localhost:3000', referer: 'not-a-valid-url' })),
+      false
+    )
+    // Cross-origin & null Origin rejected
+    assert.strictEqual(
+      securityMod.verifySameOriginRequest(mkReq({ host: 'localhost:3000', origin: 'https://evil.example' })),
+      false
+    )
+    assert.strictEqual(
+      securityMod.verifySameOriginRequest(mkReq({ host: 'localhost:3000', origin: 'null' })),
+      false
+    )
+
+    // Content-Type enforcement
+    assert.strictEqual(securityMod.requireJsonContentType(mkReq({ 'content-type': 'application/json' })), true)
+    assert.strictEqual(
+      securityMod.requireJsonContentType(mkReq({ 'content-type': 'application/json; charset=utf-8' })),
+      true
+    )
+    assert.strictEqual(securityMod.requireJsonContentType(mkReq({ 'content-type': 'text/plain' })), false)
+    assert.strictEqual(
+      securityMod.requireJsonContentType(mkReq({ 'content-type': 'application/x-www-form-urlencoded' })),
+      false
+    )
+    assert.strictEqual(securityMod.requireJsonContentType(mkReq({})), false)
+  })
+
+  await check('11. Production cookies unconditionally enforce Secure=true alongside HttpOnly, SameSite=Lax, Path=/', () => {
+    const authMod = loadTsModule('lib/auth.ts')
+    const savedEnv = process.env.NODE_ENV
+    const savedUrl = process.env.NEXT_PUBLIC_SITE_URL
+    try {
+      const httpReq = {
+        nextUrl: new URL('http://clinic.example.com/api/auth/login'),
+        headers: new Headers({ host: 'clinic.example.com' }),
+      }
+
+      process.env.NODE_ENV = 'production'
+      process.env.NEXT_PUBLIC_SITE_URL = 'http://localhost:3000' // even misconfigured HTTP URL
+      const prodOpts = authMod.buildSessionCookieOptions(httpReq)
+      assert.strictEqual(prodOpts.secure, true)
+      assert.strictEqual(prodOpts.httpOnly, true)
+      assert.strictEqual(prodOpts.sameSite, 'lax')
+      assert.strictEqual(prodOpts.path, '/')
+      assert.strictEqual(prodOpts.maxAge, 8 * 60 * 60)
+
+      // Local HTTP dev preserves Secure=false
+      process.env.NODE_ENV = 'development'
+      process.env.NEXT_PUBLIC_SITE_URL = 'http://localhost:3000'
+      const devOpts = authMod.buildSessionCookieOptions(httpReq)
+      assert.strictEqual(devOpts.secure, false)
+    } finally {
+      process.env.NODE_ENV = savedEnv
+      process.env.NEXT_PUBLIC_SITE_URL = savedUrl
+    }
+  })
+
+  await check('12. Reference codes use CSPRNG (no Math.random) & contact validator strictly enforces consent and phone', () => {
+    const secSrc = fs.readFileSync(path.join(__dirname, '..', 'lib/security.ts'), 'utf8')
+    assert(!secSrc.includes('Math.random'), 'lib/security.ts must not use Math.random()')
+    const securityMod = loadTsModule('lib/security.ts')
+    const codes = new Set()
+    for (let i = 0; i < 30; i++) {
+      const c = securityMod.generateReferenceCode('CFQ')
+      assert(/^MS-CFQ-\d{6}-[0-9A-Z]{5}$/.test(c), `Unexpected reference code format: ${c}`)
+      codes.add(c)
+    }
+    assert.strictEqual(codes.size, 30)
+
+    const { contactCreateSchema } = loadTsModule('lib/validators.ts')
+    const baseValid = {
+      fullName: 'Sara Al Maktoum',
+      email: 'sara@example.com',
+      phone: '+971501234567',
+      subject: 'Private Enquiry',
+      message: 'Seeking private clinical consultation details.',
+      enquiryType: 'CONFIDENTIAL_QUERY',
+      consentAgreed: true,
+    }
+    assert.strictEqual(contactCreateSchema.safeParse(baseValid).success, true)
+    assert.strictEqual(contactCreateSchema.safeParse({ ...baseValid, consentAgreed: false }).success, false)
+    const omittedConsent = { ...baseValid }
+    delete omittedConsent.consentAgreed
+    assert.strictEqual(contactCreateSchema.safeParse(omittedConsent).success, false)
+    assert.strictEqual(contactCreateSchema.safeParse({ ...baseValid, phone: '' }).success, false)
+    const omittedPhone = { ...baseValid }
+    delete omittedPhone.phone
+    assert.strictEqual(contactCreateSchema.safeParse(omittedPhone).success, false)
+  })
+
+  await check('13. Reset-password enforces SUPER_ADMIN & isActive, forgot-password honestly documents Resend requirement, & stale staff copy removed', () => {
+    const resetSrc = fs.readFileSync(path.join(__dirname, '..', 'app/api/auth/reset-password/route.ts'), 'utf8')
+    assert(resetSrc.includes("role !== 'SUPER_ADMIN'"))
+    assert(!resetSrc.includes('&& !record.isRecovery'))
+
+    const forgotRouteSrc = fs.readFileSync(path.join(__dirname, '..', 'app/api/auth/forgot-password/route.ts'), 'utf8')
+    assert(forgotRouteSrc.includes('apiKeyConfigured'))
+    assert(forgotRouteSrc.includes('503'))
+    assert(forgotRouteSrc.includes('npm run admin:recover'))
+
+    const forgotPageSrc = fs.readFileSync(path.join(__dirname, '..', 'app/admin/forgot-password/page.tsx'), 'utf8')
+    const loginPageSrc = fs.readFileSync(path.join(__dirname, '..', 'app/admin/login/page.tsx'), 'utf8')
+    assert(forgotPageSrc.includes('npm run admin:recover'))
+    assert(!forgotPageSrc.toLowerCase().includes('staff'))
+    assert(!loginPageSrc.toLowerCase().includes('staff'))
+    assert(!loginPageSrc.includes('invitedStatus'))
   })
 
   console.log('\n------------------------------------------------------------------')

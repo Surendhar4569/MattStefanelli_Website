@@ -27,11 +27,13 @@ export const consultationCreateSchema = z.object({
 export const contactCreateSchema = z.object({
   fullName: z.string().trim().min(2, 'Full name is required').max(120),
   email: z.string().trim().email('Valid email address required').max(160).transform((s) => s.toLowerCase()),
-  phone: z.string().trim().max(40).optional().nullable(),
+  phone: z.string().trim().min(5, 'Phone number is required').max(40),
   subject: z.string().trim().min(2, 'Subject is required').max(200),
   message: z.string().trim().min(5, 'Message is required').max(5000),
   enquiryType: z.enum(CONTACT_ENQUIRY_TYPES).optional().default('CONFIDENTIAL_QUERY'),
-  consentAgreed: z.boolean().optional().default(true),
+  consentAgreed: z.literal(true, {
+    message: 'Consent to UAE PDPL data processing is required.',
+  }),
   website: z.string().max(100).optional(), // Anti-spam honeypot
 })
 

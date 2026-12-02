@@ -27,8 +27,15 @@ if (fs.existsSync(envLocalPath)) {
 
 const prisma = new PrismaClient()
 const PORT = 3015
-const BASE = `http://127.0.0.1:${PORT}`
+const BASE = `http://localhost:${PORT}`
 const EDGE_PATH = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
+
+// Refuse accidental execution against the live clinic database
+const activeDbUrl = process.env.DATABASE_URL || ''
+if (!/[_\/-]test(?:\?|$)/i.test(activeDbUrl)) {
+  console.error('REFUSED: Integration suite must run ONLY against a disposable test database (database name ending with _test/-test).')
+  process.exit(1)
+}
 
 function sha256(raw) {
   return crypto.createHash('sha256').update(raw).digest('hex')
@@ -141,13 +148,13 @@ async function run() {
       data: { tokenHash: sha256(rawSetup), label: 'portal-test', expiresAt: new Date(Date.now() + 600_000) },
     })
 
-    // 1. Setup + Super Admin Login
+    // 1. Setup + Super Admin Login + Production Cookie Security
     let sessionCookie = ''
     let rawCookieHeader = ''
-    await test('1. First-time Super Admin setup & Login succeed cleanly', async () => {
+    await test('1. First-time Super Admin setup, Login & Production Secure Cookie flags succeed cleanly', async () => {
       const setupRes = await fetch(`${BASE}/api/admin/setup`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Origin: BASE },
         body: JSON.stringify({
           name: 'Clinic Director',
           email: superEmail,
@@ -160,12 +167,15 @@ async function run() {
 
       const loginRes = await fetch(`${BASE}/api/auth/login`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Origin: BASE },
         body: JSON.stringify({ email: superEmail, password: superPass }),
       })
       assert.strictEqual(loginRes.status, 200)
       rawCookieHeader = (loginRes.headers.getSetCookie?.()[0] || loginRes.headers.get('set-cookie') || '')
       assert(/HttpOnly/i.test(rawCookieHeader), 'Must include HttpOnly flag')
+      assert(/SameSite=Lax/i.test(rawCookieHeader), 'Must include SameSite=Lax flag')
+      assert(/;\s*Secure(?:;|$)/i.test(rawCookieHeader), 'Production cookie must enforce Secure flag')
+      assert(/Path=\//i.test(rawCookieHeader), 'Must include Path=/')
       sessionCookie = rawCookieHeader.split(';')[0]
     })
 
@@ -186,10 +196,25 @@ async function run() {
     let newConfId = ''
     let newGeneralId = ''
 
-    await test('4, 5, 6 & 17. Public Consultation, Confidential & General Contact forms save to PostgreSQL cleanly with status NEW', async () => {
+    await test('4, 5, 6 & 17. Public Consultation, Confidential & General Contact forms enforce strict validation & encrypt sensitive messages at rest', async () => {
+      const badConsentRes = await fetch(`${BASE}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: BASE },
+        body: JSON.stringify({
+          fullName: `Bad Consent ${runTag}`,
+          email: `bad.${runTag}@patient.test`,
+          phone: '+971504445566',
+          enquiryType: 'CONFIDENTIAL_QUERY',
+          subject: 'Consent Check',
+          message: 'Should be rejected when consentAgreed is false',
+          consentAgreed: false,
+        }),
+      })
+      assert.strictEqual(badConsentRes.status, 400)
+
       const conRes = await fetch(`${BASE}/api/enquiries`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Origin: BASE },
         body: JSON.stringify({
           fullName: `Layla Consult ${runTag}`,
           email: `layla.${runTag}@patient.test`,
@@ -202,12 +227,13 @@ async function run() {
       })
       assert.strictEqual(conRes.status, 201)
       const conJson = await conRes.json()
+      assert(/^MS-CON-\d{6}-[0-9A-Z]{5}$/.test(conJson.referenceCode))
       newConsultId = conJson.enquiryId
       createdEnqIds.push(newConsultId)
 
       const confRes = await fetch(`${BASE}/api/contact`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Origin: BASE },
         body: JSON.stringify({
           fullName: `Amira Conf ${runTag}`,
           email: `amira.${runTag}@patient.test`,
@@ -219,12 +245,14 @@ async function run() {
         }),
       })
       assert.strictEqual(confRes.status, 201)
-      newConfId = (await confRes.json()).messageId
+      const confJson = await confRes.json()
+      assert(/^MS-CFQ-\d{6}-[0-9A-Z]{5}$/.test(confJson.referenceCode))
+      newConfId = confJson.messageId
       createdMsgIds.push(newConfId)
 
       const genRes = await fetch(`${BASE}/api/contact`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Origin: BASE },
         body: JSON.stringify({
           fullName: `Omar Contact ${runTag}`,
           email: `omar.${runTag}@patient.test`,
@@ -236,8 +264,18 @@ async function run() {
         }),
       })
       assert.strictEqual(genRes.status, 201)
-      newGeneralId = (await genRes.json()).messageId
+      const genJson = await genRes.json()
+      assert(/^MS-CNT-\d{6}-[0-9A-Z]{5}$/.test(genJson.referenceCode))
+      newGeneralId = genJson.messageId
       createdMsgIds.push(newGeneralId)
+
+      // Verify stored ciphertext at rest in DB
+      const dbEnq = await prisma.appointmentEnquiry.findUnique({ where: { id: newConsultId } })
+      const dbConf = await prisma.contactMessage.findUnique({ where: { id: newConfId } })
+      assert.strictEqual(dbEnq.isMessageEncrypted, true)
+      assert(dbEnq.message.startsWith('enc:v1:') && !dbEnq.message.includes('Consultation question'))
+      assert.strictEqual(dbConf.isEncrypted, true)
+      assert(dbConf.message.startsWith('enc:v1:') && !dbConf.message.includes('Strictly confidential'))
 
       // Public pages return 200
       for (const pubRoute of ['/', '/treatments', '/book-consultation', '/contact']) {
@@ -286,11 +324,51 @@ async function run() {
       assert.strictEqual(confDetJson.data.message, 'Strictly confidential post-op query secret')
     })
 
-    // 11 & 12. Status transitions NEW -> CONTACTED -> CLOSED & historical CLOSED lookup
-    await test('11 & 12. Status transitions NEW -> CONTACTED -> CLOSED succeed and closed enquiries stay retrievable', async () => {
-      const badStatus = await fetch(`${BASE}/api/enquiries/${newConsultId}`, {
+    // 11 & 12. CSRF enforcement + Status transitions NEW -> CONTACTED -> CLOSED & historical CLOSED lookup
+    await test('11 & 12. CSRF & Content-Type guards reject bad Origin/Referer/MIME & status transitions succeed', async () => {
+      // Missing Origin & Referer -> 403
+      const noOriginRes = await fetch(`${BASE}/api/enquiries/${newConsultId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json', Cookie: sessionCookie },
+        body: JSON.stringify({ status: 'CONTACTED' }),
+      })
+      assert.strictEqual(noOriginRes.status, 403)
+
+      // Cross-origin Origin -> 403
+      const crossOriginRes = await fetch(`${BASE}/api/enquiries/${newConsultId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Origin: 'https://evil.example', Cookie: sessionCookie },
+        body: JSON.stringify({ status: 'CONTACTED' }),
+      })
+      assert.strictEqual(crossOriginRes.status, 403)
+
+      // Missing Origin + invalid Referer -> 403
+      const badRefRes = await fetch(`${BASE}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Referer: 'https://evil.example/phish' },
+        body: JSON.stringify({ email: superEmail, password: superPass }),
+      })
+      assert.strictEqual(badRefRes.status, 403)
+
+      // Missing Origin + valid Referer -> passes CSRF check cleanly
+      const validRefRes = await fetch(`${BASE}/api/auth/forgot-password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Referer: `${BASE}/admin/forgot-password` },
+        body: JSON.stringify({ email: superEmail }),
+      })
+      assert.strictEqual(validRefRes.status, 503) // reaches unconfigured-Resend guard, not 403 CSRF
+
+      // Invalid Content-Type -> 415
+      const badMimeRes = await fetch(`${BASE}/api/enquiries/${newConsultId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'text/plain', Origin: BASE, Cookie: sessionCookie },
+        body: JSON.stringify({ status: 'CONTACTED' }),
+      })
+      assert.strictEqual(badMimeRes.status, 415)
+
+      const badStatus = await fetch(`${BASE}/api/enquiries/${newConsultId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Origin: BASE, Cookie: sessionCookie },
         body: JSON.stringify({ status: 'CONSULTATION_SCHEDULED' }),
       })
       assert.strictEqual(badStatus.status, 400)
@@ -298,7 +376,7 @@ async function run() {
       for (const nextStatus of ['CONTACTED', 'CLOSED']) {
         const p1 = await fetch(`${BASE}/api/enquiries/${newConsultId}`, {
           method: 'PATCH',
-          headers: { 'Content-Type': 'application/json', Cookie: sessionCookie },
+          headers: { 'Content-Type': 'application/json', Origin: BASE, Cookie: sessionCookie },
           body: JSON.stringify({ status: nextStatus }),
         })
         assert.strictEqual(p1.status, 200)
@@ -306,7 +384,7 @@ async function run() {
 
         const p2 = await fetch(`${BASE}/api/contact/${newConfId}`, {
           method: 'PATCH',
-          headers: { 'Content-Type': 'application/json', Cookie: sessionCookie },
+          headers: { 'Content-Type': 'application/json', Origin: BASE, Cookie: sessionCookie },
           body: JSON.stringify({ status: nextStatus }),
         })
         assert.strictEqual(p2.status, 200)
@@ -438,31 +516,77 @@ async function run() {
       }
     })
 
-    // 15 & 16. Logout & Password Recovery
-    await test('15 & 16. Logout revokes session cookie & Password recovery updates password and revokes active sessions', async () => {
-      const logoutRes = await fetch(`${BASE}/api/auth/logout`, { method: 'POST', headers: { Cookie: sessionCookie } })
+    // 15 & 16. Logout, Forgot-Password Unconfigured Behavior, Role Enforcement & Recovery
+    await test('15 & 16. Logout revokes session, reset-password rejects non-SUPER_ADMIN/inactive accounts, & recovery works without Resend', async () => {
+      const logoutRes = await fetch(`${BASE}/api/auth/logout`, {
+        method: 'POST',
+        headers: { Origin: BASE, Cookie: sessionCookie },
+      })
       assert.strictEqual(logoutRes.status, 200)
       const afterLogout = await fetch(`${BASE}/api/auth/me`, { headers: { Cookie: sessionCookie } })
       assert.strictEqual(afterLogout.status, 401)
 
+      // Forgot-password reports Resend unavailable cleanly (503) instead of pretending email was sent
+      const forgotCfgRes = await fetch(`${BASE}/api/auth/forgot-password`)
+      assert.strictEqual(forgotCfgRes.status, 200)
+      assert.strictEqual((await forgotCfgRes.json()).emailConfigured, false)
+
+      const forgotRes = await fetch(`${BASE}/api/auth/forgot-password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: BASE },
+        body: JSON.stringify({ email: superEmail }),
+      })
+      assert.strictEqual(forgotRes.status, 503)
+
       // New login before recovery
       const login2 = await fetch(`${BASE}/api/auth/login`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Origin: BASE },
         body: JSON.stringify({ email: superEmail, password: superPass }),
       })
       const cookie2 = (login2.headers.getSetCookie?.()[0] || login2.headers.get('set-cookie') || '').split(';')[0]
 
-      // Create controlled single-use PasswordResetToken
+      // Non-SUPER_ADMIN reset token must be rejected even with valid token record
+      const coordUser = await prisma.adminUser.create({
+        data: {
+          email: `coord.${runTag}@test.example`,
+          passwordHash: 'not-used',
+          name: 'Coordinator',
+          role: 'COORDINATOR',
+          isActive: true,
+        },
+      })
+      const rawCoordReset = crypto.randomBytes(32).toString('hex')
+      await prisma.passwordResetToken.create({
+        data: { userId: coordUser.id, tokenHash: sha256(rawCoordReset), isRecovery: true, expiresAt: new Date(Date.now() + 600_000) },
+      })
+      const coordResetGet = await fetch(`${BASE}/api/auth/reset-password?token=${rawCoordReset}`)
+      assert.strictEqual(coordResetGet.status, 403)
+      const coordResetPost = await fetch(`${BASE}/api/auth/reset-password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: BASE },
+        body: JSON.stringify({ token: rawCoordReset, password: newPass, confirmPassword: newPass }),
+      })
+      assert.strictEqual(coordResetPost.status, 403)
+
+      // Inactive SUPER_ADMIN token must be rejected
       const superRec = await prisma.adminUser.findUnique({ where: { email: superEmail } })
       const rawReset = crypto.randomBytes(32).toString('hex')
       await prisma.passwordResetToken.create({
         data: { userId: superRec.id, tokenHash: sha256(rawReset), isRecovery: true, expiresAt: new Date(Date.now() + 600_000) },
       })
+      await prisma.adminUser.update({ where: { id: superRec.id }, data: { isActive: false } })
+      const inactiveResetRes = await fetch(`${BASE}/api/auth/reset-password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: BASE },
+        body: JSON.stringify({ token: rawReset, password: newPass, confirmPassword: newPass }),
+      })
+      assert.strictEqual(inactiveResetRes.status, 403)
+      await prisma.adminUser.update({ where: { id: superRec.id }, data: { isActive: true } })
 
       const resetRes = await fetch(`${BASE}/api/auth/reset-password`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Origin: BASE },
         body: JSON.stringify({ token: rawReset, password: newPass, confirmPassword: newPass }),
       })
       assert.strictEqual(resetRes.status, 200)
@@ -474,7 +598,7 @@ async function run() {
       // Sign in cleanly with new password
       const login3 = await fetch(`${BASE}/api/auth/login`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Origin: BASE },
         body: JSON.stringify({ email: superEmail, password: newPass }),
       })
       assert.strictEqual(login3.status, 200)

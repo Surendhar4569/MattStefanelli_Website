@@ -3,7 +3,7 @@ import { prisma } from '@/lib/prisma'
 import { hashPassword, revokeAllUserSessions } from '@/lib/auth'
 import { hashOneTimeToken } from '@/lib/crypto'
 import { checkRateLimit } from '@/lib/rate-limit'
-import { extractClientIp, verifySameOriginRequest } from '@/lib/security'
+import { extractClientIp, requireJsonContentType, verifySameOriginRequest } from '@/lib/security'
 import { resetPasswordSchema } from '@/lib/validators'
 
 export async function GET(req: NextRequest) {
@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
       usedAt: true,
       revokedAt: true,
       isRecovery: true,
-      user: { select: { isActive: true, email: true } },
+      user: { select: { isActive: true, email: true, role: true } },
     },
   })
 
@@ -28,10 +28,16 @@ export async function GET(req: NextRequest) {
     !record ||
     record.usedAt ||
     record.revokedAt ||
-    record.expiresAt.getTime() <= Date.now() ||
-    (!record.user.isActive && !record.isRecovery)
+    record.expiresAt.getTime() <= Date.now()
   ) {
     return NextResponse.json({ valid: false, error: 'Reset link is invalid or has expired.' }, { status: 400 })
+  }
+
+  if (!record.user.isActive || record.user.role !== 'SUPER_ADMIN') {
+    return NextResponse.json(
+      { valid: false, error: 'Password reset is strictly restricted to an active Super Admin account.' },
+      { status: 403 }
+    )
   }
 
   return NextResponse.json({
@@ -44,6 +50,9 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   if (!verifySameOriginRequest(req)) {
     return NextResponse.json({ error: 'Cross-origin request rejected.' }, { status: 403 })
+  }
+  if (!requireJsonContentType(req)) {
+    return NextResponse.json({ error: 'Content-Type must be application/json.' }, { status: 415 })
   }
 
   const ip = extractClientIp(req)
@@ -73,7 +82,7 @@ export async function POST(req: NextRequest) {
     const updatedUser = await prisma.$transaction(async (tx) => {
       const record = await tx.passwordResetToken.findUnique({
         where: { tokenHash },
-        include: { user: { select: { id: true, name: true, email: true, isActive: true } } },
+        include: { user: { select: { id: true, name: true, email: true, isActive: true, role: true } } },
       })
 
       if (
@@ -85,7 +94,11 @@ export async function POST(req: NextRequest) {
         throw new Error('ERR_INVALID_RESET')
       }
 
-      if (!record.user.isActive && !record.isRecovery) {
+      if (record.user.role !== 'SUPER_ADMIN') {
+        throw new Error('ERR_ROLE_FORBIDDEN')
+      }
+
+      if (!record.user.isActive) {
         throw new Error('ERR_INACTIVE_ACCOUNT')
       }
 
@@ -112,7 +125,6 @@ export async function POST(req: NextRequest) {
         where: { id: record.userId },
         data: {
           passwordHash,
-          isActive: true,
           failedLoginAttempts: 0,
           lockedUntil: null,
         },
@@ -143,8 +155,14 @@ export async function POST(req: NextRequest) {
     if (msg === 'ERR_INVALID_RESET') {
       return NextResponse.json({ error: 'Password reset token is invalid, expired, or already used.' }, { status: 400 })
     }
+    if (msg === 'ERR_ROLE_FORBIDDEN') {
+      return NextResponse.json(
+        { error: 'Password reset is restricted strictly to the active Super Admin account.' },
+        { status: 403 }
+      )
+    }
     if (msg === 'ERR_INACTIVE_ACCOUNT') {
-      return NextResponse.json({ error: 'Cannot reset password for a deactivated staff account.' }, { status: 403 })
+      return NextResponse.json({ error: 'Cannot reset password for a deactivated account.' }, { status: 403 })
     }
     console.error('Reset Password Error:', msg || 'unknown')
     return NextResponse.json({ error: 'Unable to complete password reset.' }, { status: 500 })

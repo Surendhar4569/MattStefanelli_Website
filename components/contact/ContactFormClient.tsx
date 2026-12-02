@@ -24,6 +24,11 @@ export const ContactFormClient: React.FC = () => {
     e.preventDefault()
     setErrorMsg('')
 
+    if (formData.phone.trim().length < 5) {
+      setErrorMsg('Please enter a valid phone or WhatsApp number.')
+      return
+    }
+
     if (!formData.consentAgreed) {
       setErrorMsg('Please confirm your consent under UAE data protection standards before sending.')
       return

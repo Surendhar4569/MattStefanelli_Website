@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { ADMIN_COOKIE_NAME, isSecureCookieContext, revokeSessionById, verifyToken } from '@/lib/auth'
-import { extractClientIp, writeAuditLog } from '@/lib/security'
+import { extractClientIp, verifySameOriginRequest, writeAuditLog } from '@/lib/security'
 
 export async function POST(req: NextRequest) {
+  if (!verifySameOriginRequest(req)) {
+    return NextResponse.json({ error: 'Cross-origin request rejected.' }, { status: 403 })
+  }
+
   const token = req.cookies.get(ADMIN_COOKIE_NAME)?.value
   const decoded = token ? verifyToken(token) : null
 

@@ -1,3 +1,4 @@
+import crypto from 'crypto'
 import { NextRequest } from 'next/server'
 import { prisma } from './prisma'
 
@@ -9,29 +10,70 @@ export function extractClientIp(req: NextRequest): string {
   return req.headers.get('x-real-ip')?.trim() || '127.0.0.1'
 }
 
-export function verifySameOriginRequest(req: NextRequest): boolean {
-  const origin = req.headers.get('origin')
-  const host = req.headers.get('host')
-  if (!origin) {
-    // Allow direct server/test curl/Node calls that omit Origin when SameSite cookie + Content-Type checks apply
-    return true
+function getAllowedHosts(req: NextRequest): string[] {
+  const hosts = new Set<string>()
+  const host = req.headers.get('host')?.trim().toLowerCase()
+  const forwardedHost = req.headers.get('x-forwarded-host')?.split(',')[0]?.trim().toLowerCase()
+  if (host) hosts.add(host)
+  if (forwardedHost) hosts.add(forwardedHost)
+
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim()
+  if (siteUrl) {
+    try {
+      hosts.add(new URL(siteUrl).host.toLowerCase())
+    } catch {
+      // Ignore malformed NEXT_PUBLIC_SITE_URL
+    }
+  }
+  return Array.from(hosts)
+}
+
+function matchesAllowedOriginUrl(rawUrl: string, allowedHosts: string[]): boolean {
+  if (!rawUrl || rawUrl === 'null' || allowedHosts.length === 0) {
+    return false
   }
   try {
-    const originHost = new URL(origin).host
-    if (!host) return true
-    if (originHost === host) return true
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
-    if (siteUrl && new URL(siteUrl).host === originHost) return true
-    return false
+    const parsed = new URL(rawUrl)
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return false
+    }
+    return allowedHosts.includes(parsed.host.toLowerCase())
   } catch {
     return false
   }
 }
 
+export function verifySameOriginRequest(req: NextRequest): boolean {
+  const allowedHosts = getAllowedHosts(req)
+  const origin = req.headers.get('origin')?.trim()
+  if (origin) {
+    return matchesAllowedOriginUrl(origin, allowedHosts)
+  }
+
+  // Fallback when browsers omit Origin: require a valid same-origin Referer
+  const referer = req.headers.get('referer')?.trim()
+  if (referer) {
+    return matchesAllowedOriginUrl(referer, allowedHosts)
+  }
+
+  // Reject state-changing requests missing both Origin and Referer
+  return false
+}
+
+export function requireJsonContentType(req: NextRequest): boolean {
+  const contentType = req.headers.get('content-type')?.split(';')[0]?.trim().toLowerCase() || ''
+  return contentType === 'application/json'
+}
+
+const REF_ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+
 export function generateReferenceCode(prefix: 'CON' | 'CFQ' | 'CNT'): string {
   const now = new Date()
   const ym = `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, '0')}`
-  const rand = Math.random().toString(36).slice(2, 7).toUpperCase()
+  let rand = ''
+  for (let i = 0; i < 5; i++) {
+    rand += REF_ALPHABET[crypto.randomInt(0, REF_ALPHABET.length)]
+  }
   return `MS-${prefix}-${ym}-${rand}`
 }
 

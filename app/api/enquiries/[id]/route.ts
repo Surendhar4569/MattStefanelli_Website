@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { requireAdminApi } from '@/lib/auth'
 import { decryptSensitiveText } from '@/lib/crypto'
-import { extractClientIp, verifySameOriginRequest, writeAuditLog } from '@/lib/security'
+import { extractClientIp, requireJsonContentType, verifySameOriginRequest, writeAuditLog } from '@/lib/security'
 import { updateEnquiryStatusSchema } from '@/lib/validators'
 
 export async function GET(
@@ -43,6 +43,9 @@ export async function PATCH(
 ) {
   if (!verifySameOriginRequest(req)) {
     return NextResponse.json({ error: 'Cross-origin request rejected.' }, { status: 403 })
+  }
+  if (!requireJsonContentType(req)) {
+    return NextResponse.json({ error: 'Content-Type must be application/json.' }, { status: 415 })
   }
 
   const guard = await requireAdminApi(req)

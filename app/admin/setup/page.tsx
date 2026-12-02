@@ -121,7 +121,7 @@ export default function AdminSetupPage() {
                   href="/admin/login"
                   className="px-5 py-2.5 bg-[#222522] hover:bg-[#A58C6A] text-[#F4F0E8] text-xs font-mono uppercase tracking-wider rounded-sm transition-colors"
                 >
-                  Proceed to Staff Sign In
+                  Proceed to Super Admin Sign In
                 </Link>
                 <Link
                   href="/"

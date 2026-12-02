@@ -7,17 +7,20 @@ import {
   verifyPassword,
 } from '@/lib/auth'
 import { checkRateLimit } from '@/lib/rate-limit'
-import { extractClientIp, verifySameOriginRequest, writeAuditLog } from '@/lib/security'
+import { extractClientIp, requireJsonContentType, verifySameOriginRequest, writeAuditLog } from '@/lib/security'
 import { loginSchema } from '@/lib/validators'
 
 const MAX_FAILED_ATTEMPTS = 5
 const LOCKOUT_MS = 15 * 60 * 1000
-const GENERIC_LOGIN_ERROR = 'Invalid credentials or inactive staff account.'
+const GENERIC_LOGIN_ERROR = 'Invalid credentials or inactive Super Admin account.'
 
 export async function POST(req: NextRequest) {
   try {
     if (!verifySameOriginRequest(req)) {
       return NextResponse.json({ error: 'Cross-origin request rejected.' }, { status: 403 })
+    }
+    if (!requireJsonContentType(req)) {
+      return NextResponse.json({ error: 'Content-Type must be application/json.' }, { status: 415 })
     }
 
     const ip = extractClientIp(req)
@@ -50,7 +53,7 @@ export async function POST(req: NextRequest) {
         action: 'LOGIN_FAILED',
         entity: 'AdminUser',
         entityId: email,
-        details: 'Unknown staff email login attempt',
+        details: 'Unknown email login attempt',
         ipAddress: ip,
       })
       return NextResponse.json({ error: GENERIC_LOGIN_ERROR }, { status: 401 })

@@ -118,12 +118,25 @@ export async function revokeAllUserSessions(
   })
 }
 
+/**
+ * Determines whether the session cookie requires the `Secure` attribute.
+ *
+ * Production policy:
+ * - When `NODE_ENV === 'production'`, `Secure: true` is ALWAYS enforced regardless of headers
+ *   or `NEXT_PUBLIC_SITE_URL`. Production deployments MUST terminate TLS (HTTPS) directly or
+ *   behind a reverse proxy forwarding `X-Forwarded-Proto: https` to the browser over HTTPS.
+ * - In local HTTP development (`NODE_ENV !== 'production'`), `Secure` is enabled only when
+ *   accessed over HTTPS, `X-Forwarded-Proto: https`, or an `https://` `NEXT_PUBLIC_SITE_URL`.
+ */
 export function isSecureCookieContext(req?: NextRequest): boolean {
+  if (process.env.NODE_ENV === 'production') {
+    return true
+  }
   if (req) {
     if (req.nextUrl.protocol === 'https:') return true
-    if (req.headers.get('x-forwarded-proto')?.includes('https')) return true
+    if (req.headers.get('x-forwarded-proto')?.toLowerCase().includes('https')) return true
   }
-  return (process.env.NEXT_PUBLIC_SITE_URL || '').startsWith('https://')
+  return (process.env.NEXT_PUBLIC_SITE_URL || '').trim().toLowerCase().startsWith('https://')
 }
 
 export function buildSessionCookieOptions(req?: NextRequest) {

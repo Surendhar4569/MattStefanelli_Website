@@ -45,8 +45,8 @@ async function main() {
   }
 
   const user = await prisma.adminUser.findUnique({ where: { email } })
-  if (!user || user.role !== 'SUPER_ADMIN') {
-    console.error('REFUSED: Recovery applies strictly to an existing SUPER_ADMIN account.')
+  if (!user || user.role !== 'SUPER_ADMIN' || !user.isActive) {
+    console.error('REFUSED: Recovery applies strictly to an existing, active SUPER_ADMIN account.')
     process.exit(1)
   }
 
@@ -59,7 +59,6 @@ async function main() {
     await tx.adminUser.update({
       where: { id: user.id },
       data: {
-        isActive: true,
         failedLoginAttempts: 0,
         lockedUntil: null,
         tokenVersion: { increment: 1 },

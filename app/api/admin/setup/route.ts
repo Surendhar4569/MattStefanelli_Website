@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { hashPassword } from '@/lib/auth'
 import { checkRateLimit } from '@/lib/rate-limit'
-import { extractClientIp, verifySameOriginRequest } from '@/lib/security'
+import { extractClientIp, requireJsonContentType, verifySameOriginRequest } from '@/lib/security'
 import { initialSetupSchema } from '@/lib/validators'
 import { getSetupStatus, validateAndConsumeSetupToken } from '@/lib/setup'
 import { ROLE_DEFINITIONS } from '@/lib/rbac'
@@ -22,6 +22,9 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   if (!verifySameOriginRequest(req)) {
     return NextResponse.json({ error: 'Cross-origin request rejected.' }, { status: 403 })
+  }
+  if (!requireJsonContentType(req)) {
+    return NextResponse.json({ error: 'Content-Type must be application/json.' }, { status: 415 })
   }
 
   const ip = extractClientIp(req)

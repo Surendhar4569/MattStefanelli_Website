@@ -27,17 +27,14 @@ function LoginFormInner() {
   }, [])
 
   const setupStatus = searchParams?.get('setup')
-  const invitedStatus = searchParams?.get('invited')
   const resetStatus = searchParams?.get('reset')
 
   const statusNotice =
     setupStatus === 'completed'
       ? 'Initial Super Admin created cleanly. Sign in with your new credentials.'
-      : invitedStatus === 'activated'
-        ? 'Your staff account is activated. Sign in with your email and chosen password.'
-        : resetStatus === 'completed'
-          ? 'Your password was updated and prior sessions were signed out. Please sign in.'
-          : ''
+      : resetStatus === 'completed'
+        ? 'Your password was updated and prior sessions were signed out. Please sign in.'
+        : ''
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -80,10 +77,10 @@ function LoginFormInner() {
             Dr. Matt Stefanelli &bull; Dubai Practice
           </span>
           <h1 className="text-3xl font-serif font-normal text-[#222522]">
-            Clinic Staff Portal
+            Clinic Admin Portal
           </h1>
           <p className="text-xs text-[#77766F] font-light">
-            Authorized clinicians &amp; coordinators only. Protected patient enquiry records.
+            Authorized Super Admin access only. Protected patient enquiry records.
           </p>
         </div>
 
@@ -118,7 +115,7 @@ function LoginFormInner() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
               <label htmlFor="login-email" className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#222522]">
-                Staff Email Address
+                Super Admin Email Address
               </label>
               <input
                 id="login-email"
@@ -127,7 +124,7 @@ function LoginFormInner() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="staff@clinic-domain.com"
+                placeholder="admin@clinic-domain.com"
                 className="w-full px-3.5 py-2.5 bg-[#FAF8F5] border border-[#D9D0C3] rounded-sm text-sm text-[#222522] focus:outline-none focus:border-[#A58C6A] focus:bg-white"
               />
             </div>

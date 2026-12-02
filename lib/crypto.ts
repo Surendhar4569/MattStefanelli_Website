@@ -2,28 +2,80 @@ import crypto from 'crypto'
 
 const PREFIX = 'enc:v1:'
 
-function getEncryptionKey(): Buffer | null {
-  const raw = process.env.ENQUIRY_ENCRYPTION_KEY?.trim()
-  if (!raw) return null
+const PLACEHOLDER_PATTERNS = [
+  /replace-with/i,
+  /changeme/i,
+  /placeholder/i,
+  /your[_-]?.*key/i,
+  /example/i,
+]
+
+function isTrivialBuffer(buf: Buffer): boolean {
+  if (buf.length !== 32) return true
+  const first = buf[0]
+  return buf.every((byte) => byte === first)
+}
+
+export function parseEncryptionKey(rawInput?: string): Buffer | null {
+  const raw = (rawInput ?? process.env.ENQUIRY_ENCRYPTION_KEY ?? '').trim()
+  const isProduction = process.env.NODE_ENV === 'production'
+
+  if (!raw) {
+    if (isProduction) {
+      throw new Error('ENQUIRY_ENCRYPTION_KEY is required in production.')
+    }
+    if (process.env.ALLOW_DEV_PLAINTEXT_ENQUIRIES === 'true') {
+      return null
+    }
+    throw new Error(
+      'ENQUIRY_ENCRYPTION_KEY is missing. Configure a 64-char hex or 32-byte base64 key, or set ALLOW_DEV_PLAINTEXT_ENQUIRIES="true" in local development.'
+    )
+  }
+
+  if (PLACEHOLDER_PATTERNS.some((re) => re.test(raw))) {
+    throw new Error('ENQUIRY_ENCRYPTION_KEY rejects placeholder values.')
+  }
+
   if (/^[0-9a-fA-F]{64}$/.test(raw)) {
-    return Buffer.from(raw, 'hex')
+    const hexBuf = Buffer.from(raw, 'hex')
+    if (isTrivialBuffer(hexBuf)) {
+      throw new Error('ENQUIRY_ENCRYPTION_KEY must not be a trivial repeated-byte key.')
+    }
+    return hexBuf
   }
-  try {
-    const b64 = Buffer.from(raw, 'base64')
-    if (b64.length === 32) return b64
-  } catch {
-    // fallback handled below
+
+  if (/^[A-Za-z0-9+/]{42,43}={0,2}$/.test(raw)) {
+    const b64Buf = Buffer.from(raw, 'base64')
+    if (b64Buf.length === 32 && b64Buf.toString('base64').replace(/=+$/, '') === raw.replace(/=+$/, '')) {
+      if (isTrivialBuffer(b64Buf)) {
+        throw new Error('ENQUIRY_ENCRYPTION_KEY must not be a trivial repeated-byte key.')
+      }
+      return b64Buf
+    }
   }
-  return crypto.createHash('sha256').update(raw).digest()
+
+  throw new Error(
+    'ENQUIRY_ENCRYPTION_KEY must be a valid 32-byte key (64-character hex or 32-byte base64).'
+  )
 }
 
 export function isEncryptionConfigured(): boolean {
-  return getEncryptionKey() !== null
+  try {
+    return parseEncryptionKey() !== null
+  } catch {
+    return false
+  }
 }
 
 export function encryptSensitiveText(plaintext: string): { ciphertext: string; isEncrypted: boolean } {
-  const key = getEncryptionKey()
-  if (!key || !plaintext) {
+  const key = parseEncryptionKey()
+  if (!key) {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('Refusing plaintext sensitive storage in production.')
+    }
+    return { ciphertext: plaintext, isEncrypted: false }
+  }
+  if (!plaintext) {
     return { ciphertext: plaintext, isEncrypted: false }
   }
   const iv = crypto.randomBytes(12)
@@ -39,9 +91,14 @@ export function decryptSensitiveText(stored: string, isEncryptedFlag = false): s
   if (!isEncryptedFlag && !stored.startsWith(PREFIX)) {
     return stored
   }
-  const key = getEncryptionKey()
+  let key: Buffer | null = null
+  try {
+    key = parseEncryptionKey()
+  } catch {
+    key = null
+  }
   if (!key) {
-    return '[Encrypted content unavailable: encryption key missing]'
+    return '[Encrypted content unavailable: encryption key missing or invalid]'
   }
   try {
     const raw = stored.startsWith(PREFIX) ? stored.slice(PREFIX.length) : stored

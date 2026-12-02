@@ -3,13 +3,16 @@ import { prisma } from '@/lib/prisma'
 import { requireAdminApi } from '@/lib/auth'
 import { decryptSensitiveText, encryptSensitiveText, hashIpForConsent } from '@/lib/crypto'
 import { checkRateLimit } from '@/lib/rate-limit'
-import { extractClientIp, generateReferenceCode, verifySameOriginRequest } from '@/lib/security'
+import { extractClientIp, generateReferenceCode, requireJsonContentType, verifySameOriginRequest } from '@/lib/security'
 import { consultationCreateSchema } from '@/lib/validators'
 
 export async function POST(req: NextRequest) {
   try {
     if (!verifySameOriginRequest(req)) {
       return NextResponse.json({ error: 'Invalid request origin.' }, { status: 403 })
+    }
+    if (!requireJsonContentType(req)) {
+      return NextResponse.json({ error: 'Content-Type must be application/json.' }, { status: 415 })
     }
 
     const ip = extractClientIp(req)

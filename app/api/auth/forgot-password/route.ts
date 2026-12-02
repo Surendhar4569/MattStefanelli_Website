@@ -2,16 +2,39 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { generateSecureToken, hashOneTimeToken } from '@/lib/crypto'
 import { checkRateLimit } from '@/lib/rate-limit'
-import { extractClientIp, verifySameOriginRequest, writeAuditLog } from '@/lib/security'
+import { extractClientIp, requireJsonContentType, verifySameOriginRequest, writeAuditLog } from '@/lib/security'
 import { forgotPasswordSchema } from '@/lib/validators'
-import { dispatchPasswordResetEmail } from '@/lib/email'
+import { dispatchPasswordResetEmail, getEmailConfigSummary } from '@/lib/email'
 
 const GENERIC_RESPONSE =
-  'If an active clinic staff account matches that email address, password reset instructions have been issued.'
+  'If an active Super Admin account matches that email address, password reset instructions have been issued.'
+
+export async function GET() {
+  const { apiKeyConfigured } = getEmailConfigSummary()
+  return NextResponse.json({
+    emailConfigured: apiKeyConfigured,
+    recoveryCommand: 'npm run admin:recover',
+  })
+}
 
 export async function POST(req: NextRequest) {
   if (!verifySameOriginRequest(req)) {
     return NextResponse.json({ error: 'Cross-origin request rejected.' }, { status: 403 })
+  }
+  if (!requireJsonContentType(req)) {
+    return NextResponse.json({ error: 'Content-Type must be application/json.' }, { status: 415 })
+  }
+
+  const { apiKeyConfigured } = getEmailConfigSummary()
+  if (!apiKeyConfigured) {
+    return NextResponse.json(
+      {
+        error:
+          'Self-service email recovery is unavailable while Resend email delivery is unconfigured. Use the authorized server-side recovery command instead: npm run admin:recover',
+        emailConfigured: false,
+      },
+      { status: 503 }
+    )
   }
 
   const ip = extractClientIp(req)
@@ -84,7 +107,7 @@ export async function POST(req: NextRequest) {
         action: 'PASSWORD_RESET_IGNORED',
         entity: 'AdminUser',
         entityId: user ? user.id : email,
-        details: user ? 'Reset ignored for inactive/pending staff account' : 'Reset requested for unknown email',
+        details: user ? 'Reset ignored for inactive or non-Super-Admin account' : 'Reset requested for unknown email',
         ipAddress: ip,
       })
     }
